@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FITROOM — 마네킹 피팅 스튜디오 | 패션 셀렉션</title>
+<meta name="description" content="입어보지 않아도 어떻게 어울리는지 보이는 패션 셀렉션. 마네킹에 아우터·상의·하의·신발을 겹쳐 입혀보고 세트 합계까지 확인하세요.">
+<meta name="theme-color" content="#f6f2eb">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <span class="dot"></span>
+    <p>이 페이지는 <b>샘플 상품(예시)</b>으로 만든 제작용 스토어입니다 · 실제 판매 전 상품·가격이 확정됩니다</p>
+    <a href="mailto:jaw00214@naver.com">문의 jaw00214@naver.com</a>
+  </div>
+</div>
+
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="#top">
+      <span class="brand-mark">FITROOM</span>
+      <span class="brand-sub">mannequin fitting studio</span>
+    </a>
+    <nav class="nav" aria-label="카테고리">
+      <a href="#lookbook">룩북</a>
+      <a href="#catalog" data-filter="outer">아우터</a>
+      <a href="#catalog" data-filter="top">상의</a>
+      <a href="#catalog" data-filter="bottom">하의</a>
+      <a href="#catalog" data-filter="shoes">신발</a>
+      <a href="#catalog" data-filter="point">가방·포인트</a>
+    </nav>
+    <div class="hdr-act">
+      <button class="btn btn-quiet" type="button" data-open-bot>코디봇</button>
+      <a class="btn btn-ink" href="#studio">피팅 스튜디오</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Mannequin fitting studio · 2026 winter</p>
+        <h1>입어보지 않아도,<br><em>어떻게 어울리는지</em><br>보이니까.</h1>
+        <p class="lead">아우터·상의·하의·신발을 마네킹 위에 한 겹씩 입혀보세요. 색과 실루엣이 어떻게 겹치는지 바로 보이고, 고른 코디의 세트 합계까지 그 자리에서 계산됩니다. 고르기 어려운 날엔 코디봇에게 3가지만 알려주세요.</p>
+        <div class="hero-act">
+          <a class="btn btn-ink btn-lg" href="#studio">피팅 스튜디오 시작하기</a>
+          <button class="btn btn-line btn-lg" type="button" data-open-bot>코디봇에게 물어보기</button>
+        </div>
+        <ul class="hero-meta">
+          <li><b>20</b><span>샘플 상품</span></li>
+          <li><b>5</b><span>카테고리</span></li>
+          <li><b>100%</b><span>정적 파일</span></li>
+        </ul>
+      </div>
+      <div class="hero-stage">
+        <div class="hero-frame">
+          <div class="hero-figure" id="heroFigure" aria-hidden="true"></div>
+          <span class="hero-tag t1">오버핏 코트</span>
+          <span class="hero-tag t2">니트 · 슬랙스</span>
+          <span class="hero-tag t3">페니 로퍼</span>
+        </div>
+        <p class="hero-note"><span class="pulse"></span>상품 카드의 <b>‘입혀보기’</b> 한 번이면 이 화면이 바뀝니다</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STUDIO ================= -->
+  <section class="section studio" id="studio">
+    <div class="wrap">
+      <header class="sec-head">
+        <div>
+          <p class="sec-no"><span>01</span> Fitting studio</p>
+          <h2>마네킹 피팅 스튜디오</h2>
+        </div>
+        <p class="sec-desc">카탈로그에서 <b>입혀보기</b>를 누르면 같은 카테고리의 아이템이 교체되며 마네킹에 바로 입혀집니다. 체형과 배경을 바꿔 실제 착장에 가깝게 확인해 보세요.</p>
+      </header>
+
+      <div class="studio-grid">
+        <div class="stage">
+          <div class="stage-top">
+            <span class="stage-live"><i></i>LIVE FITTING</span>
+            <span class="stage-name" id="lookName">아직 아무것도 입지 않은 마네킹</span>
+          </div>
+          <div class="stage-canvas" id="stageCanvas" aria-live="polite"></div>
+          <div class="stage-tools">
+            <div class="tool">
+              <span class="tool-label">체형</span>
+              <div class="seg" id="bodySeg" role="group" aria-label="마네킹 체형">
+                <button type="button" data-body="female" class="on">여성 실루엣</button>
+                <button type="button" data-body="male">남성·공용</button>
+              </div>
+            </div>
+            <div class="tool">
+              <span class="tool-label">배경 무드</span>
+              <div class="seg seg-mood" id="moodSeg" role="group" aria-label="배경 무드">
+                <button type="button" data-mood="studio" class="on">스튜디오</button>
+                <button type="button" data-mood="street">골목</button>
+                <button type="button" data-mood="cafe">카페</button>
+                <button type="button" data-mood="night">야간</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="panel" aria-label="현재 코디">
+          <div class="panel-head">
+            <h3>현재 코디 <span id="wornCount">0</span>/5</h3>
+            <button class="link" type="button" id="resetBtn">코디 초기화</button>
+          </div>
+          <div class="panel-body">
+            <ul class="outfit" id="outfitList"></ul>
+            <div class="panel-side">
+              <div class="panel-total">
+                <span>세트 합계</span>
+                <strong id="totalPrice">0원</strong>
+              </div>
+              <a class="btn btn-ink btn-wide" id="orderBtn" href="mailto:jaw00214@naver.com">이 코디 그대로 주문·문의하기</a>
+              <p class="panel-note">선택한 품목·색상·총액이 메일 제목과 본문에 자동으로 채워집니다.</p>
+              <div class="panel-bot">
+                <div class="bot-face" aria-hidden="true">🤖</div>
+                <div>
+                  <strong>고르기 어렵다면</strong>
+                  <p>상황·취향·예산만 알려주세요. 코디봇이 마네킹에 바로 입혀드려요.</p>
+                </div>
+              </div>
+              <button class="btn btn-line btn-wide" type="button" data-open-bot>코디봇에게 추천받기</button>
+              <div class="panel-tips" id="panelTips"></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CATALOG ================= -->
+  <section class="section catalog" id="catalog">
+    <div class="wrap">
+      <header class="sec-head">
+        <div>
+          <p class="sec-no"><span>02</span> Curated selection</p>
+          <h2>이번 시즌 셀렉션</h2>
+        </div>
+        <p class="sec-desc">20종은 모두 <b>샘플 상품(예시)</b>입니다. 위탁 상품을 등록할 때는 <code>data/items.js</code>에 한 항목만 추가하면 카드·마네킹·코디봇에 함께 반영됩니다.</p>
+      </header>
+
+      <div class="filters" id="filters" role="group" aria-label="상품 필터">
+        <button type="button" data-filter="all" class="on">전체 <span>20</span></button>
+        <button type="button" data-filter="outer">아우터 <span>4</span></button>
+        <button type="button" data-filter="top">상의 <span>5</span></button>
+        <button type="button" data-filter="bottom">하의 <span>4</span></button>
+        <button type="button" data-filter="shoes">신발 <span>4</span></button>
+        <button type="button" data-filter="point">가방·포인트 <span>3</span></button>
+      </div>
+
+      <div class="grid" id="catalogGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= LOOKBOOK ================= -->
+  <section class="section lookbook" id="lookbook">
+    <div class="wrap">
+      <header class="sec-head">
+        <div>
+          <p class="sec-no"><span>03</span> Lookbook</p>
+          <h2>이번 주의 세 가지 코디</h2>
+        </div>
+        <p class="sec-desc">이미 완성된 코디로 시작하고 싶다면. 한 번 누르면 스튜디오의 마네킹이 그 룩으로 바뀝니다.</p>
+      </header>
+      <div class="looks" id="looks"></div>
+    </div>
+  </section>
+
+  <!-- ================= BOT BAND ================= -->
+  <section class="botband">
+    <div class="wrap botband-in">
+      <div>
+        <p class="sec-no light"><span>04</span> Style bot</p>
+        <h2>옷 고르기 어려운 날,<br>코디봇에게 맡기세요.</h2>
+        <p>오늘의 상황 · 선호 스타일 · 예산, 세 가지만 고르면 아우터부터 신발까지 한 세트를 골라 마네킹에 입혀드립니다. 마음에 들지 않으면 다른 조합을 계속 추천해 드려요.</p>
+      </div>
+      <div class="botband-act">
+        <button class="btn btn-paper btn-lg" type="button" data-open-bot>코디봇 시작하기</button>
+        <span>3단계 · 약 20초</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= REVIEWS ================= -->
+  <section class="section reviews" id="reviews">
+    <div class="wrap">
+      <header class="sec-head">
+        <div>
+          <p class="sec-no"><span>05</span> Reviews</p>
+          <h2>코디 후기 · 방문자 댓글</h2>
+        </div>
+        <p class="sec-desc">스튜디오에서 입혀본 코디가 어땠는지 남겨 주세요. 지금은 내 기기에만 저장되는 미리보기 모드입니다.</p>
+      </header>
+
+      <div class="review-grid">
+        <form class="review-form" id="reviewForm" novalidate>
+          <div class="rf-row">
+            <label class="field">
+              <span>닉네임</span>
+              <input type="text" id="rvName" maxlength="16" placeholder="익명" autocomplete="nickname">
+            </label>
+            <div class="field">
+              <span>별점</span>
+              <div class="stars" id="starPick" role="radiogroup" aria-label="별점">
+                <button type="button" data-star="1" aria-label="1점">★</button>
+                <button type="button" data-star="2" aria-label="2점">★</button>
+                <button type="button" data-star="3" aria-label="3점">★</button>
+                <button type="button" data-star="4" aria-label="4점">★</button>
+                <button type="button" data-star="5" aria-label="5점">★</button>
+              </div>
+            </div>
+          </div>
+          <label class="field">
+            <span>후기 <small>현재 코디가 함께 저장됩니다</small></span>
+            <textarea id="rvText" rows="4" maxlength="400" placeholder="예) 코트에 니트 넣으니까 생각보다 덜 부해 보여서 좋았어요."></textarea>
+          </label>
+          <div class="rf-look" id="rvLook">코디를 입혀보면 여기에 함께 담깁니다.</div>
+          <div class="rf-foot">
+            <span class="rf-count"><b id="rvCount">0</b>/400</span>
+            <button class="btn btn-ink" type="submit">후기 등록</button>
+          </div>
+        </form>
+
+        <div class="review-list-wrap">
+          <div class="review-notice">
+            ※ 현재 미리보기 모드(내 기기에만 저장) · GitHub/Giscus 연동 시 전체 방문자 공유 댓글로 전환
+          </div>
+          <ul class="review-list" id="reviewList"></ul>
+          <div class="giscus-slot">
+            <div id="giscus-comments" data-mapping="pathname" data-repo="OWNER/REPO" data-repo-id="" data-category="Comments" data-category-id=""></div>
+            <p class="giscus-hint">Giscus 연동 자리 — <code>data-repo</code>에 저장소를 넣고 giscus 스크립트를 붙이면 이 영역이 전체 방문자 공유 댓글로 바뀝니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap ftr-in">
+    <div class="ftr-brand">
+      <span class="brand-mark">FITROOM</span>
+      <p>마네킹 피팅 스튜디오로 시작하는 패션 셀렉션숍.<br>모든 상품은 위탁 판매 예시(샘플)입니다.</p>
+    </div>
+    <div class="ftr-col">
+      <h4>문의</h4>
+      <a href="mailto:jaw00214@naver.com">jaw00214@naver.com</a>
+      <p>코디 문의 · 사이즈 · 배송</p>
+    </div>
+    <div class="ftr-col">
+      <h4>안내</h4>
+      <p>본 페이지는 제작 샘플이며 실제 결제 기능은 연결되지 않았습니다.</p>
+      <p>사업자등록번호 · 통신판매업신고: 판매 개시 전 기재</p>
+    </div>
+  </div>
+  <div class="wrap ftr-base">
+    <span>© 2026 FITROOM — Sample store</span>
+    <span>Designed as a static, image-free build</span>
+  </div>
+</footer>
+
+<!-- ================= BOT MODAL ================= -->
+<div class="modal" id="botModal" aria-hidden="true">
+  <div class="modal-bg" data-close></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="botTitle">
+    <header class="modal-head">
+      <div class="bot-id">
+        <span class="bot-avatar" aria-hidden="true">🤖</span>
+        <div>
+          <strong id="botTitle">코디봇</strong>
+          <span>세 가지만 고르면 코디가 완성돼요</span>
+        </div>
+      </div>
+      <button class="icon-btn" type="button" data-close aria-label="닫기">✕</button>
+    </header>
+    <div class="steps" id="botSteps"><i class="on"></i><i></i><i></i></div>
+    <div class="modal-body" id="botBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data/items.js"></script>
+<script src="assets/garments.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
