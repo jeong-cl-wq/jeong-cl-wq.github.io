@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CreatorKit — 무료 유튜브 제목·썸네일·대본 프롬프트 도구</title>
+<meta name="description" content="유튜브 A-to-Z 스타터 봇(질문형 가이드), 제목 구조 스캐너, 썸네일 가독성·쇼츠 가림영역 시뮬레이터, 떡상 롱폼·숏폼 대본 프롬프트 빌더. 가입·서버 없이 100% 브라우저에서 무료로.">
+<meta name="theme-color" content="#07080c">
+<meta property="og:title" content="CreatorKit — 업로드 전 30초, 제목·썸네일·대본 점검">
+<meta property="og:description" content="무료 유튜버 툴 4종: 유튜브 A-to-Z 스타터 봇 · 떡상 대본 프롬프트 빌더 · 썸네일/쇼츠 가림영역 시뮬레이터 · 제목 구조 스캐너. 회원가입·서버 없음. KR/EN.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23ff4b3e'/%3E%3Cpath d='M12 9.5v13l10-6.5z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top" aria-label="CreatorKit">
+      <span class="brand-mark"><svg viewBox="0 0 16 16" fill="none"><path d="M4 2.6v10.8L13.2 8 4 2.6z" fill="#fff"/></svg></span>
+      Creator<em>Kit</em>
+    </a>
+    <nav class="top-nav" aria-label="Tools">
+      <a href="#prompt" data-i18n="nav.prompt">대본 프롬프트</a>
+      <a href="#thumb" data-i18n="nav.thumb">썸네일·쇼츠</a>
+      <a href="#title" data-i18n="nav.title">제목 스캐너</a>
+      <a href="#bot" data-i18n="nav.bot">A-to-Z 봇</a>
+      <a href="#pro" data-i18n="nav.pro">Pro 팩</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="langKo" class="on" data-lang="ko">한국어</button>
+      <button type="button" id="langEn" data-lang="en">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow"><i></i><span data-i18n="hero.eyebrow">FREE CREATOR TOOLS · NO SIGN-UP</span></span>
+    <h1 data-i18n-html="hero.h1">업로드 전 30초,<br><span>제목 · 썸네일 · 대본</span>을 점검하세요.</h1>
+    <p class="lead" data-i18n="hero.lead">유튜브를 시작하는 한국·글로벌 크리에이터를 위한 무료 웹툴 4종. 아무것도 모르는 분도 질문 5개로 채널 컨셉과 첫 영상 3편을 받는 A-to-Z 스타터 봇부터, 제목·썸네일·대본 도구까지. 가입도, 서버 전송도 없습니다.</p>
+    <div class="hero-cta">
+      <a class="btn primary" href="#bot"><span class="ico">🤖</span><span data-i18n="hero.cta1">A-to-Z 스타터 봇 시작하기</span></a>
+      <a class="btn ghost" href="#prompt"><span class="ico">✍</span><span data-i18n="hero.cta3">무료 도구 4종 보기</span></a>
+      <a class="btn ghost" href="#pro"><span class="ico">✦</span><span data-i18n="hero.cta2">Pro 팩 미리보기 · ₩9,900 / $9.99</span></a>
+    </div>
+    <div class="hero-stats">
+      <div><b>4</b><span data-i18n="hero.s1">무료 도구</span></div>
+      <div><b>0</b><span data-i18n="hero.s2">서버 전송 · 가입 없음</span></div>
+      <div><b>KR / EN</b><span data-i18n="hero.s3">한·영 동시 지원</span></div>
+      <div><b>100%</b><span data-i18n="hero.s4">브라우저에서 동작</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 01 PROMPT BUILDER ================= -->
+<section class="tool" id="prompt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">01 · SCRIPT PROMPT BUILDER</div>
+        <h2 data-i18n="pb.h2">만능 떡상 대본 프롬프트 빌더</h2>
+        <p data-i18n="pb.p">채널 주제·타깃·길이·훅 스타일을 고르면, ChatGPT·Claude·Gemini 등 어떤 AI에 붙여 넣어도 바로 롱폼·숏폼 대본이 나오는 완성형 프롬프트를 만듭니다. 생성 후 자유롭게 수정하고 복사하세요.</p>
+      </div>
+      <span class="pill" data-i18n="pb.pill">100% 브라우저 · 무료</span>
+    </div>
+
+    <div class="card">
+      <div class="pb-grid">
+        <!-- LEFT: inputs -->
+        <div>
+          <h3 class="card-title" data-i18n="pb.inTitle">영상 조건 고르기</h3>
+          <div class="grid2">
+            <div class="field">
+              <label for="pbTopic" data-i18n="pb.topic">채널 주제</label>
+              <input class="inp" id="pbTopic" type="text" maxlength="80" data-i18n-ph="pb.topicPh" placeholder="예: 30대 직장인 재테크">
+            </div>
+            <div class="field">
+              <label for="pbAudience" data-i18n="pb.audience">타깃 시청자</label>
+              <input class="inp" id="pbAudience" type="text" maxlength="120" data-i18n-ph="pb.audiencePh" placeholder="예: 월급은 벌지만 모으는 법을 모르는 사회초년생">
+            </div>
+            <div class="field">
+              <label for="pbFormat" data-i18n="pb.format">영상 길이</label>
+              <select class="inp" id="pbFormat">
+                <option value="shorts" data-i18n="pb.fmtShorts">숏폼 · 쇼츠 45~60초</option>
+                <option value="long" data-i18n="pb.fmtLong">롱폼 · 5~10분</option>
+                <option value="both" data-i18n="pb.fmtBoth">둘 다 (숏폼 + 롱폼)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pbScriptLang" data-i18n="pb.scriptLang">대본 언어</label>
+              <select class="inp" id="pbScriptLang">
+                <option value="ko" data-i18n="pb.slKo">한국어 대본</option>
+                <option value="en" data-i18n="pb.slEn">English script</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field" style="margin-top:14px">
+            <span class="lbl" data-i18n="pb.hook">훅 스타일 (첫 3초)</span>
+            <div class="hooks" role="radiogroup" aria-label="Hook style">
+              <label class="hook"><input type="radio" name="pbHook" value="loss" checked>
+                <span><b><i>⚠</i><span data-i18n="pb.hkLoss">손실회피</span></b><small data-i18n="pb.hkLossD">지금 이대로면 잃는 것을 먼저 보여주기</small></span></label>
+              <label class="hook"><input type="radio" name="pbHook" value="number">
+                <span><b><i>#</i><span data-i18n="pb.hkNum">숫자대비</span></b><small data-i18n="pb.hkNumD">구체적 숫자로 규모와 격차를 강조</small></span></label>
+              <label class="hook"><input type="radio" name="pbHook" value="twist">
+                <span><b><i>↺</i><span data-i18n="pb.hkTwist">반전</span></b><small data-i18n="pb.hkTwistD">통념을 소개한 뒤 “근데 사실은…”</small></span></label>
+              <label class="hook"><input type="radio" name="pbHook" value="secret">
+                <span><b><i>🔒</i><span data-i18n="pb.hkSecret">비밀폭로</span></b><small data-i18n="pb.hkSecretD">아무도 말해주지 않는 정보로 호기심 열기</small></span></label>
+            </div>
+          </div>
+
+          <div class="grid3" style="margin-top:14px">
+            <div class="field">
+              <label for="pbTone" data-i18n="pb.tone">말투</label>
+              <select class="inp" id="pbTone">
+                <option value="friendly" data-i18n="pb.tnFriendly">친근한 반말</option>
+                <option value="pro" data-i18n="pb.tnPro">신뢰감 있는 존댓말</option>
+                <option value="fast" data-i18n="pb.tnFast">빠른 템포 정보형</option>
+                <option value="story" data-i18n="pb.tnStory">스토리텔링</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pbCta" data-i18n="pb.cta">영상 끝 CTA</label>
+              <select class="inp" id="pbCta">
+                <option value="sub" data-i18n="pb.ctaSub">구독 유도</option>
+                <option value="save" data-i18n="pb.ctaSave">저장(나중에 보기)</option>
+                <option value="comment" data-i18n="pb.ctaComment">댓글 참여</option>
+                <option value="link" data-i18n="pb.ctaLink">프로필 링크 클릭</option>
+                <option value="none" data-i18n="pb.ctaNone">없음 (여운형 마무리)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pbExtra" data-i18n="pb.extra">꼭 담을 내용 (선택)</label>
+              <input class="inp" id="pbExtra" type="text" maxlength="140" data-i18n-ph="pb.extraPh" placeholder="예: 2027년 달라지는 연말정산">
+            </div>
+          </div>
+
+          <div class="row" style="margin-top:18px">
+            <button type="button" class="btn primary" id="pbGenerate"><span class="ico">✦</span><span data-i18n="pb.gen">프롬프트 생성</span></button>
+            <button type="button" class="btn ghost" id="pbReset"><span class="ico">↺</span><span data-i18n="pb.reset">초기화</span></button>
+            <span class="tagline" data-i18n="pb.hint">생성된 프롬프트는 오른쪽에서 직접 고칠 수 있습니다.</span>
+          </div>
+          <p class="note" style="margin-top:12px" data-i18n-html="pb.note"><b>떡상 = 클릭과 시청 지속.</b> 프롬프트에는 첫 3초 훅, 열린 고리, 패턴 인터럽트, 구체적 행동, CTA까지 요청하도록 설계되어 있습니다. 조회수를 보장하지는 않습니다.</p>
+        </div>
+
+        <!-- RIGHT: output -->
+        <div class="pb-out-wrap">
+          <h3 class="card-title" data-i18n="pb.outTitle">완성형 프롬프트 (수정 가능)</h3>
+          <textarea class="pb-out" id="pbOut" spellcheck="false" aria-label="Generated prompt"></textarea>
+          <div class="pb-toolbar">
+            <button type="button" class="btn small primary" id="pbCopy"><span class="ico">⧉</span><span data-i18n="pb.copy">원클릭 복사</span></button>
+            <span class="pb-meta" id="pbMeta"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 THUMBNAIL ================= -->
+<section class="tool" id="thumb">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">02 · THUMBNAIL &amp; SHORTS SIMULATOR</div>
+        <h2 data-i18n="th.h2">썸네일 가독성 · 쇼츠 가림영역 · 피드 시뮬레이터</h2>
+        <p data-i18n="th.p">이미지 파일을 올리거나 유튜브 링크를 붙여 넣으면 모바일/PC 피드 미리보기와 쇼츠 하단·우측 가림영역을 실제 좌표로 보여주고, 밝기·대비·모바일 축소 시 시인성을 픽셀 단위로 측정합니다.</p>
+      </div>
+      <span class="pill" data-i18n="th.pill">이미지 서버 전송 없음</span>
+    </div>
+
+    <div class="card">
+      <div class="th-top">
+        <div class="field">
+          <label for="thUrl" data-i18n="th.url">유튜브 영상 URL</label>
+          <div class="row" style="flex-wrap:nowrap">
+            <input class="inp" id="thUrl" type="url" inputmode="url" data-i18n-ph="th.urlPh" placeholder="https://www.youtube.com/watch?v=… 또는 https://youtu.be/…">
+            <button type="button" class="btn primary" id="thLoad"><span data-i18n="th.load">불러오기</span></button>
+          </div>
+          <span class="note" data-i18n="th.urlNote">oEmbed로 제목·채널명을, i.ytimg.com에서 썸네일을 불러옵니다. 조회수는 공개 경로로 제공되지 않아 표시하지 않습니다.</span>
+        </div>
+        <div class="field">
+          <span class="lbl" data-i18n="th.file">이미지 파일</span>
+          <div class="drop" id="thDrop">
+            <input type="file" id="thFile" accept="image/*" class="sr">
+            <label for="thFile" class="btn small" data-i18n="th.pick">파일 선택</label>
+            <span class="dtext" id="thDropText" data-i18n="th.dropText">여기로 이미지를 끌어다 놓아도 됩니다 (JPG·PNG·WebP)</span>
+            <button type="button" class="btn small ghost" id="thDemo" data-i18n="th.demo">데모 이미지</button>
+          </div>
+          <span class="note" id="thStatus" data-i18n="th.statusIdle">아직 이미지가 없습니다. 파일 선택 · URL · 데모 이미지 중 하나로 시작하세요.</span>
+        </div>
+      </div>
+
+      <div class="th-layout">
+        <!-- analysis -->
+        <div class="card" style="padding:18px;background:var(--panel3)">
+          <h3 class="card-title" data-i18n="th.analysis">가독성 분석</h3>
+          <div class="empty-state" id="thEmpty" data-i18n="th.empty">이미지를 불러오면 여기에 점수와 측정값이 표시됩니다.</div>
+          <div id="thResult" class="hide">
+            <div class="score-box">
+              <div class="ring" id="thRing" style="--v:0"><b><span id="thScore">0</span><small>/100</small></b></div>
+              <div class="score-txt">
+                <b id="thGrade">—</b>
+                <span id="thGradeSub"></span>
+              </div>
+            </div>
+            <div id="thMetrics"></div>
+            <div class="palette" id="thPalette" aria-label="Dominant colors"></div>
+            <ul class="warns" id="thWarns"></ul>
+            <p class="note" style="margin-top:12px" data-i18n="th.disc">점수는 픽셀 밝기·대비·채도·엣지 밀도 기반의 가독성 휴리스틱입니다. 클릭률(CTR)이나 조회수를 예측하지 않습니다.</p>
+          </div>
+        </div>
+
+        <!-- preview stage -->
+        <div>
+          <div class="stage-head">
+            <div class="seg" role="group" aria-label="Device">
+              <button type="button" id="segMobile" class="on" data-i18n="th.mobile">모바일</button>
+              <button type="button" id="segPc" data-i18n="th.pc">PC 홈</button>
+            </div>
+            <div class="seg" role="group" aria-label="Theme">
+              <button type="button" id="segDark" class="on" data-i18n="th.dark">다크</button>
+              <button type="button" id="segLight" data-i18n="th.light">라이트</button>
+            </div>
+            <span class="spacer"></span>
+            <button type="button" class="btn small" id="thZonesBtn"><span class="ico">▦</span><span data-i18n="th.zones">쇼츠 가림영역 표시</span></button>
+          </div>
+
+          <div class="sim-wrap">
+            <!-- mobile phone feed -->
+            <div class="phone" id="phoneMock">
+              <div class="notch"></div>
+              <div class="feed" id="feedCard">
+                <div class="fthumb" id="fThumb" style="background-image:linear-gradient(135deg,#20283c,#3d2a2a)">
+                  <span class="dur">08:42</span>
+                </div>
+                <div class="fmeta">
+                  <span class="avatar"></span>
+                  <div style="min-width:0">
+                    <div class="ftitle" id="fTitle" data-i18n="th.sampleTitle">내 영상 제목이 여기에 두 줄까지 표시됩니다</div>
+                    <div class="fsub"><span class="ch" id="fChannel" data-i18n="th.sampleChannel">내 채널</span></div>
+                    <div class="fsub" data-i18n="th.sampleViews">조회수 1.2만회 · 3시간 전</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PC grid -->
+            <div class="pc-grid hide" id="pcMock">
+              <div class="prow">
+                <div class="pcard">
+                  <div class="fthumb" id="pThumb" style="background-image:linear-gradient(135deg,#20283c,#3d2a2a)"></div>
+                  <div class="ftitle" id="pTitle" data-i18n="th.sampleTitle">내 영상 제목이 여기에 두 줄까지 표시됩니다</div>
+                  <div class="fsub" id="pChannel" data-i18n="th.sampleChannel">내 채널</div>
+                  <div class="fsub" data-i18n="th.sampleViews">조회수 1.2만회 · 3시간 전</div>
+                </div>
+                <div class="pcard dim" aria-hidden="true">
+                  <div class="fthumb" style="background-image:linear-gradient(135deg,#1c2233,#2a2233)"></div>
+                  <div class="ftitle" data-i18n="th.otherTitle">다른 추천 영상</div>
+                  <div class="fsub" data-i18n="th.otherChannel">다른 채널</div>
+                  <div class="fsub" data-i18n="th.sampleViews">조회수 1.2만회 · 3시간 전</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- shorts frame -->
+            <div class="shorts-col">
+              <div class="shorts-frame" id="shortsFrame">
+                <div class="sg"></div>
+                <div class="sright" aria-hidden="true">
+                  <span class="sbtn"><svg viewBox="0 0 24 24"><path d="M12 21s-7.6-4.7-9.7-9.2C.7 8.1 2.5 4.5 6 4.5c2 0 3.4 1 4.2 2.2.8-1.2 2.3-2.2 4.2-2.2 3.5 0 5.3 3.6 3.7 7.3C19.6 16.3 12 21 12 21z"/></svg></span>
+                  <span class="sbtn"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 1 1-3.1-6.3L21 4.5V12h-7.2l2.4-2.4A5.6 5.6 0 1 0 17 12h4z"/></svg></span>
+                  <span class="sbtn"><svg viewBox="0 0 24 24"><path d="M14 4l7 7-7 7v-4.2C8.5 13.8 5.2 15.4 3 19c.6-5.6 4.2-9.7 11-10.2V4z"/></svg></span>
+                </div>
+                <div class="zone zright"><span data-i18n="th.zoneRight">우측 UI 가림</span></div>
+                <div class="zone zbottom"><span data-i18n="th.zoneBottom">하단 가림 — 제목·채널·설명</span></div>
+                <div class="sbottom">
+                  <div class="sch"><i></i><span id="sChannel" data-i18n="th.sampleChannel">내 채널</span></div>
+                  <div class="stitle" id="sTitle" data-i18n="th.sampleTitle">내 영상 제목이 여기에 두 줄까지 표시됩니다</div>
+                  <div class="ssub" data-i18n="th.sound">♫ 원본 오디오 · Shorts</div>
+                </div>
+              </div>
+              <div class="shorts-note" data-i18n="th.shortsNote">쇼츠는 세로 9:16 중앙 크롭으로 표시됩니다. 핵심 텍스트·얼굴은 하단 19%·우측 15%를 피하세요.</div>
+              <div class="note hide" id="thZoneWarn" style="text-align:center;max-width:216px"></div>
+            </div>
+          </div>
+          <p class="note" style="margin-top:10px" data-i18n="th.simNote">모바일 피드는 실제 앱과 비슷한 비율의 시뮬레이션이며, 기기·버전에 따라 여백이 조금 다를 수 있습니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 03 TITLE SCANNER ================= -->
+<section class="tool" id="title">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">03 · TITLE STRUCTURE SCANNER</div>
+        <h2 data-i18n="ts.h2">제목 구조 스캐너</h2>
+        <p data-i18n="ts.p">한글·영문 제목을 넣으면 모바일에서 잘리는 지점(25~30자 / 50자)을 눈으로 보여주고, 숫자·대비·호기심·손실 같은 후킹 요소가 들어 있는지 규칙 기반으로 점검합니다.</p>
+      </div>
+      <span class="pill" data-i18n="ts.pill">규칙 기반 · CTR 예측 아님</span>
+    </div>
+
+    <div class="card">
+      <div class="ts-grid">
+        <div>
+          <div class="field">
+            <label for="tsInput" data-i18n="ts.label">영상 제목</label>
+            <input class="inp ts-input" id="tsInput" type="text" maxlength="120" data-i18n-ph="ts.ph" placeholder="예: 월급 300만원인데 0원 모으는 사람이 놓치는 3가지">
+          </div>
+          <div class="ts-meter"><i id="tsBar" style="width:0%"></i></div>
+          <div class="ts-marks"><span>0</span><span data-i18n="ts.mark25">25 안전</span><span data-i18n="ts.mark30">30 모바일 잘림</span><span>50</span><span>100</span></div>
+          <div class="ts-status"><b id="tsStatusTitle">—</b><span id="tsCount"></span></div>
+
+          <div class="badges" id="tsBadges"></div>
+          <div class="hook-type">
+            <small data-i18n="ts.hookType">감지된 제목 유형</small>
+            <b id="tsHookName">—</b>
+            <p id="tsHookDesc"></p>
+          </div>
+          <ul class="ts-tips" id="tsTips"></ul>
+          <div class="row" style="margin-top:12px">
+            <button type="button" class="btn small ghost" id="tsDemo" data-i18n="ts.demo">예시 제목 넣기</button>
+            <button type="button" class="btn small ghost" id="tsClear" data-i18n="ts.clear">지우기</button>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="card-title" data-i18n="ts.preview">피드에서 보이는 모습</h3>
+          <div class="row" style="align-items:flex-start">
+            <div class="phone-title-demo">
+              <div class="pt-head"><span data-i18n="ts.mobileFeed">모바일 홈 피드</span><span>9:41</span></div>
+              <div class="pt-text" id="tsPhoneTitle">—</div>
+            </div>
+          </div>
+          <div class="pc-demo">
+            <small data-i18n="ts.pcFeed">PC 홈 피드 제목 (약 50자까지)</small>
+            <span id="tsPcTitle">—</span>
+          </div>
+          <p class="note" style="margin-top:10px" data-i18n="ts.widthNote">한글 1자 = 표시폭 1.0, 영문·숫자는 그보다 좁게 계산합니다. 모바일은 표시폭 25~30 초과부터 두 줄 잘림이 시작되고, 50을 넘으면 PC에서도 잘릴 수 있습니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content:space-between;margin-bottom:12px">
+        <h3 class="card-title" style="margin:0" data-i18n="ts.checkTitle">업로드 전 체크리스트 12</h3>
+        <div class="check-prog"><span data-i18n="ts.checkProg">완료</span> <b id="tsCheckCount">0 / 12</b>
+          <button type="button" class="btn small ghost" id="tsCheckReset" data-i18n="ts.checkReset">체크 초기화</button></div>
+      </div>
+      <div class="check-list" id="tsCheckList"></div>
+      <p class="note" style="margin-top:10px" data-i18n="ts.checkSave">체크 상태는 이 브라우저(localStorage)에만 저장됩니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 A-TO-Z STARTER BOT ================= -->
+<section class="tool" id="bot">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">04 · YOUTUBE A-TO-Z STARTER BOT</div>
+        <h2 data-i18n-html="bot.h2">아무것도 모르는 사람을 위한<br>유튜브 A-to-Z 스타터 봇</h2>
+        <p data-i18n="bot.p">질문 5개에 고르기만 하면, 내 상황에 맞는 채널 컨셉 3가지 · 첫 영상 3편 기획안 · 채널 개설부터 전화 인증·첫 업로드까지 A-to-Z 체크리스트를 만들어 줍니다. 정답은 없으니 지금 상태 그대로 골라도 됩니다.</p>
+      </div>
+      <span class="pill" data-i18n="bot.pill">무료 · 질문 5개 · 가입 없음</span>
+    </div>
+
+    <div class="card bot-card">
+      <div class="bot-wrap">
+        <!-- chat column -->
+        <div class="chat-card">
+          <div class="chat-head">
+            <span class="bot-ava">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="7" width="16" height="12" rx="4" fill="#ff4b3e"/><circle cx="9.5" cy="13" r="1.4" fill="#fff"/><circle cx="14.5" cy="13" r="1.4" fill="#fff"/><path d="M12 3.5v3.5M9 21v-2M15 21v-2" stroke="#ffb648" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </span>
+            <div>
+              <b data-i18n="bot.name">CreatorKit 스타터 봇</b>
+              <small data-i18n="bot.role">질문 5개로 채널 시작 플랜을 만들어 드려요</small>
+            </div>
+            <span class="spacer"></span>
+            <div class="bot-dots" id="botDots" aria-hidden="true"></div>
+          </div>
+          <div class="chat-log" id="botLog" aria-live="polite"></div>
+          <div class="chat-q" id="botQuestion">
+            <div class="q-num" id="botQNum"></div>
+            <div class="q-text" id="botQText"></div>
+            <div class="q-chips" id="botChips"></div>
+            <div class="row" style="margin-top:12px">
+              <button type="button" class="btn small ghost hide" id="botBack"><span data-i18n="bot.back">← 이전 질문</span></button>
+              <button type="button" class="btn small ghost hide" id="botRestart"><span data-i18n="bot.restart">↺ 처음부터 다시</span></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- what you get -->
+        <div class="bot-side">
+          <div class="side-card">
+            <div class="side-kicker" data-i18n="bot.freeTag">FREE · 무료로 받는 것</div>
+            <h3 data-i18n="bot.getH">답변을 마치면 이렇게 나와요</h3>
+            <ul class="side-list">
+              <li><b data-i18n="bot.get1b">맞춤 채널 컨셉 3가지</b><span data-i18n="bot.get1s">얼굴·목소리 공개 여부와 관심 분야에 맞춘 포지셔닝, 시그니처 시리즈, 수익화 각도</span></li>
+              <li><b data-i18n="bot.get2b">첫 영상 3편 기획안</b><span data-i18n="bot.get2s">제목 · 첫 3초 훅 · 3단 구성 · CTA까지 바로 촬영할 수 있는 초안</span></li>
+              <li><b data-i18n="bot.get3b">채널 개설 · 전화 인증 · 업로드 A-to-Z</b><span data-i18n="bot.get3s">Google 계정·2단계 인증, youtube.com/verify 전화 인증, 첫 업로드 설정 18단계 체크리스트</span></li>
+            </ul>
+            <div class="side-pro">
+              <span class="side-pro-tag" data-i18n="bot.proTag">PRO에서 이어지는 것</span>
+              <ul>
+                <li data-i18n="bot.pro1">첫 30일 풀 캘린더</li>
+                <li data-i18n="bot.pro2">0명 수익화 퍼널 설계표</li>
+                <li data-i18n="bot.pro3">스튜디오 CSV 정밀 진단기</li>
+                <li data-i18n="bot.pro4">떡상 대본·제목 100선</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- results -->
+      <div class="bot-result hide" id="botResult"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRO ================= -->
+<section class="pro" id="pro">
+  <div class="wrap">
+    <div class="pro-shell">
+      <div class="pro-inner">
+        <div class="pro-head">
+          <div>
+            <span class="pill red">PRO PACK · ONE-TIME</span>
+            <h2 data-i18n-html="pro.h2">무료로 점검했다면, 이제<br>진짜 숫자로 진단하세요.</h2>
+            <p data-i18n="pro.p">구독 없이 1회 결제. 내 유튜브 스튜디오 CSV의 실제 노출·CTR로 “썸네일 문제 vs 내용 문제”를 갈라내는 오프라인 진단기와, 롱폼·숏폼 대본·제목 100선을 한 번에 받습니다.</p>
+          </div>
+          <div class="price-box">
+            <div class="was" data-i18n="pro.was">정가 ₩19,900</div>
+            <div class="price" data-i18n="pro.price">₩9,900</div>
+            <div class="unit" data-i18n="pro.unit">1회 결제 · 구독 없음 · 평생 소장</div>
+            <div class="pro-buy">
+              <button type="button" class="btn primary" id="buyKr"><span class="ico">🛒</span><span data-i18n="pro.buyKr">CTEE에서 구매 · ₩9,900</span></button>
+              <button type="button" class="btn" id="buyEn"><span class="ico">🌍</span><span data-i18n="pro.buyEn">Gumroad · $9.99</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pro-cards">
+          <!-- P1 -->
+          <div class="pro-card">
+            <div class="pc-top">
+              <span class="tag">P1</span>
+              <span class="lock"><svg viewBox="0 0 24 24"><path d="M17 9V7a5 5 0 0 0-10 0v2H5v12h14V9h-2zM9 7a3 3 0 0 1 6 0v2H9V7zm3 12a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg><span data-i18n="pro.lock">Pro 포함</span></span>
+            </div>
+            <h3 data-i18n="pro.p1h">유튜브 스튜디오 CSV 진짜 노출·CTR 정밀 진단기</h3>
+            <p data-i18n="pro.p1p">스튜디오에서 내려받은 CSV를 끌어다 놓으면, 실제 노출수·클릭률·평균 조회율로 영상을 4가지 유형으로 자동 분류하고 우선 고칠 영상을 뽑아 줍니다.</p>
+            <div class="pro-mock">
+              <div class="quad-mini">
+                <div class="q1"><span data-i18n="pro.q1">잘됨 · 확장</span><small data-i18n="pro.q1d">CTR↑ 유지율↑</small></div>
+                <div class="q2"><span data-i18n="pro.q2">썸네일·제목 문제</span><small data-i18n="pro.q2d">CTR↓ 유지율↑</small></div>
+                <div class="q3"><span data-i18n="pro.q3">내용·전개 문제</span><small data-i18n="pro.q3d">CTR↑ 유지율↓</small></div>
+                <div class="q4"><span data-i18n="pro.q4">둘 다 약함</span><small data-i18n="pro.q4d">CTR↓ 유지율↓</small></div>
+              </div>
+            </div>
+            <ul>
+              <li data-i18n="pro.p1b1">노출수·노출 클릭률·평균 시청 지속시간·평균 조회율을 자동 인식 (한국어·영어 스튜디오 CSV)</li>
+              <li data-i18n="pro.p1b2">“썸네일 문제 vs 내용 문제” 자동 분류 + 우선순위 Top 5</li>
+              <li data-i18n="pro.p1b3">내 CSV는 서버로 가지 않고 브라우저에서만 분석 — 오프라인 HTML로 영구 사용</li>
+              <li data-i18n="pro.p1b4">진단 결과 CSV 저장 · 인쇄/PDF 리포트</li>
+            </ul>
+          </div>
+
+          <!-- P2 -->
+          <div class="pro-card">
+            <div class="pc-top">
+              <span class="tag">P2</span>
+              <span class="lock"><svg viewBox="0 0 24 24"><path d="M17 9V7a5 5 0 0 0-10 0v2H5v12h14V9h-2zM9 7a3 3 0 0 1 6 0v2H9V7zm3 12a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg><span data-i18n="pro.lock">Pro 포함</span></span>
+            </div>
+            <h3 data-i18n="pro.p2h">떡상(Outlier) 패턴 DB &amp; 롱폼·숏폼 대본·제목 100선</h3>
+            <p data-i18n="pro.p2p">공개 RSS에서 직접 수집한 스냅샷으로 “채널 평균 대비 몇 배 터졌는지”를 역설계한 패턴과, 바로 써먹는 제목 50 + 대본 설계도 50.</p>
+            <div class="pro-mock">
+              <div class="mock-row"><span class="dot"></span><span class="blur">채널 평균 대비 10배 터진 영상의 제목 패턴</span><span class="lk"><svg viewBox="0 0 24 24"><path d="M17 9V7a5 5 0 0 0-10 0v2H5v12h14V9h-2z"/></svg>Pro</span></div>
+              <div class="mock-row"><span class="dot" style="background:var(--amber)"></span><span class="blur">99%가 반대로 하는 돈 모으는 습관</span><span class="lk"><svg viewBox="0 0 24 24"><path d="M17 9V7a5 5 0 0 0-10 0v2H5v12h14V9h-2z"/></svg>Pro</span></div>
+              <div class="mock-row"><span class="dot" style="background:var(--lime)"></span><span class="blur">아무도 말해주지 않던 직장인 사이드잡</span><span class="lk"><svg viewBox="0 0 24 24"><path d="M17 9V7a5 5 0 0 0-10 0v2H5v12h14V9h-2z"/></svg>Pro</span></div>
+            </div>
+            <ul>
+              <li data-i18n="pro.p2b1">공개 채널 RSS 수집 스냅샷: 영상별 아웃라이어 배수(조회수 ÷ 채널 중위) · 수집일 명시</li>
+              <li data-i18n="pro.p2b2">롱폼 제목 25 + 쇼츠 제목 25 (한국어·영어, 구조 태그 포함)</li>
+              <li data-i18n="pro.p2b3">롱폼 대본 설계도 25 + 숏폼 대본 25 (훅·전개·CTA·썸네일 아이디어)</li>
+              <li data-i18n="pro.p2b4">노션에 바로 붙여넣는 마크다운 + 인쇄용 PDF</li>
+            </ul>
+          </div>
+
+          <!-- P3 wide -->
+          <div class="pro-card wide">
+            <div class="pc-top">
+              <span class="tag">P3</span>
+              <span class="lock"><svg viewBox="0 0 24 24"><path d="M17 9V7a5 5 0 0 0-10 0v2H5v12h14V9h-2zM9 7a3 3 0 0 1 6 0v2H9V7zm3 12a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg><span data-i18n="pro.lock">Pro 포함</span></span>
+            </div>
+            <h3 data-i18n="pro.p3h">첫 30일 풀 캘린더 + 0명 수익화 퍼널 설계표</h3>
+            <p data-i18n="pro.p3p">A-to-Z 봇 결과에 이어지는 실행 로드맵. 구독자 0명에서 시작해도 첫 영상 → 30일 업로드 → 첫 구독자·첫 수익화 접점까지 무엇을 며칠에 할지 표로 정리했습니다.</p>
+            <ul>
+              <li data-i18n="pro.p3b1">Day 1~30 일별 체크 캘린더 (채널 세팅·업로드·피드백 루프)</li>
+              <li data-i18n="pro.p3b2">조회 → 클릭 → 시청 → 구독 → 신뢰 → 전환 6단계 수익화 퍼널 설계표</li>
+              <li data-i18n="pro.p3b3">주간 KPI 표와 “0명일 때 할 수 있는 것 / 하지 말아야 할 것”</li>
+              <li data-i18n="pro.p3b4">노션용 마크다운 + 인쇄용 PDF</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pro-foot">
+          <div class="tick">
+            <span data-i18n="pro.t1">1회 결제 · 구독 없음</span>
+            <span data-i18n="pro.t2">유튜브 계정 연동 없음</span>
+            <span data-i18n="pro.t3">실시간·비공개 데이터 약속 안 함</span>
+            <span data-i18n="pro.t4">KR · EN 동시 제공</span>
+          </div>
+          <span class="note" id="proLinkNote" data-i18n="pro.linkNote">결제 링크는 상품 등록 후 연결됩니다.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="trust">
+      <div class="trust-card"><div class="ti">🔒</div><b data-i18n="trust.t1b">서버 전송 없음</b><p data-i18n="trust.t1p">업로드한 이미지와 CSV는 브라우저 밖으로 나가지 않습니다. 가입·로그인·쿠키 추적도 없습니다.</p></div>
+      <div class="trust-card"><div class="ti">📏</div><b data-i18n="trust.t2b">예측이 아니라 측정</b><p data-i18n="trust.t2p">점수는 규칙과 픽셀 계산입니다. “CTR 예측”, “조회수 보장” 같은 말은 쓰지 않습니다. Pro 진단은 내 CSV의 실제 숫자만 사용합니다.</p></div>
+      <div class="trust-card"><div class="ti">ℹ️</div><b data-i18n="trust.t3b">유튜브 공식 아님</b><p data-i18n="trust.t3p">YouTube와 제휴·후원 관계가 없습니다. 공개 썸네일(oEmbed·i.ytimg.com)과 사용자가 내려받은 CSV만 사용합니다.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <b style="color:var(--text)">CreatorKit</b> · <span data-i18n="foot.tag">유튜버를 위한 무료 브라우저 툴</span><br>
+      <a href="#prompt" data-i18n="nav.prompt">대본 프롬프트</a> · <a href="#thumb" data-i18n="nav.thumb">썸네일·쇼츠</a> · <a href="#title" data-i18n="nav.title">제목 스캐너</a> · <a href="#bot" data-i18n="nav.bot">A-to-Z 봇</a> · <a href="#pro" data-i18n="nav.pro">Pro 팩</a>
+    </div>
+    <div class="disc" data-i18n="foot.disc">YouTube는 Google LLC의 상표입니다. 이 도구는 YouTube와 제휴하거나 YouTube의 승인을 받은 것이 아닙니다. 표시되는 점수·진단은 참고용 가이드이며 조회수나 수익을 보장하지 않습니다. © 2026 CreatorKit</div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="assets/i18n.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
