@@ -320,6 +320,21 @@ ul,ol{margin:0;padding:0;list-style:none}
 .agency__mock-body .mk-row i:nth-child(2){background:#EADFD4}
 .agency__mock-body .mk-row i:nth-child(3){background:#E2E6DC}
 
+/* 디자인 스튜디오 스트립 (로고·간판·스티커 주문제작) */
+.design-strip{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.4vw,26px);display:grid;grid-template-columns:1.02fr 1.6fr auto;gap:18px 24px;align-items:center}
+.design-strip__head .ds-eyebrow{font-size:.68rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.design-strip__head b{display:block;font-size:1.06rem;font-weight:800;letter-spacing:-.035em;line-height:1.42;margin-top:7px}
+.design-strip__head p{font-size:.8rem;color:var(--muted);line-height:1.65;margin-top:5px;max-width:30ch}
+.design-strip__items{display:flex;flex-wrap:wrap;gap:8px}
+.design-strip__items a{display:flex;flex-direction:column;gap:2px;flex:1 1 132px;min-width:132px;padding:11px 13px;border-radius:var(--radius-sm);border:1px solid var(--line);background:#FCFAF5;transition:border-color .18s ease,background .18s ease,transform .18s ease}
+.design-strip__items a:hover{border-color:#D9CDB9;background:#fff;transform:translateY(-2px)}
+.design-strip__items span{font-size:.74rem;font-weight:700;color:var(--muted)}
+.design-strip__items b{font-size:.86rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.design-strip__items em{font-style:normal;font-size:.78rem;font-weight:800;color:var(--accent)}
+.design-strip .ds-cta{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:var(--radius-sm);background:var(--ink);color:#F7F3EB;font-size:.84rem;font-weight:800;white-space:nowrap;transition:background .18s ease,transform .18s ease}
+.design-strip .ds-cta:hover{background:#2C2721;transform:translateY(-2px)}
+.design-strip .ds-cta svg{width:16px;height:16px}
+
 /* 9. FAQ ---------------------------------------------------------------- */
 .faq{background:#fff;border-top:1px solid var(--line-2)}
 .faq__grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,4vw,56px);align-items:start}
@@ -587,6 +602,9 @@ ul,ol{margin:0;padding:0;list-style:none}
   .tcard__body{margin-top:0}
   .tcard__ghost{width:110px;right:-8px;bottom:-18px}
   .agency__box{grid-template-columns:1fr;gap:26px}
+  .design-strip{grid-template-columns:1fr;gap:16px}
+  .design-strip__head p{max-width:none}
+  .design-strip .ds-cta{justify-content:center}
   .agency__art{order:2}
   .agency__mock{max-width:100%}
   .faq__grid{grid-template-columns:1fr;gap:20px}
