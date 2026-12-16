@@ -175,7 +175,7 @@
         });
       }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     }
-    $$('.reveal:not(.is-in)').forEach(function (el) { io.observe(el); });
+    $$('.reveal:not(.is-in):not([data-rv])').forEach(function (el) { el.setAttribute('data-rv', '1'); io.observe(el); });
   }
 
   /* ---------- 6. 초기화 ---------- */

@@ -57,4 +57,25 @@
       if (e.key === 'Escape' && drawer.classList.contains('is-open')) close();
     });
   })();
+
+  /* 스크롤 등장 (.reveal) — 모든 페이지 공통 */
+  (function revealScan() {
+    var pending = function () {
+      return Array.prototype.slice.call(document.querySelectorAll('.reveal:not(.is-in):not([data-rv])'));
+    };
+    if (!('IntersectionObserver' in window)) {
+      pending().forEach(function (el) { el.classList.add('is-in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    function scan() {
+      pending().forEach(function (el) { el.setAttribute('data-rv', '1'); io.observe(el); });
+    }
+    scan();
+    window.revealScan = scan;
+  })();
 })();
