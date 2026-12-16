@@ -1363,6 +1363,8 @@ function recalc(){
 
 /* ============ 11. 초기화 ============ */
 load();
+/* 계산기는 퀴즈 완료 여부와 무관하게 PRO 영역에서 바로 동작해야 합니다 */
+if(!calcBuilt){ calcInit(); calcBuilt = true; }
 if(allAnswered()){
   quizEl.hidden = true; resultEl.hidden = false;
   renderResult();
