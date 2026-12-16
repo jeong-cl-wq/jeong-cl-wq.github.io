@@ -165,9 +165,16 @@
   /* ---------- 띠별 오늘의 운세 (12띠 순위) ---------- */
   function zodiacBoard() {
     var tKey = todayKey();
+    /* 12띠가 서로 다른 한 줄을 받도록 문장을 섞어 하나씩 배분합니다 */
+    var lines = ZLINES.slice();
+    var lr = rng(hash(tKey + '|zline'));
+    for (var k = lines.length - 1; k > 0; k--) {
+      var j = Math.floor(lr() * (k + 1)) % (k + 1);
+      var t = lines[k]; lines[k] = lines[j]; lines[j] = t;
+    }
     var rows = ZODIAC.map(function (z, i) {
       var r = rng(hash(tKey + '|zodiac|' + i));
-      return { i: i, z: z, weight: r(), line: pick(r, ZLINES) };
+      return { i: i, z: z, weight: r(), line: lines[i % lines.length] };
     });
     var sorted = rows.slice().sort(function (a, b) { return b.weight - a.weight; });
     sorted.forEach(function (row, idx) { row.rank = idx + 1; });
