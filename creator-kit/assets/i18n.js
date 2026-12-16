@@ -145,7 +145,7 @@
       "pro.p3b3": "주간 KPI 표와 “0명일 때 할 수 있는 것 / 하지 말아야 할 것”",
       "pro.p3b4": "노션용 마크다운 + 인쇄용 PDF",
       "pro.t1": "1회 결제 · 구독 없음", "pro.t2": "유튜브 계정 연동 없음", "pro.t3": "실시간·비공개 데이터 약속 안 함", "pro.t4": "KR · EN 동시 제공",
-      "pro.linkNote": "결제 링크는 상품 등록 후 연결됩니다.",
+      "pro.linkNote": "결제는 Gumroad에서 바로 가능합니다 · 국내 크티 등록 준비 중",
 
       "trust.t1b": "서버 전송 없음", "trust.t1p": "업로드한 이미지와 CSV는 브라우저 밖으로 나가지 않습니다. 가입·로그인·쿠키 추적도 없습니다.",
       "trust.t2b": "예측이 아니라 측정", "trust.t2p": "점수는 규칙과 픽셀 계산입니다. “CTR 예측”, “조회수 보장” 같은 말은 쓰지 않습니다. Pro 진단은 내 CSV의 실제 숫자만 사용합니다.",
@@ -430,7 +430,7 @@
       "pro.p3b3": "Weekly KPI table and “what to do / not do at 0 subscribers”",
       "pro.p3b4": "Notion Markdown + print-ready PDF",
       "pro.t1": "One-time · no subscription", "pro.t2": "No YouTube account access", "pro.t3": "No real-time or private-data promises", "pro.t4": "Korean & English included",
-      "pro.linkNote": "Checkout links will be connected after the product is listed.",
+      "pro.linkNote": "Checkout is live on Gumroad · Korean CTEE listing coming soon",
 
       "trust.t1b": "Nothing is uploaded", "trust.t1p": "Images and CSVs you load never leave your browser. No sign-up, login or tracking cookies.",
       "trust.t2b": "Measurement, not prediction", "trust.t2p": "Scores are rules and pixel math. We never say “CTR prediction” or “guaranteed views”. The Pro diagnostic uses only the real numbers in your CSV.",
