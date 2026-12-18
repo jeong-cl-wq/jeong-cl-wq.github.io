@@ -3,15 +3,249 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>모찌랩 디지털 스토어 | 2027 가계부·스티커·사주</title>
-<meta name="description" content="모찌랩이 직접 만든 2027 디지털 상품을 한곳에서. 살림·육아 자동 가계부, 크림냥 스티커, 무료 스티커 체험팩 0원, 세탁·살림 꿀팁, 무료 사주, 미니게임까지.">
-<meta property="og:title" content="모찌랩 — 살림은 가볍게, 디지털은 귀엽게">
-<meta property="og:description" content="2027 가계부 · 크림냥 스티커 · 무료 사주 · 세탁 꿀팁 · 미니게임">
+<title>모찌랩 — 바로 쓰는 디지털 앱과 주문 제작 | Mochi Lab</title>
+<meta name="description" content="가계부·크리에이터·세금·사주·카드뉴스까지, 브라우저에서 바로 쓰는 작은 앱 5종과 1개월 무료 체험권. 그리고 홈페이지·디자인 주문문의.">
+<meta property="og:title" content="모찌랩 — 바로 쓰는 디지털 앱과 주문 제작">
+<meta property="og:description" content="1개월 무료 체험권으로 먼저 써보고, 계속 쓸 때만 한 번 결제. 홈페이지·디자인은 메일로 문의.">
+<meta name="theme-color" content="#FAF9F7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111110'/%3E%3Cpath d='M16 8c5.4 0 9.6 3.8 9.6 8.6S21.4 25.2 16 25.2 6.4 21.4 6.4 16.6 10.6 8 16 8z' fill='%23F7EFDF'/%3E%3Ccircle cx='12.8' cy='16.6' r='1.4' fill='%23111110'/%3E%3Ccircle cx='19.2' cy='16.6' r='1.4' fill='%23111110'/%3E%3Cpath d='M14.7 20c.9.8 1.7.8 2.6 0' stroke='%23111110' stroke-width='1.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#FAF9F7; --bg2:#F2EFE9; --ink:#111110; --ink2:#3B3831; --muted:#6E6A63; --faint:#9B968C;
+  --line:#E7E3DB; --line2:#EFEBE4; --card:#FFFFFF;
+  --accent:#D9502A; --accent-ink:#B03C1B; --accent-soft:#FBEDE7;
+  --green:#2C6E52; --green-soft:#E8F1EA; --mochi:#6047E0; --mochi-soft:#EEEAFE;
+  --dark:#0E0D0C; --dark2:#171614; --dark-line:#272420; --dark-muted:#98938A;
+  --sans:"Pretendard","Inter","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --maxw:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;letter-spacing:-.012em;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;font-feature-settings:"ss03","cv11"}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+img{max-width:100%;display:block}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-9999px;top:0;z-index:200;background:var(--ink);color:#fff;padding:12px 18px;border-radius:0 0 8px 0}
+.skip:focus{left:0}
+
+/* ── header ── */
+.hd{position:sticky;top:0;z-index:60;background:rgba(250,249,247,.86);backdrop-filter:blur(14px) saturate(1.2);border-bottom:1px solid var(--line2)}
+.hd__in{display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:-.04em;font-size:17px}
+.brand svg{width:26px;height:26px}
+.hd nav{display:flex;gap:22px;margin-left:12px}
+.hd nav a{font-size:14px;color:var(--muted);font-weight:500;letter-spacing:-.01em}
+.hd nav a:hover{color:var(--ink)}
+.hd__cta{margin-left:auto;display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:#FAF9F7;font-size:13.5px;font-weight:600;padding:9px 15px;border-radius:100px;white-space:nowrap}
+.hd__cta:hover{background:#2B2926}
+.hd__mob{display:none;margin-left:auto;font-size:13.5px;font-weight:600;padding:8px 13px;border:1px solid var(--line);border-radius:100px}
+
+/* ── primitives ── */
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--faint);text-transform:uppercase;font-feature-settings:"tnum"}
+.eyebrow b{color:var(--accent);font-weight:700}
+.h1{font-size:clamp(36px,5.4vw,64px);line-height:1.06;letter-spacing:-.05em;font-weight:700}
+.h2{font-size:clamp(26px,3.6vw,42px);line-height:1.14;letter-spacing:-.045em;font-weight:700}
+.h3{font-size:19px;line-height:1.3;letter-spacing:-.035em;font-weight:700}
+.lead{font-size:clamp(16px,1.5vw,19px);line-height:1.65;color:var(--muted);letter-spacing:-.015em}
+.small{font-size:13.5px;line-height:1.6;color:var(--muted)}
+.tiny{font-size:12px;line-height:1.55;color:var(--faint)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:100px;font-size:15px;font-weight:600;letter-spacing:-.015em;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
+.btn--ink{background:var(--ink);color:#FAF9F7}
+.btn--ink:hover{background:#2B2926}
+.btn--line{border:1px solid var(--line);background:#fff;color:var(--ink)}
+.btn--line:hover{border-color:#CFCAC0}
+.btn--accent{background:var(--accent);color:#fff}
+.btn--sm{min-height:40px;padding:0 16px;font-size:13.5px}
+.textlink{display:inline-flex;align-items:center;gap:5px;font-size:14px;font-weight:600;color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:2px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:100px;border:1px solid var(--line);background:#fff;font-size:12px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.chip--accent{border-color:#F1CFBE;background:var(--accent-soft);color:var(--accent-ink)}
+.chip--green{border-color:#C7DFD0;background:var(--green-soft);color:var(--green)}
+.chip--mochi{border-color:#D8D0FB;background:var(--mochi-soft);color:#432FAF}
+.chip--dark{background:#1B1A18;border-color:#2B2926;color:#EDE9E1}
+.sec{padding:112px 0;border-top:1px solid var(--line2)}
+.sec--first{border-top:0;padding-top:84px}
+.sec__head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:40px;align-items:end;margin-bottom:56px}
+.sec__head .lead{max-width:460px}
+
+/* ── hero ── */
+.hero{padding:72px 0 56px}
+.hero__grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:56px;align-items:center}
+.hero h1{margin:18px 0 22px}
+.hero .lead{max-width:520px}
+.hero__cta{display:flex;gap:10px;flex-wrap:wrap;margin:32px 0 30px}
+.hero__meta{display:flex;gap:22px;flex-wrap:wrap;padding-top:22px;border-top:1px solid var(--line)}
+.hero__meta div{font-size:13px;color:var(--muted);line-height:1.45}
+.hero__meta b{display:block;font-size:20px;color:var(--ink);letter-spacing:-.04em;font-weight:700}
+.stage{position:relative}
+.phone{position:relative;width:min(300px,78vw);margin:0 auto;border-radius:44px;background:#1A1816;padding:10px;box-shadow:0 50px 80px -50px rgba(17,17,16,.55),0 0 0 1px rgba(17,17,16,.08)}
+.phone::after{display:none}
+.phone img{border-radius:35px;width:100%;border:0}
+.phone--back{position:absolute;right:calc(50% - 300px);top:26px;width:min(260px,64vw);transform:rotate(3.5deg);opacity:.96;padding:8px;border-radius:38px;z-index:-1}
+.phone--back img{border-radius:31px}
+.stage__tag{display:none}
+.stage__tag span{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:100px;background:#fff;border:1px solid var(--line);box-shadow:0 16px 30px -22px rgba(17,17,16,.5);font-size:12.5px;font-weight:600;white-space:nowrap}
+.stage__tag span i{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block}
+.stage__tag span+span{margin-left:18px}
+.stage__tag span:nth-child(3){margin-left:4px}
+
+/* ── fact strip ── */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.facts div{padding:26px 24px;border-left:1px solid var(--line);}
+.facts div:first-child{border-left:0;padding-left:0}
+.facts span{display:block;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.facts b{display:block;font-size:20px;letter-spacing:-.04em;margin-top:4px;font-weight:600}
+.facts em{display:block;font-style:normal;font-size:13px;color:var(--muted);margin-top:2px}
+
+/* ── app rows ── */
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.78fr);gap:64px;align-items:center;padding:64px 0;border-top:1px solid var(--line2)}
+.app:first-of-type{border-top:0;padding-top:0}
+.app--rev{grid-template-columns:minmax(0,.78fr) minmax(0,1fr)}
+.app--rev .app__text{order:2}
+.app--rev .app__shot{order:1}
+.app__no{font-family:var(--mono);font-size:12px;color:var(--faint);letter-spacing:.02em}
+.app__name{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 12px}
+.app__name .h2{font-size:clamp(24px,2.8vw,34px)}
+.app__tag{font-size:15px;color:var(--muted);line-height:1.6;max-width:520px}
+.app__feats{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;margin:22px 0}
+.app__feats li{position:relative;padding-left:16px;font-size:14px;line-height:1.55;color:var(--ink2)}
+.app__feats li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--ink);opacity:.32}
+.app__price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:20px;font-size:13.5px;color:var(--muted);line-height:1.5}
+.app__price b{color:var(--ink);font-weight:700;font-size:15px}
+.app__price s{color:var(--faint)}
+.app__cta{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.app__shot{display:flex;justify-content:center;gap:14px;align-items:flex-end}
+.shot{width:min(250px,100%);border-radius:30px;border:1px solid var(--line);background:#fff;box-shadow:0 36px 60px -44px rgba(17,17,16,.55);overflow:hidden}
+.shot img{width:100%}
+.shot--sm{width:min(210px,100%);border-radius:26px}
+.shot-note{font-size:11.5px;color:var(--faint);text-align:center;margin-top:12px}
+
+/* ── trial ── */
+.trial{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tcard{display:flex;flex-direction:column;gap:6px;padding:24px;border:1px solid var(--line);border-radius:18px;background:#fff;min-height:250px}
+.tcard__top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.tcard__k{font-family:var(--mono);font-size:11px;color:var(--faint)}
+.tcard .h3{font-size:17px}
+.tcard p{font-size:13.5px;color:var(--muted);line-height:1.55}
+.tcard ul{margin-top:auto;padding-top:14px;display:flex;flex-direction:column;gap:5px}
+.tcard li{font-size:12.5px;color:var(--ink2);padding-left:12px;position:relative}
+.tcard li::before{content:"✓";position:absolute;left:0;color:var(--green);font-size:11px}
+.tcard .textlink{margin-top:14px;font-size:13px;align-self:flex-start}
+.tcard--lock{background:var(--bg2);border-style:dashed}
+
+/* ── stickers ── */
+.stick{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.scard{border:1px solid var(--line);border-radius:18px;background:#fff;overflow:hidden;display:flex;flex-direction:column}
+.scard__img{aspect-ratio:4/3;background:#F7F4EE;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.scard__img img{width:100%;height:100%;object-fit:cover;object-position:top}
+.scard__b{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.scard__b .h3{font-size:18px}
+.scard__b p{font-size:13.5px;color:var(--muted);line-height:1.55}
+.scard__meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.freebar{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:16px;padding:20px 24px;border:1px solid var(--line);border-radius:18px;background:var(--ink);color:#EFEBE2}
+.freebar b{font-size:16px;letter-spacing:-.03em}
+.freebar span{font-size:13.5px;color:#B8B2A6;flex:1;min-width:220px}
+.freebar a{color:#FAF9F7}
+
+/* ── order (dark) ── */
+.order{background:var(--dark);color:#F1EDE5;border-top:0;padding:112px 0}
+.order .eyebrow{color:#7E786E}
+.order .eyebrow b{color:#E9A78D}
+.order .h2{color:#FAF9F7}
+.order .lead{color:#A29C92}
+.order__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:56px;align-items:start;margin-top:48px}
+.oserv{display:grid;grid-template-columns:1fr;gap:0;border-top:1px solid var(--dark-line)}
+.oserv li{padding:22px 0;border-bottom:1px solid var(--dark-line);display:grid;grid-template-columns:34px 1fr;gap:14px}
+.oserv .k{font-family:var(--mono);font-size:12px;color:#7E786E;padding-top:3px}
+.oserv b{display:block;font-size:17px;font-weight:600;letter-spacing:-.03em}
+.oserv p{font-size:13.5px;color:#A29C92;line-height:1.6;margin-top:4px}
+.oproc{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:26px;border-top:1px solid var(--dark-line)}
+.oproc li{padding:18px 14px 0 0}
+.oproc .k{font-family:var(--mono);font-size:11px;color:#7E786E}
+.oproc b{display:block;font-size:14px;font-weight:600;margin-top:4px}
+.oproc p{font-size:12.5px;color:#8E887E;line-height:1.5;margin-top:2px}
+.ohonest{margin-top:26px;padding:16px 18px;border:1px solid var(--dark-line);border-radius:14px;font-size:12.5px;color:#A29C92;line-height:1.65}
+.ohonest b{color:#E6E1D7}
+.oform{background:var(--dark2);border:1px solid var(--dark-line);border-radius:20px;padding:26px}
+.oform h3{font-size:18px;letter-spacing:-.03em;color:#FAF9F7}
+.oform p{font-size:13px;color:#8E887E;line-height:1.55;margin-top:4px}
+.oform label{display:block;margin-top:16px}
+.oform label span{display:block;font-size:12px;color:#98938A;font-weight:600;margin-bottom:6px}
+.oform input,.oform select,.oform textarea{width:100%;background:#0F0E0D;border:1px solid #2C2925;border-radius:10px;padding:12px 13px;color:#F1EDE5;font:inherit;font-size:14.5px;letter-spacing:-.01em;appearance:none}
+.oform textarea{min-height:110px;resize:vertical}
+.oform input:focus,.oform select:focus,.oform textarea:focus{outline:none;border-color:#7E786E}
+.oform .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.oform .btn{margin-top:18px;width:100%}
+.oform .tiny{margin-top:10px;color:#77716A}
+
+/* ── faq ── */
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;justify-content:space-between;gap:20px;align-items:center;padding:22px 0;font-size:16.5px;font-weight:600;letter-spacing:-.025em;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"＋";font-weight:400;color:var(--faint);font-size:18px;flex:none}
+.faq details[open] summary::after{content:"－"}
+.faq details p{padding:0 0 24px;font-size:14.5px;color:var(--muted);line-height:1.7;max-width:760px}
+
+/* ── footer ── */
+.ft{border-top:1px solid var(--line);padding:44px 0 56px}
+.ft__in{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.ft__links{display:flex;gap:18px;flex-wrap:wrap}
+.ft__links a{font-size:13px;color:var(--muted)}
+.ft .tiny{margin-top:14px;max-width:760px}
+
+/* ── responsive ── */
+@media (max-width:960px){
+  .hd nav{display:none}
+  .hd__cta{display:none}
+  .hd__mob{display:inline-flex}
+  .hero__grid{grid-template-columns:1fr;gap:44px}
+  .stage{order:2}
+  .phone--back{right:8px}
+  .stage__tag{left:0}
+  .sec{padding:76px 0}
+  .sec__head{grid-template-columns:1fr;gap:14px;margin-bottom:36px}
+  .app,.app--rev{grid-template-columns:1fr;gap:30px;padding:44px 0}
+  .app--rev .app__text{order:1}.app--rev .app__shot{order:2}
+  .trial{grid-template-columns:1fr 1fr}
+  .stick{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr 1fr}
+  .facts div{border-left:0;padding:20px 0}
+  .facts div:nth-child(even){padding-left:20px;border-left:1px solid var(--line)}
+  .facts div:nth-child(n+3){border-top:1px solid var(--line)}
+  .order__grid{grid-template-columns:1fr;gap:40px}
+  .oproc{grid-template-columns:1fr 1fr}
+  .order{padding:80px 0}
+}
+@media (max-width:560px){
+  .wrap{padding:0 20px}
+  .hero{padding:48px 0 40px}
+  .sec{padding:60px 0}
+  .trial{grid-template-columns:1fr}
+  .app__feats{grid-template-columns:1fr}
+  .oform .row{grid-template-columns:1fr}
+  .stage__tag{display:none}
+  .phone--back{display:none}
+  .freebar{padding:18px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#FBFAF7">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231A1713'/%3E%3Cpath d='M16 8c5.6 0 10 4 10 9s-4.4 9-10 9-10-4-10-9 4.4-9 10-9z' fill='%23F7EFDF'/%3E%3Ccircle cx='12.6' cy='17' r='1.5' fill='%231A1713'/%3E%3Ccircle cx='19.4' cy='17' r='1.5' fill='%231A1713'/%3E%3Cpath d='M14.6 20.6c1 .9 1.8.9 2.8 0' stroke='%231A1713' stroke-width='1.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/site.css">
-<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+<meta property="og:url" content="https://jeong-cl-wq.github.io/">
+<meta property="og:site_name" content="모찌랩 Mochi Lab">
+<meta property="og:image" content="https://jeong-cl-wq.github.io/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="모찌랩 — 바로 쓰는 디지털 앱과 주문 제작">
+<meta name="twitter:description" content="1개월 무료 체험권으로 먼저 써보고, 계속 쓸 때만 한 번 결제. 홈페이지·디자인은 메일로 문의.">
+<meta name="twitter:image" content="https://jeong-cl-wq.github.io/assets/img/og-image.png">
+<link rel="canonical" href="https://jeong-cl-wq.github.io/">
 <!-- Mochi Lab analytics: Microsoft Clarity + Google Analytics 4 (GA4) -->
 <script type="text/javascript">
 (function(c,l,a,r,i,t,y){
@@ -31,644 +265,394 @@
 <body>
 <a class="skip" href="#main">본문으로 바로가기</a>
 
-<!-- 상단 공지바 -->
-<div class="noticebar">
-  <div class="wrap">
-    <span class="noticebar__tag">NOTICE</span>
-    <div class="noticebar__track" aria-live="off">
-      <div class="noticebar__item is-on"><b>0원 3종</b><span class="dot"></span>무료 스티커 체험팩 · 가계부 1개월 체험판 · 2027 무료 사주</div>
-    </div>
-    <a class="noticebar__mail" href="mailto:jaw00214@naver.com">jaw00214@naver.com</a>
-  </div>
-</div>
-
-<!-- 헤더 -->
-<header class="site-head">
-  <div class="wrap head-in">
-    <a class="brand" href="index.html" aria-label="모찌랩 디지털 스토어 홈">
-      <span class="brand__mark" aria-hidden="true">
-        <svg viewBox="0 0 32 32"><path d="M16 8c5.6 0 10 4 10 9s-4.4 9-10 9-10-4-10-9 4.4-9 10-9z" fill="#F7EFDF"/><circle cx="12.6" cy="17" r="1.5" fill="#1A1713"/><circle cx="19.4" cy="17" r="1.5" fill="#1A1713"/><path d="M14.6 20.6c1 .9 1.8.9 2.8 0" stroke="#1A1713" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle cx="16" cy="7.4" r="2.2" fill="#E2603A"/></svg>
-      </span>
-      <span class="brand__txt"><b>모찌랩</b><span>Living &amp; Digital Store</span></span>
+<header class="hd">
+  <div class="wrap hd__in">
+    <a class="brand" href="#top" aria-label="모찌랩 홈">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#111110"/><path d="M16 8c5.4 0 9.6 3.8 9.6 8.6S21.4 25.2 16 25.2 6.4 21.4 6.4 16.6 10.6 8 16 8z" fill="#F7EFDF"/><circle cx="12.8" cy="16.6" r="1.4" fill="#111110"/><circle cx="19.2" cy="16.6" r="1.4" fill="#111110"/><path d="M14.7 20c.9.8 1.7.8 2.6 0" stroke="#111110" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>
+      모찌랩
     </a>
-    <nav class="nav" aria-label="주요 메뉴">
-      <a href="#digital">디지털 스토어</a>
-      <a href="budget.html">가계부 체험</a>
-      <a href="play.html">매일 놀이터</a>
-      <a href="tips.html">살림 꿀팁</a>
-      <a href="ads.html">주문의뢰·협업·광고</a>
+    <nav aria-label="주요 메뉴">
+      <a href="#apps">앱</a>
+      <a href="#trial">1개월 체험권</a>
+      <a href="#stickers">스티커</a>
+      <a href="#order">주문문의</a>
+      <a href="#faq">FAQ</a>
     </nav>
-    <div class="head-actions">
-      <a class="icon-btn" href="tips.html" aria-label="세탁·살림 꿀팁 게시판">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19v3H6.5"/><path d="M8 7.5h7M8 11h5"/></svg>
-      </a>
-      <a class="icon-btn" href="game.html" aria-label="미니게임 하러 가기">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12a4 4 0 0 1 4 4v3a3 3 0 0 1-5.2 2L15 15H9l-1.8 2A3 3 0 0 1 2 15v-3a4 4 0 0 1 4-4z"/><path d="M8 11v2M7 12h2M16 11.5h.01M18 13.5h.01"/></svg>
-      </a>
-      <a class="head-cta" href="mailto:jaw00214@naver.com?subject=%5B%EB%AA%A8%EC%B0%8C%EB%9E%A9%5D%20%EC%83%81%ED%92%88%20%EB%AC%B8%EC%9D%98">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
-        구매·입고 문의
-      </a>
-      <button class="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="drawer"><span></span></button>
-    </div>
+    <a class="hd__cta" href="#apps">앱 무료로 켜보기</a>
+    <a class="hd__mob" href="#apps">앱 보기</a>
   </div>
 </header>
 
-<a class="adstrip" href="ads.html#banner" aria-label="기업 배너 광고 입점 문의">
-  <div class="wrap adstrip__in">
-    <span class="adstrip__tag">AD</span>
-    <div class="adstrip__body">
-      <b>여기에 기업·브랜드 배너 입점 가능</b>
-      <span>메인 상단 · 미니게임 스폰서 지면 / 노출 문의 받는 중</span>
-    </div>
-    <span class="adstrip__go">문의하기
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-    </span>
-  </div>
-</a>
-
 <main id="main">
+<a id="top"></a>
 
-  <!-- 히어로 -->
-  <section class="hero">
-    <div class="wrap hero__in">
-      <div class="hero__copy">
-        <span class="hero__kicker"><span class="pulse" aria-hidden="true"></span>2027 정미년 · 모찌랩 디지털 스토어</span>
-        <h1>살림은 가볍게,<br>디지털은 <em>귀엽게</em>.</h1>
-        <p class="hero__lead">2027년 살림은 <span class="mochi-txt">모찌랩</span>의 가계부·스티커로 가볍게 시작하세요. 세탁·주방·육아 꿀팁과 무료 사주, 미니게임까지 한곳에. 오늘은 무료로 써볼 수 있는 것부터.</p>
-        <div class="hero__cta">
-          <a class="btn btn--accent" href="budget.html">
-            가계부 무료 체험
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-          </a>
-          <a class="btn btn--ghost" href="https://ctee.kr/item/store/125353" target="_blank" rel="noopener">
-            무료 스티커 받기
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
-          </a>
-        </div>
-        <div class="hero__quick">
-          <a href="play.html"><i aria-hidden="true">🍀</i>매일 놀이터 <small>운세·테스트·게임</small></a>
-          <a href="ads.html"><i aria-hidden="true">📣</i>주문의뢰·협업·광고 <small>입점 문의</small></a>
-          <a href="https://ctee.kr/item/store/125332" target="_blank" rel="noopener"><i aria-hidden="true">📒</i>정식 가계부 <small>12,900원 · 크티</small></a>
-        </div>
-        <div class="hero__free">
-          <a class="chip" href="https://ctee.kr/item/store/125353" target="_blank" rel="noopener"><i aria-hidden="true"></i>무료 스티커 0원</a>
-          <a class="chip" href="budget.html"><i aria-hidden="true"></i>가계부 체험판 0원</a>
-          <a class="chip" href="saju.html"><i aria-hidden="true"></i>2027 무료 사주</a>
-        </div>
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="wrap hero__grid">
+    <div>
+      <p class="eyebrow"><b>MOCHI LAB</b> · 2027 TOOLS &amp; STUDIO</p>
+      <h1 class="h1">살림과 일에<br>바로 쓰는 작은 앱.</h1>
+      <p class="lead">가계부·크리에이터·세금·사주·카드뉴스까지. 브라우저에서 열면 바로 계산되고, 내 기록은 내 브라우저에만 저장됩니다. <strong style="color:var(--ink);font-weight:600">1개월 무료로 써보고, 계속 쓸 때만 한 번 결제.</strong></p>
+      <div class="hero__cta">
+        <a class="btn btn--ink" href="#apps">앱 5종 보기</a>
+        <a class="btn btn--line" href="#trial">1개월 무료 체험권</a>
       </div>
-
-      <div class="hero__art" aria-hidden="true">
-        <div class="art-stack">
-          <span class="art-spark art-spark--1">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.2 6.8L21 10l-6.8 2.2L12 19l-2.2-6.8L3 10l6.8-2.2z"/></svg>
-          </span>
-          <span class="art-spark art-spark--2">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.2 6.8L21 10l-6.8 2.2L12 19l-2.2-6.8L3 10l6.8-2.2z"/></svg>
-          </span>
-          <span class="art-spark art-spark--3">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.2 6.8L21 10l-6.8 2.2L12 19l-2.2-6.8L3 10l6.8-2.2z"/></svg>
-          </span>
-
-          <div class="art-card art-card--book">
-            <h4>2027 살림·육아 가계부</h4>
-            <p>1월 · 고정비 정리</p>
-            <div class="mini-plan">
-              <i></i><i></i><i class="on"></i><i></i><i></i><i class="hot"></i><i></i>
-              <i></i><i class="on"></i><i></i><i></i><i class="hot"></i><i></i><i></i>
-              <i></i><i></i><i></i><i class="on"></i><i></i><i></i><i class="hot"></i>
-              <i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i>
-            </div>
-          </div>
-
-          <div class="art-card art-card--sticker">
-            <div class="cat">
-              <svg viewBox="0 0 160 150" role="img" aria-label="크림냥 캐릭터">
-                <ellipse cx="80" cy="140" rx="42" ry="6" fill="#E9D9C6" opacity=".55"/>
-                <ellipse cx="80" cy="122" rx="33" ry="19" fill="#FDF3E1"/>
-                <path d="M40 66 35 26l31 17z" fill="#FBEFD9"/><path d="M45 57 43 36l19 11z" fill="#F3C3B7"/>
-                <path d="M120 66 125 26 94 43z" fill="#FBEFD9"/><path d="M115 57 117 36 98 47z" fill="#F3C3B7"/>
-                <ellipse cx="80" cy="78" rx="46" ry="42" fill="#FDF3E1"/>
-                <path d="M68 38c2 8 2 12 0 17M80 36v19M92 38c-2 8-2 12 0 17" stroke="#EED8B6" stroke-width="3.4" stroke-linecap="round" fill="none"/>
-                <ellipse cx="62" cy="78" rx="4.6" ry="6" fill="#2A231C"/>
-                <ellipse cx="98" cy="78" rx="4.6" ry="6" fill="#2A231C"/>
-                <circle cx="63.6" cy="75.6" r="1.5" fill="#fff"/><circle cx="99.6" cy="75.6" r="1.5" fill="#fff"/>
-                <ellipse cx="47" cy="90" rx="7" ry="4" fill="#F7C9BC" opacity=".85"/>
-                <ellipse cx="113" cy="90" rx="7" ry="4" fill="#F7C9BC" opacity=".85"/>
-                <path d="M76 88h8l-4 5z" fill="#D98C74"/>
-                <path d="M80 93c-.6 4.4-5.6 5.4-7.4 1.8M80 93c.6 4.4 5.6 5.4 7.4 1.8" stroke="#8A6B57" stroke-width="2" fill="none" stroke-linecap="round"/>
-                <path d="M28 78h12M30 88l11-3M132 78h-12M130 88l-11-3" stroke="#E2CBA7" stroke-width="2" stroke-linecap="round"/>
-                <ellipse cx="66" cy="132" rx="9" ry="6" fill="#FDF3E1"/><ellipse cx="94" cy="132" rx="9" ry="6" fill="#FDF3E1"/>
-              </svg>
-            </div>
-            <span class="tag">무료 스티커 0원</span>
-          </div>
-
-          <div class="art-card art-card--price">
-            <small>MOCHI LAB DIGITAL</small>
-            <b>12,900원</b>
-            <span>가계부 올인원 · 크티</span>
-          </div>
-
-          <div class="art-free"><span><b>0원</b>체험판·스티커</span></div>
-        </div>
+      <div class="hero__meta">
+        <div><b>5종</b>바로 쓰는 웹앱</div>
+        <div><b>4종</b>1개월 무료 체험권</div>
+        <div><b>53종</b>리디자인 스티커 + GIF</div>
+        <div><b>메일 1통</b>주문문의 응대</div>
       </div>
     </div>
-  </section>
-
-  <!-- 가계부 무료 체험 배너 -->
-  <section class="trial-banner" aria-label="가계부 1개월 무료 체험">
-    <div class="wrap">
-      <div class="trial-banner__box reveal">
-        <span class="trial-banner__badge">FREE 0원</span>
-        <div class="trial-banner__text">
-          <b>가계부 1개월 무료 체험 — 로그인 없이 지금 바로</b>
-          <span>예산·수입·지출을 적으면 남은 돈과 카테고리별 차트가 바로 계산되고, 이 브라우저에 자동 저장됩니다.</span>
-        </div>
-        <div class="trial-banner__cta">
-          <a class="btn btn--accent btn--sm" href="budget.html">웹에서 바로 체험</a>
-          <a class="btn btn--ghost btn--sm" href="https://ctee.kr/item/store/125359" target="_blank" rel="noopener">PDF 체험판 0원 받기</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 신뢰 스트립 -->
-  <div class="trust">
-    <div class="wrap trust__in">
-      <div class="trust__item">
-        <span class="trust__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10M8 11l4 4 4-4M5 19h14"/></svg></span>
-        <div><b>디지털 상품 즉시 다운로드</b><span>크티·검로드에서 결제</span></div>
-      </div>
-      <div class="trust__item">
-        <span class="trust__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M3 7h18v3H3zM12 7v13M12 7c-3 0-4.5-1-4.5-2.5S9 2.5 12 7c3-4.5 4.5-3.5 4.5-2S15 7 12 7z"/></svg></span>
-        <div><b>0원 상품 3종</b><span>스티커·체험판·사주</span></div>
+    <div class="stage" aria-label="가계부 체험 앱 화면">
+      <div class="phone phone--back" aria-hidden="true"><img src="captures/app04-saju-hero.png" alt=""></div>
+      <div class="phone"><img src="captures/app01-budget-dashboard.png" alt="2027 가계부 1개월 체험권 대시보드 화면 — 남은 예산, 도넛 차트, 카테고리 진행률"></div>
+      <div class="stage__tag" aria-hidden="true">
+        <span><i></i>로그인 없음 · 바로 계산</span>
+        <span>1월 체험권 열림 · 2~12월은 정식판</span>
       </div>
     </div>
   </div>
+</section>
 
-  <!-- ② 모찌랩 디지털 스토어 -->
-  <section class="section digital" id="digital">
-    <div class="wrap">
-      <div class="shead shead--row reveal">
-        <div class="shead__text">
-          <span class="eyebrow" style="color:var(--mochi)">Mochi Lab Digital</span>
-          <h2>2027년 살림은 파일로 가볍게</h2>
-          <p>가계부·스티커·플래너까지, 모찌랩이 직접 만든 디지털 상품입니다. 결제와 다운로드는 크티(CTEE)·검로드에서 바로 이루어집니다.</p>
-        </div>
-        <a class="btn btn--ghost btn--sm" href="https://ctee.kr/place/mochilab" target="_blank" rel="noopener">크티 스토어 전체 보기</a>
-      </div>
-
-      <div class="dgrid reveal">
-        <article class="dcard">
-          <div class="dcard__art">
-            <div class="dcard__badges"><span class="badge badge--best">BEST</span><span class="badge badge--mochi">가계부</span></div>
-            <svg viewBox="0 0 200 170" role="img" aria-label="2027 자동 가계부">
-              <rect x="50" y="24" width="102" height="126" rx="9" fill="#fff" stroke="#DCD3EE"/>
-              <path d="M50 33a9 9 0 0 1 9-9h84a9 9 0 0 1 9 9v22H50z" fill="#6047E0"/>
-              <path d="M62 40h44" stroke="#C9BCFF" stroke-width="4" stroke-linecap="round"/>
-              <path d="M62 50h28" stroke="#9F8BF2" stroke-width="3.4" stroke-linecap="round"/>
-              <g stroke="#E6DEFA" stroke-width="1.6">
-                <path d="M62 71h78M62 86h78M62 101h78M62 116h78M62 131h78"/>
-                <path d="M78 62v80M96 62v80M114 62v80M132 62v80"/>
-              </g>
-              <rect x="96" y="86" width="18" height="15" rx="3" fill="#F3A88E" opacity=".9"/>
-              <rect x="62" y="101" width="16" height="15" rx="3" fill="#C9BCFF"/>
-              <rect x="114" y="116" width="18" height="15" rx="3" fill="#FBD9C9"/>
-              <circle cx="60" cy="44" r="2.4" fill="#F3A88E"/>
-              <path d="M152 132l10 10-10 10" stroke="#B7A9F5" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-          <div class="dcard__body">
-            <span class="dcard__kind">Excel · PDF · 스티커</span>
-            <h3 class="dcard__name">2027 살림·육아 자동 가계부 올인원</h3>
-            <p class="dcard__desc">항목만 입력하면 월 합계·연간 그래프가 자동. 육아비·고정비 카테고리 포함.</p>
-            <div class="dcard__price"><b>12,900원</b></div>
-            <a class="dcard__buy" href="https://ctee.kr/item/store/125332" target="_blank" rel="noopener">바로 구매하기
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
-            </a>
-            <a class="dcard__sub" href="budget.html">1개월 무료로 먼저 써보기 →</a>
-          </div>
-        </article>
-
-        <article class="dcard">
-          <div class="dcard__art">
-            <div class="dcard__badges"><span class="badge badge--new">NEW</span><span class="badge badge--mochi">움직이는 스티커</span></div>
-            <svg viewBox="0 0 200 170" role="img" aria-label="크림냥 움직이는 스티커와 BGM 콤보">
-              <rect x="34" y="30" width="76" height="96" rx="9" fill="#FFF6EE" stroke="#E8D7C6" stroke-dasharray="5 5" transform="rotate(-7 72 78)"/>
-              <ellipse cx="104" cy="92" rx="30" ry="27" fill="#FDF3E1"/>
-              <path d="M78 74 75 50l20 11z" fill="#FBEFD9"/><path d="M126 74 129 50l-20 11z" fill="#FBEFD9"/>
-              <ellipse cx="104" cy="90" rx="30" ry="26" fill="#FDF3E1"/>
-              <ellipse cx="94" cy="88" rx="3.4" ry="4.4" fill="#2A231C"/>
-              <ellipse cx="114" cy="88" rx="3.4" ry="4.4" fill="#2A231C"/>
-              <path d="M100 96h8l-4 4z" fill="#D98C74"/>
-              <path d="M104 100c-.5 3.4-4 4-5.4 1.2M104 100c.5 3.4 4 4 5.4 1.2" stroke="#8A6B57" stroke-width="1.7" fill="none" stroke-linecap="round"/>
-              <ellipse cx="86" cy="98" rx="5" ry="3" fill="#F7C9BC"/>
-              <ellipse cx="122" cy="98" rx="5" ry="3" fill="#F7C9BC"/>
-              <g fill="#6047E0">
-                <circle cx="146" cy="52" r="5"/><rect x="149" y="30" width="3.4" height="24" rx="1.7"/>
-                <circle cx="162" cy="42" r="4"/><rect x="164" y="24" width="3" height="20" rx="1.5"/>
-              </g>
-              <g fill="#C9BCFF"><circle cx="52" cy="42" r="3"/><circle cx="40" cy="56" r="2"/><circle cx="150" cy="128" r="3"/></g>
-              <path d="M148 104c4-4 9-4 12 0" stroke="#F3A88E" stroke-width="3" fill="none" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <div class="dcard__body">
-            <span class="dcard__kind">GIF · MP3</span>
-            <h3 class="dcard__name">크림냥 움직이는 스티커 + BGM 콤보</h3>
-            <p class="dcard__desc">움직이는 스티커와 로파이 BGM을 함께. 메신저·영상 배경에 바로 사용.</p>
-            <div class="dcard__price"><b>6,900원</b></div>
-            <a class="dcard__buy" href="https://ctee.kr/item/store/125335" target="_blank" rel="noopener">바로 구매하기
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
-            </a>
-          </div>
-        </article>
-
-        <article class="dcard">
-          <div class="dcard__art">
-            <div class="dcard__badges"><span class="badge badge--free">FREE 0원</span></div>
-            <svg viewBox="0 0 200 170" role="img" aria-label="무료 스티커 체험팩">
-              <g transform="rotate(-6 100 88)">
-                <rect x="44" y="40" width="112" height="102" rx="10" fill="#fff" stroke="#E4DCEE"/>
-                <g fill="#FBEFD9" stroke="#EADCCB">
-                  <rect x="54" y="50" width="44" height="40" rx="8"/>
-                  <rect x="102" y="50" width="44" height="40" rx="8"/>
-                  <rect x="54" y="94" width="44" height="40" rx="8"/>
-                  <rect x="102" y="94" width="44" height="40" rx="8"/>
-                </g>
-                <g fill="#2A231C">
-                  <ellipse cx="70" cy="68" rx="2.6" ry="3.4"/><ellipse cx="82" cy="68" rx="2.6" ry="3.4"/>
-                  <ellipse cx="118" cy="68" rx="2.6" ry="3.4"/><ellipse cx="130" cy="68" rx="2.6" ry="3.4"/>
-                  <ellipse cx="70" cy="112" rx="2.6" ry="3.4"/><ellipse cx="82" cy="112" rx="2.6" ry="3.4"/>
-                  <ellipse cx="118" cy="112" rx="2.6" ry="3.4"/><ellipse cx="130" cy="112" rx="2.6" ry="3.4"/>
-                </g>
-                <g fill="#D98C74">
-                  <path d="M74 74h4l-2 2.6z"/><path d="M122 74h4l-2 2.6z"/>
-                  <path d="M74 118h4l-2 2.6z"/><path d="M122 118h4l-2 2.6z"/>
-                </g>
-              </g>
-              <circle cx="152" cy="46" r="24" fill="#2C6E52"/>
-              <text x="152" y="53" text-anchor="middle" font-family="system-ui,sans-serif" font-size="19" font-weight="900" fill="#fff">0</text>
-            </svg>
-          </div>
-          <div class="dcard__body">
-            <span class="dcard__kind">PNG · 무료 배포</span>
-            <h3 class="dcard__name">무료 스티커 체험팩</h3>
-            <p class="dcard__desc">크림냥 표정 스티커를 먼저 써보세요. 결제 없이 0원으로 받는 체험팩.</p>
-            <div class="dcard__price"><b>0원</b></div>
-            <a class="dcard__buy" href="https://ctee.kr/item/store/125353" target="_blank" rel="noopener">무료로 받기
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
-            </a>
-          </div>
-        </article>
-
-        <article class="dcard">
-          <div class="dcard__art">
-            <div class="dcard__badges"><span class="badge badge--free">FREE 0원</span><span class="badge badge--mochi">체험판</span></div>
-            <svg viewBox="0 0 200 170" role="img" aria-label="가계부 1개월 무료 체험판">
-              <rect x="52" y="26" width="96" height="122" rx="12" fill="#fff" stroke="#DCD3EE"/>
-              <rect x="60" y="38" width="80" height="20" rx="5" fill="#EEEAFE"/>
-              <text x="66" y="53" font-family="system-ui,sans-serif" font-size="9" font-weight="800" fill="#6047E0">1월 가계부</text>
-              <g stroke="#E6DEFA" stroke-width="1.4">
-                <path d="M60 72h80M60 88h80M60 104h80M60 120h80"/>
-              </g>
-              <g fill="#2C6E52">
-                <path d="m62 74 3 3 5-6" stroke="#2C6E52" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="m62 90 3 3 5-6" stroke="#2C6E52" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="m62 106 3 3 5-6" stroke="#2C6E52" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-              </g>
-              <rect x="82" y="78" width="44" height="3.6" rx="1.8" fill="#EDE7DC"/>
-              <rect x="82" y="94" width="30" height="3.6" rx="1.8" fill="#EDE7DC"/>
-              <rect x="82" y="110" width="38" height="3.6" rx="1.8" fill="#EDE7DC"/>
-              <circle cx="140" cy="130" r="20" fill="#6047E0"/>
-              <text x="140" y="134" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="900" fill="#fff">1개월</text>
-            </svg>
-          </div>
-          <div class="dcard__body">
-            <span class="dcard__kind">웹 체험 · 무료 PDF</span>
-            <h3 class="dcard__name">가계부 1개월 무료 체험판</h3>
-            <p class="dcard__desc">로그인 없이 이 브라우저에서 바로 쓰고, 굿노트 PDF 체험판은 크티에서 0원으로 받으세요.</p>
-            <div class="dcard__price"><b>0원</b></div>
-            <a class="dcard__buy" href="budget.html">웹에서 체험하기
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-            </a>
-            <a class="dcard__sub" href="https://ctee.kr/item/store/125359" target="_blank" rel="noopener">굿노트 PDF 체험판 0원 받기 →</a>
-          </div>
-        </article>
-
-        <article class="dcard">
-          <div class="dcard__art">
-            <div class="dcard__badges"><span class="badge badge--best">BUNDLE</span></div>
-            <svg viewBox="0 0 200 170" role="img" aria-label="검로드 플래너 번들">
-              <rect x="58" y="34" width="66" height="92" rx="7" fill="#EEEAFE" transform="rotate(-10 91 80)"/>
-              <rect x="70" y="30" width="66" height="96" rx="7" fill="#F7F3FF" stroke="#D9CFF6" transform="rotate(-4 103 78)"/>
-              <rect x="80" y="28" width="68" height="100" rx="7" fill="#fff" stroke="#D9CFF6"/>
-              <rect x="80" y="28" width="68" height="22" rx="7" fill="#6047E0"/>
-              <rect x="80" y="42" width="68" height="8" fill="#6047E0"/>
-              <g stroke="#E6DEFA" stroke-width="1.5">
-                <path d="M90 64h48M90 76h48M90 88h48M90 100h48M90 112h48"/>
-              </g>
-              <path d="M96 64v60M112 64v60M128 64v60" stroke="#EFE9FB" stroke-width="1.4"/>
-              <circle cx="146" cy="118" r="26" fill="#1A1713"/>
-              <text x="146" y="116" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="900" fill="#fff">$14.99</text>
-              <text x="146" y="128" text-anchor="middle" font-family="system-ui,sans-serif" font-size="6.4" font-weight="700" fill="#C9BCFF">ULTIMATE</text>
-              <g fill="#F3A88E"><circle cx="44" cy="52" r="4"/><circle cx="40" cy="122" r="3"/></g>
-            </svg>
-          </div>
-          <div class="dcard__body">
-            <span class="dcard__kind">Gumroad · Global</span>
-            <h3 class="dcard__name">크림냥 2027 얼티밋 플래너 번들</h3>
-            <p class="dcard__desc">플래너·가계부·스티커·월페이퍼를 한 번에. 영문판 포함 글로벌 버전.</p>
-            <div class="dcard__price"><b>$14.99</b></div>
-            <a class="dcard__buy" href="https://wogns7.gumroad.com/l/creamcat-2027-ultimate-bundle" target="_blank" rel="noopener">검로드에서 구매
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
-            </a>
-          </div>
-        </article>
-      </div>
-
-      <p class="dnote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
-        <span>결제·다운로드·환불은 각 판매처(크티, 검로드)의 정책을 따릅니다. 구매 링크는 해당 상품 페이지로 바로 연결됩니다.</span>
-      </p>
-    </div>
-  </section>
-
-  <!-- ③ 트래픽 유입 존 -->
-  <section class="section traffic" id="traffic">
-    <div class="wrap">
-      <div class="shead reveal">
-        <span class="eyebrow">Free Zone</span>
-        <h2>돈 안 내고 먼저 즐기는 3가지</h2>
-        <p>2027년 사주 풀이, 손이 심심할 때 할 미니게임, 그리고 세탁할 때 바로 써먹는 꿀팁까지 — 전부 무료입니다.</p>
-      </div>
-
-      <div class="tgrid">
-        <a class="tcard tcard--saju reveal" href="saju.html">
-          <span class="tcard__ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18 4.5 4.5 0 0 1 0-9 4.5 4.5 0 0 0 0-9z"/><circle cx="12" cy="7.5" r=".9" fill="currentColor"/><circle cx="16" cy="12" r=".9" fill="currentColor"/></svg>
-          </span>
-          <div class="tcard__body">
-            <span class="tcard__kicker">Free 0원</span>
-            <h3>2027 정미년<br>무료 사주 풀이</h3>
-            <p>생년월일만 넣으면 사주팔자·오행·신년 흐름을 10초에 정리해 드립니다.</p>
-            <span class="tcard__go">사주 보러 가기
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-            </span>
-          </div>
-          <span class="tcard__ghost" aria-hidden="true">
-            <svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="3"><circle cx="50" cy="44" r="26"/><path d="M34 68h32l6 22H28z"/></svg>
-          </span>
-        </a>
-
-        <a class="tcard tcard--game reveal" href="game.html">
-          <span class="tcard__ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12a4 4 0 0 1 4 4v3a3 3 0 0 1-5.2 2L15 15H9l-1.8 2A3 3 0 0 1 2 15v-3a4 4 0 0 1 4-4z"/><path d="M8 11v2M7 12h2M16 11.5h.01M18 13.5h.01"/></svg>
-          </span>
-          <div class="tcard__body">
-            <span class="tcard__kicker">Arcade</span>
-            <h3>먼지 잡는<br>살림 비행기 게임</h3>
-            <p>PC 방향키, 폰은 조이스틱. 떨어지는 먼지를 피하고 얼룩을 맞히세요.</p>
-            <span class="tcard__go">게임 하러 가기
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-            </span>
-          </div>
-          <span class="tcard__ghost" aria-hidden="true">
-            <svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="3"><path d="M12 62 88 38M52 50 40 34M52 50 66 62M52 50v22"/></svg>
-          </span>
-        </a>
-
-        <a class="tcard tcard--tips reveal" href="tips.html">
-          <span class="tcard__ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l1 3h3v15H5V6h3z"/><path d="M9 12h6M9 16h4"/></svg>
-          </span>
-          <div class="tcard__body">
-            <span class="tcard__kicker">10 Tips</span>
-            <h3>세탁·얼룩제거<br>살림 꿀팁 10편</h3>
-            <p>피·기름·와인 얼룩부터 패딩·니트 관리까지. 오늘 바로 따라 하는 순서로 정리했습니다.</p>
-            <span class="tcard__go">꿀팁 보러 가기
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-            </span>
-          </div>
-          <span class="tcard__ghost" aria-hidden="true">
-            <svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="3"><path d="M34 20 24 32l10 8-8 12 8 6-6 22h44l-6-22 8-6-8-12 10-8-10-12z"/></svg>
-          </span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 매일 놀이터 -->
-  <section class="section daily" id="daily">
-    <div class="wrap">
-      <div class="shead reveal">
-        <span class="eyebrow">Every Day</span>
-        <h2>매일 들르는 놀이터</h2>
-        <p>오늘의 운세·행운 번호, 10초 소비 유형 테스트, 짝맞추기까지 무료로.</p>
-      </div>
-
-      <div class="daily__grid">
-        <a class="daily__card daily__card--play reveal" href="play.html">
-          <span class="daily__kicker">매일 놀이터</span>
-          <h3>오늘의 운세부터<br>짝맞추기까지</h3>
-          <p>생년월일만 넣으면 행운 번호 6개, 6문항이면 내 소비 유형. 결과는 복사해서 단톡방에 바로.</p>
-          <ul class="daily__list">
-            <li>오늘의 띠별 운세 · 행운 번호</li>
-            <li>10초 소비·절약 유형 테스트</li>
-            <li>살림 아이템 짝맞추기</li>
-          </ul>
-          <span class="daily__go">놀이터 가기
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-          </span>
-        </a>
-
-      </div>
-
-      <a class="daily__ads reveal" href="ads.html">
-        <span class="daily__ads-tag">BUSINESS</span>
-        <div class="daily__ads-body">
-          <b>사장님·브랜드라면 — 주문의뢰 · 협업 · 광고</b>
-          <span>홈페이지·로고·간판 제작, 공구·제휴, 배너·스폰서 입점까지. 양식 복사 후 메일 한 통이면 접수됩니다.</span>
-        </div>
-        <span class="daily__ads-go">문의 창구 보기
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-        </span>
-      </a>
-    </div>
-  </section>
-
-  <!-- ④ 소상공인 웹제작 의뢰 배너 -->
-  <section class="agency" id="agency">
-    <div class="wrap">
-      <div class="agency__box reveal">
-        <div>
-          <span class="agency__eyebrow">For Small Business</span>
-          <h2>동네 가게 홈페이지,<br>한 장이면 이 정도가 됩니다</h2>
-          <p>카페·식당·미용실·공방 사장님을 위한 원페이지 홈페이지. 모바일 예약·문의 버튼까지 한 장에 담아 드립니다.</p>
-          <ul class="agency__list">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>업종별 샘플 2종</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>일정·납기 문의 시 협의</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>수정 2회 포함</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>모바일 우선 제작</li>
-          </ul>
-          <div class="agency__cta">
-            <a class="btn btn--accent" href="ads.html#order">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 8h14M7 13h10"/></svg>
-              올인원 패키지 보기
-            </a>
-            <a class="btn btn--ghost" href="agency/index.html" target="_blank" rel="noopener">홈페이지 샘플</a>
-            <a class="btn btn--ghost" href="mall-bot.html">쇼핑몰 A-to-Z 봇</a>
-          </div>
-        </div>
-        <div class="agency__art" aria-hidden="true">
-          <div class="agency__mock">
-            <div class="agency__mock-bar"><i></i><i></i><i></i></div>
-            <div class="agency__mock-body">
-              <div class="mk-eyebrow">DONGNE BAKERY</div>
-              <div class="mk-h">매일 아침 굽는<br>동네 빵집</div>
-              <div class="mk-p">예약·단체주문 · 오전 8시 오픈<br>전화 한 통이면 픽업 준비됩니다.</div>
-              <div class="mk-btns"><i></i><i></i></div>
-              <div class="mk-row"><i></i><i></i><i></i></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 로고·간판·커스텀 스티커 주문제작 -->
-      <div class="design-strip reveal">
-        <div class="design-strip__head">
-          <span class="ds-eyebrow">Design Studio</span>
-          <b>로고 · 간판 · 커스텀 스티커도<br>같이 만들어 드립니다</b>
-          <p>상호명과 원하는 분위기만 알려주시면 문의 시 일정·납기를 함께 협의해 안내드립니다.</p>
-        </div>
-        <div class="design-strip__items">
-          <a href="agency/design.html"><span>로고 디자인</span><b>시안 3종</b><em>29,000원</em></a>
-          <a href="agency/design.html"><span>간판 · 배너</span><b>고해상도 PNG·PDF</b><em>39,000원</em></a>
-          <a href="agency/design.html"><span>커스텀 스티커</span><b>반려동물 16종</b><em>29,000원</em></a>
-        </div>
-        <a class="ds-cta" href="agency/design.html">디자인 주문 보기
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section class="section faq">
-    <div class="wrap faq__grid">
-      <div class="reveal">
-        <span class="eyebrow">FAQ</span>
-        <h2 style="font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.34;letter-spacing:-.045em;font-weight:800;margin:14px 0 12px">주문 전에<br>많이 묻는 것들</h2>
-        <p style="color:var(--muted);font-size:.9rem;line-height:1.75">더 궁금한 점은 <a href="mailto:jaw00214@naver.com" style="color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:2px">jaw00214@naver.com</a> 으로 보내주세요. 영업일 기준 1~2일 안에 답장드립니다.</p>
-      </div>
-      <div class="faq__list reveal">
-        <details open>
-          <summary><span class="q">Q</span>디지털 상품은 어디서 결제하나요?<span class="plus" aria-hidden="true"></span></summary>
-          <div class="faq__a">가계부·스티커·플래너는 <b>크티(CTEE)</b>와 <b>검로드(Gumroad)</b>에서 결제·다운로드됩니다. 각 카드의 <b>바로 구매하기</b>를 누르면 해당 상품 페이지로 이동합니다. 파일은 결제 후 즉시 받을 수 있습니다.</div>
-        </details>
-        <details>
-          <summary><span class="q">Q</span>0원 상품도 진짜 무료인가요?<span class="plus" aria-hidden="true"></span></summary>
-          <div class="faq__a">네. <b>무료 스티커 체험팩</b>, <b>가계부 1개월 체험판</b>, <b>2027 무료 사주</b>는 결제 없이 이용할 수 있습니다. 가계부 체험판은 <a href="budget.html" style="color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:2px">가계부 체험 페이지</a>에서 로그인 없이 바로 쓰거나, 크티에서 굿노트 PDF로 0원에 받을 수 있습니다. 무료 사주는 이 사이트에서 바로 확인하실 수 있습니다.</div>
-        </details>
-        <details>
-          <summary><span class="q">Q</span>교환·환불은 어떻게 되나요?<span class="plus" aria-hidden="true"></span></summary>
-          <div class="faq__a">디지털 상품은 파일 특성상 <b>다운로드 후 환불이 제한</b>될 수 있으며, 자세한 기준은 크티·검로드 상품 페이지에 표시되어 있습니다. 결제·환불 분쟁은 각 플랫폼의 정책과 절차를 따릅니다.</div>
-        </details>
-        <details>
-          <summary><span class="q">Q</span>개인정보는 어디에 저장되나요?<span class="plus" aria-hidden="true"></span></summary>
-          <div class="faq__a">이 사이트는 별도 회원가입·로그인이 없습니다. 이메일로 보내주신 내용은 <b>답변 목적에만</b> 사용합니다.</div>
-        </details>
-      </div>
-    </div>
-  </section>
-
-
-</main>
-
-<!-- 푸터 -->
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="foot__top">
-      <div>
-        <div class="foot__brand">
-          <span class="brand__mark" aria-hidden="true">
-            <svg viewBox="0 0 32 32"><path d="M16 8c5.6 0 10 4 10 9s-4.4 9-10 9-10-4-10-9 4.4-9 10-9z" fill="#F7EFDF"/><circle cx="12.6" cy="17" r="1.5" fill="#1A1713"/><circle cx="19.4" cy="17" r="1.5" fill="#1A1713"/><path d="M14.6 20.6c1 .9 1.8.9 2.8 0" stroke="#1A1713" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>
-          </span>
-          <b>모찌랩</b>
-        </div>
-        <p class="foot__desc">모찌랩이 직접 만든 2027 디지털 상품. 가계부·스티커·플래너와 세탁·살림 꿀팁, 무료 사주·미니게임을 함께 나눕니다.</p>
-      </div>
-      <div>
-        <h4>SHOP</h4>
-        <div class="foot__links">
-          <a href="#digital">디지털 스토어</a>
-          <a href="https://ctee.kr/place/mochilab" target="_blank" rel="noopener">크티 스토어</a>
-          <a href="https://wogns7.gumroad.com" target="_blank" rel="noopener">검로드 스토어</a>
-        </div>
-      </div>
-      <div>
-        <h4>FREE</h4>
-        <div class="foot__links">
-          <a href="budget.html">가계부 1개월 체험</a>
-          <a href="play.html">매일 놀이터</a>
-          <a href="saju.html">2027 무료 사주</a>
-          <a href="game.html">미니게임</a>
-          <a href="tips.html">살림 꿀팁 10편</a>
-        </div>
-      </div>
-      <div>
-        <h4>CONTACT</h4>
-        <a class="foot__mail" href="mailto:jaw00214@naver.com">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
-          jaw00214@naver.com
-        </a>
-        <div class="foot__links" style="margin-top:10px">
-          <a href="ads.html">주문의뢰 · 협업 · 광고</a>
-        </div>
-        <p class="foot__note">상품 주문·입고 문의, 제작 의뢰, 공구·제휴, 배너 입점 모두 이메일로 받습니다. 영업일 기준 1~2일 안에 답장드립니다.</p>
-      </div>
-    </div>
-    <div class="foot__bottom">
-      <span>© 2026 Mochi Lab. All rights reserved.</span>
-      <span class="legal">
-        <span>디지털 상품 결제·환불은 크티·검로드 정책을 따릅니다</span>
-      </span>
-    </div>
-  </div>
-</footer>
-
-<!-- 모바일 드로어 -->
-<div class="drawer" id="drawer" aria-hidden="true">
-  <div class="drawer__scrim" data-drawer-close></div>
-  <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="메뉴">
-    <div class="drawer__top">
-      <span class="brand__txt"><b>모찌랩</b><span>Living &amp; Digital</span></span>
-      <button class="drawer__close" type="button" data-drawer-close aria-label="메뉴 닫기">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
-      </button>
-    </div>
-    <nav class="drawer__nav" aria-label="모바일 메뉴">
-      <a href="index.html#digital">디지털 스토어 <small>0원 포함</small></a>
-      <a href="budget.html">가계부 체험 <small>무료 · 로그인 없음</small></a>
-      <a href="play.html">매일 놀이터 <small>운세·테스트·게임</small></a>
-      <a href="tips.html">세탁·살림 꿀팁 <small>10편</small></a>
-      <a href="game.html">미니게임 <small>무료</small></a>
-      <a href="saju.html">2027 무료 사주 <small>0원</small></a>
-      <a href="ads.html">주문의뢰·협업·광고 <small>제작·공구·배너</small></a>
-      <a href="mall-bot.html">쇼핑몰 창업 A-to-Z 봇 <small>무료 진단</small></a>
-      <a href="agency/index.html">홈페이지 제작 샘플 <small>소상공인</small></a>
-      <a href="agency/design.html">로고·간판 디자인 <small>주문제작</small></a>
-    </nav>
-    <div class="drawer__foot">
-      <a class="btn btn--accent btn--block" href="ads.html#order">제작·협업 문의</a>
-      <a class="drawer__mail" href="mailto:jaw00214@naver.com">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
-        jaw00214@naver.com
-      </a>
-    </div>
+<!-- facts -->
+<div class="wrap">
+  <div class="facts">
+    <div><span>앱</span><b>5종</b><em>가계부 · 크리에이터 · 세금 · 사주 · 카드뉴스</em></div>
+    <div><span>체험권</span><b>1개월 · 0원</b><em>웹앱 · 엑셀 · 굿노트 PDF · 스티커</em></div>
+    <div><span>정식판</span><b>9,900 ~ 12,900원</b><em>1회 결제 · 구독 없음</em></div>
+    <div><span>주문문의</span><b>홈페이지 · 디자인</b><em>wogns1943@gmail.com</em></div>
   </div>
 </div>
 
-<script src="assets/js/ui.js"></script>
-<script src="assets/js/hub.js"></script>
+<!-- ═══ APPS ═══ -->
+<section class="sec" id="apps">
+  <div class="wrap">
+    <div class="sec__head">
+      <div>
+        <p class="eyebrow"><b>01</b> · WORKING APPS</p>
+        <h2 class="h2" style="margin-top:14px">돈을 내고 쓰는 프로그램을,<br>1개월 무료 체험권으로.</h2>
+      </div>
+      <p class="lead">화면만 예쁜 계산기가 아니라, 실제 업무와 살림에 쓰는 기능을 넣었습니다. 예시 데이터로 열자마자 돌아가고, 모든 앱은 ‘무료 범위 → 정식판 잠금 해제’ 구조입니다.</p>
+    </div>
+
+    <!-- app 1 -->
+    <article class="app" id="app-budget">
+      <div class="app__text">
+        <p class="app__no">APP 01 · 가계부</p>
+        <div class="app__name"><h3 class="h2">2027 가계부 대시보드</h3><span class="chip chip--green">1월 무료 체험</span></div>
+        <p class="app__tag">예산만 정하면 남은 돈·예산 소진율·카테고리 진행률·일별 누적 그래프가 살아 움직입니다. 고정비 캘린더로 언제 무엇이 빠져나가는지 보고, 구독료 누수(오래 안 쓴·중복)를 찾아냅니다.</p>
+        <ul class="app__feats">
+          <li>프리셋 3종 — 1인가구 · 신혼 · 육아맞벌이</li>
+          <li>도넛·스파크라인·진행바·고정비 캘린더</li>
+          <li>구독료 누수 탐지 + 해지 검토 절감액</li>
+          <li>내역 추가·삭제, 브라우저 자동 저장</li>
+          <li>2~12월·연간 결산·가족 공유·엑셀 16시트 🔒</li>
+          <li>엑셀 체험권(1월 시트·차트) 별도 제공</li>
+        </ul>
+        <div class="app__price"><b>1개월 체험 0원</b> → 정식판 <b>12,900원</b> (크티 125332) <s>다른 곳: YNAB $14.99/月</s></div>
+        <div class="app__cta">
+          <a class="btn btn--ink btn--sm" href="apps/budget/">무료로 켜보기</a>
+          <a class="textlink" href="https://ctee.kr/item/store/125332" target="_blank" rel="noopener">정식판 12,900원 ↗</a>
+        </div>
+      </div>
+      <div class="app__shot">
+        <figure class="shot"><img src="captures/app01-budget-dashboard.png" alt="가계부 대시보드 화면"><figcaption class="shot-note">실제 앱 화면 (390×844)</figcaption></figure>
+        <figure class="shot shot--sm"><img src="captures/app01-budget-subs.png" alt="구독료 누수 탐지 화면"></figure>
+      </div>
+    </article>
+
+    <!-- app 2 -->
+    <article class="app app--rev" id="app-creator">
+      <div class="app__text">
+        <p class="app__no">APP 02 · 크리에이터</p>
+        <div class="app__name"><h3 class="h2">CreatorKit Studio</h3><span class="chip chip--accent">무료 체험</span></div>
+        <p class="app__tag">주제만 넣으면 숏폼 대본 6비트(훅·공감·핵심·증거·CTA), 첫 3초 훅 3안, 길이 맞춘 제목 5개, 썸네일 문구·스타일 미리보기, 수익 참고 계산까지. 대본 100선·30일 캘린더·썸네일 6종은 정식판에서 열립니다.</p>
+        <ul class="app__feats">
+          <li>톤 4종 × 길이 2종 대본 자동 생성·복사</li>
+          <li>제목 길이 표시 + 유형 태그</li>
+          <li>썸네일 카드 실시간 미리보기</li>
+          <li>가정 RPM 수익 계산(보장 아님 명시)</li>
+          <li>30일 캘린더 · 대본 100선 · CTR 진단기 🔒</li>
+          <li>정식판 잠금 해제는 크티 결제로</li>
+        </ul>
+        <div class="app__price"><b>1개월 체험 0원</b> → 정식판 <b>9,900원</b> (크티 125973) <s>다른 곳: TubeBuddy $12~ / vidIQ $16.58~ / 月</s></div>
+        <div class="app__cta">
+          <a class="btn btn--ink btn--sm" href="apps/creatorkit/">무료로 켜보기</a>
+          <a class="textlink" href="https://ctee.kr/item/store/125973" target="_blank" rel="noopener">정식판 9,900원 ↗</a>
+        </div>
+      </div>
+      <div class="app__shot">
+        <figure class="shot"><img src="captures/app02-creatorkit-script.png" alt="CreatorKit Studio 대본 화면"></figure>
+        <figure class="shot shot--sm"><img src="captures/app02-creatorkit-title.png" alt="CreatorKit Studio 제목·썸네일 화면"></figure>
+      </div>
+    </article>
+
+    <!-- app 3 -->
+    <article class="app" id="app-biz">
+      <div class="app__text">
+        <p class="app__no">APP 03 · 실무 계산</p>
+        <div class="app__name"><h3 class="h2">Biz Studio</h3><span class="chip chip--green">무료 체험</span></div>
+        <p class="app__tag">소상공인·프리랜서·직장인용 실무 계산소. 판매가↔마진율 양방향 계산과 가격대별 마진표, 품목·할인·부가세가 자동 계산되는 견적서(인쇄·저장은 정식판), 3.3% 원천징수, 연말정산 세액공제 5종 간이 계산.</p>
+        <ul class="app__feats">
+          <li>마진·권장 판매가 계산 + 5단 가격표</li>
+          <li>견적서 작성·미리보기·품목 최대 8개</li>
+          <li>3.3% 원천징수 양방향 계산</li>
+          <li>연금·월세·의료비·자녀·기부금 세액공제 🔒</li>
+          <li>워터마크 제거·인쇄·견적 저장 20건 🔒</li>
+          <li>부가세 양방향 계산 🔒</li>
+        </ul>
+        <div class="app__price"><b>1개월 체험 0원</b> → 정식판 <b>9,900원</b> (크티 129399) <s>다른 곳: 경리나라 월 49,000원~ (VAT 별도)</s></div>
+        <div class="app__cta">
+          <a class="btn btn--ink btn--sm" href="apps/biz/">무료로 켜보기</a>
+          <a class="textlink" href="https://ctee.kr/item/store/129399" target="_blank" rel="noopener">정식판 9,900원 ↗</a>
+        </div>
+      </div>
+      <div class="app__shot">
+        <figure class="shot"><img src="captures/app03-biz-quote.png" alt="Biz Studio 견적서 화면"></figure>
+        <figure class="shot shot--sm"><img src="captures/app03-biz-margin.png" alt="Biz Studio 마진 계산기 화면"></figure>
+      </div>
+    </article>
+
+    <!-- app 4 -->
+    <article class="app app--rev" id="app-saju">
+      <div class="app__text">
+        <p class="app__no">APP 04 · 사주</p>
+        <div class="app__name"><h3 class="h2">2027 사주·월별 운세 플래너</h3><span class="chip chip--green">1월 무료 체험</span></div>
+        <p class="app__tag">생년월일시를 넣으면 사주팔자·오행 레이더·일간 기질을 계산하고, 1월 31일 하루하루의 간지와 기운을 타임라인으로 보여 줍니다. 2~12월 월운·분야별 풀이·대운 전체는 정식판 20p PDF에서.</p>
+        <ul class="app__feats">
+          <li>만세력 계산(절기·진태양시 보정 로직)</li>
+          <li>사주팔자 카드 · 오행 레이더 · 강약</li>
+          <li>1월 31일 타임라인 — 날짜를 누르면 오늘의 기운</li>
+          <li>2027 정미년 총운·키워드</li>
+          <li>2~12월 월운 · 대운 10구간 · 분야별 🔒</li>
+          <li>정식판 20p PDF · 9,900원 (크티 125957)</li>
+        </ul>
+        <div class="app__price"><b>1개월 체험 0원</b> → 정식판 <b>9,900원</b> (20p 맞춤 PDF) <s>다른 곳: 신년운세 5,900~29,000원</s></div>
+        <div class="app__cta">
+          <a class="btn btn--ink btn--sm" href="apps/saju/">무료로 켜보기</a>
+          <a class="textlink" href="https://ctee.kr/item/store/125957" target="_blank" rel="noopener">정식판 9,900원 ↗</a>
+        </div>
+      </div>
+      <div class="app__shot">
+        <figure class="shot"><img src="captures/app04-saju-hero.png" alt="사주 플래너 사주팔자·오행 화면"></figure>
+        <figure class="shot shot--sm"><img src="captures/app04-saju-timeline.png" alt="사주 플래너 1월 타임라인 화면"></figure>
+      </div>
+    </article>
+
+    <!-- app 5 -->
+    <article class="app" id="app-card">
+      <div class="app__text">
+        <p class="app__no">APP 05 · 디자인</p>
+        <div class="app__name"><h3 class="h2">CardNews Studio</h3><span class="chip chip--green">무료 체험</span></div>
+        <p class="app__tag">커버·포인트 3개·CTA만 넣으면 카드뉴스 5장이 캔버스에 바로 그려집니다. 스타일 4종·비율 3종, PNG 다운로드. 잠깐 카드뉴스 몇 장이 필요할 때 무거운 구독 없이 쓰는 도구입니다.</p>
+        <ul class="app__feats">
+          <li>스타일 4종 × 비율 1:1 · 4:5 · 16:9</li>
+          <li>제목·부제·포인트 3개 즉시 반영</li>
+          <li>워터마크 미리보기(무료) → 제거·다운로드 🔒</li>
+          <li>PNG 1장 / 5장 일괄 저장 🔒</li>
+          <li>입력 내용 자동 저장</li>
+          <li>한국어 카드뉴스에 맞춘 줄바꿈·기본값</li>
+        </ul>
+        <div class="app__price"><b>무료 체험</b> → 정식판 <b>9,900원</b> (크티 129401) <s>다른 곳: Canva Pro 월 9,900원 · 미리캔버스 Pro 월 14,900원</s></div>
+        <div class="app__cta">
+          <a class="btn btn--ink btn--sm" href="apps/cardnews/">무료로 켜보기</a>
+          <a class="textlink" href="https://ctee.kr/item/store/129401" target="_blank" rel="noopener">정식판 9,900원 ↗</a>
+        </div>
+      </div>
+      <div class="app__shot">
+        <figure class="shot"><img src="captures/app05-cardnews-cover.png" alt="CardNews Studio 커버 미리보기 화면"></figure>
+        <figure class="shot shot--sm"><img src="captures/app05-cardnews-paywall.png" alt="CardNews Studio 정식판 안내 화면"></figure>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ═══ TRIAL ═══ -->
+<section class="sec" id="trial">
+  <div class="wrap">
+    <div class="sec__head">
+      <div>
+        <p class="eyebrow"><b>02</b> · FREE TRIAL PASS</p>
+        <h2 class="h2" style="margin-top:14px">1개월 무료 체험권 4종</h2>
+      </div>
+      <p class="lead">0원 체험권은 ‘맛보기 4장’이 아니라 한 달치가 진짜로 돌아갑니다. 열쇠는 정식판에 남겨 두었습니다.</p>
+    </div>
+    <div class="trial">
+      <article class="tcard">
+        <div class="tcard__top"><span class="tcard__k">PASS 01 · WEB</span><span class="chip chip--green">0원</span></div>
+        <h3 class="h3">가계부 웹앱 1월<br>체험권</h3>
+        <p>1월 한 달이 전부 열려 있는 인터랙티브 대시보드. 로그인 없이 내 브라우저에 저장.</p>
+        <ul><li>1월 기록·예산·고정비·구독</li><li>차트·캘린더·누수 탐지</li><li>2~12월·연간·공유·엑셀 잠금</li></ul>
+        <a class="textlink" href="apps/budget/">바로 열기 →</a>
+      </article>
+      <article class="tcard">
+        <div class="tcard__top"><span class="tcard__k">PASS 02 · EXCEL</span><span class="chip chip--green">0원</span></div>
+        <h3 class="h3">가계부 엑셀<br>1개월 체험권</h3>
+        <p>2027-01 시트·대시보드·고정비관리·차트 2종이 100% 작동. 수식 33항목 검증.</p>
+        <ul><li>1월 시트 50줄·드롭다운</li><li>대시보드 차트(막대·꺾은선)</li><li>2~12월 시트 잠금+미리보기</li></ul>
+        <a class="textlink" href="budget-trial-files/모찌랩_2027_가계부_1개월체험권.xlsx">엑셀 파일 열기 →</a>
+      </article>
+      <article class="tcard">
+        <div class="tcard__top"><span class="tcard__k">PASS 03 · GOODNOTES</span><span class="chip chip--green">0원</span></div>
+        <h3 class="h3">굿노트 가계부<br>1개월 체험권 PDF</h3>
+        <p>8페이지·내부 하이퍼링크 64개·스티커 8종 미리보기. 1월 월간·주간·결산.</p>
+        <ul><li>월간·주간·결산 템플릿</li><li>탭 누르면 페이지 이동</li><li>2~12월 잠금 안내</li></ul>
+        <a class="textlink" href="budget-trial-files/모찌랩_2027_굿노트_1개월체험권.pdf">PDF 열기 →</a>
+      </article>
+      <article class="tcard tcard--lock">
+        <div class="tcard__top"><span class="tcard__k">PASS 04 · STICKER</span><span class="chip">무료 배포용</span></div>
+        <h3 class="h3">만두고양이 스티커<br>무료 체험팩 6종</h3>
+        <p>정식판 24종 중 6종 + 무료 체험권 안내 카드 + 정식판 전환 카드. ZIP으로 받기.</p>
+        <ul><li>투명/흰 배경 PNG 6종</li><li>안내·전환 카드 2장</li><li>정식판 24종·GIF 2종 안내</li></ul>
+        <a class="textlink" href="sticker-redesign/free-trial-pack/모찌랩_스티커_무료체험팩_만두고양이6종.zip">ZIP 받기 →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STICKERS ═══ -->
+<section class="sec" id="stickers">
+  <div class="wrap">
+    <div class="sec__head">
+      <div>
+        <p class="eyebrow"><b>03</b> · STICKERS</p>
+        <h2 class="h2" style="margin-top:14px">리디자인 스티커 3팩 · 53종</h2>
+      </div>
+      <p class="lead">포즈 반복이 아니라 ‘쓸 상황’과 ‘하고 싶은 말’이 분명한 리액션으로 다시 만들었습니다. 직장인·육아·다꾸 세 가지 상황에 맞춘 캐릭터.</p>
+    </div>
+    <div class="stick">
+      <article class="scard">
+        <div class="scard__img"><img src="sticker-redesign/preview-packA.png" alt="만두고양이 직장인 생존기 스티커 미리보기"></div>
+        <div class="scard__b">
+          <h3 class="h3">만두고양이 직장인 생존기</h3>
+          <p>출근하기 싫어 · 월요병 · 점심 뭐 먹지 · 회의는 길고 · 칼퇴! · 월급날! … 직장인 24종 + 움직이는 GIF 2종.</p>
+          <div class="scard__meta"><span class="chip">24종</span><span class="chip">GIF 2종</span><span class="chip chip--accent">신작</span></div>
+        </div>
+      </article>
+      <article class="scard">
+        <div class="scard__img"><img src="sticker-redesign/preview-packB.png" alt="육아맞벌이 현실 리액션 코알라 스티커 미리보기"></div>
+        <div class="scard__b">
+          <h3 class="h3">육아맞벌이 현실 리액션</h3>
+          <p>첫째도 사랑 · 밤중 수유 · 어린이집 하원 · 육아는 전쟁 · 아빠 왔다 · 사랑해 내새끼 — 코알라 18종.</p>
+          <div class="scard__meta"><span class="chip">18종</span><span class="chip">육아</span><span class="chip chip--accent">신작</span></div>
+        </div>
+      </article>
+      <article class="scard">
+        <div class="scard__img"><img src="sticker-redesign/preview-packC.png" alt="2027 정미년 다꾸 스티커 미리보기"></div>
+        <div class="scard__b">
+          <h3 class="h3">2027 정미년 다꾸 스티커</h3>
+          <p>2027 시작 · 새해 복 많이 · 오늘의 할 일 · 완료! · 여행 · 목표 달성 — 굿노트 다이어리용 붉은 양 11종.</p>
+          <div class="scard__meta"><span class="chip">11종</span><span class="chip">굿노트</span><span class="chip">가계부 정식판 포함</span></div>
+        </div>
+      </article>
+    </div>
+    <div class="freebar">
+      <b>먼저 무료 체험팩 6종으로 받아보세요</b>
+      <span>마음에 들면 정식판 24종 + GIF 2종으로 이어집니다. 카드뉴스용 안내 카드·전환 카드도 함께 들어 있어요.</span>
+      <a class="btn btn--line btn--sm" href="sticker-redesign/free-trial-pack/모찌랩_스티커_무료체험팩_만두고양이6종.zip">무료 체험팩 ZIP</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ORDER ═══ -->
+<section class="sec order" id="order">
+  <div class="wrap">
+    <p class="eyebrow"><b>04</b> · ORDER &amp; STUDIO</p>
+    <h2 class="h2" style="margin-top:14px">홈페이지·디자인이 필요할 때,<br>메일 한 통으로 시작합니다.</h2>
+    <p class="lead" style="margin-top:16px;max-width:640px">상품 소개·디지털 상품 판매·가게 홍보를 위한 원페이지 홈페이지와 굿노트·엑셀 템플릿, 로고·스티커 시안을 주문받아 제작합니다.</p>
+    <div class="order__grid">
+      <div>
+        <ul class="oserv">
+          <li><span class="k">01</span><div><b>원페이지 홈페이지</b><p>모바일 우선 한 페이지. 상품 소개·가격·체험 버튼·문의 동선까지. 이 페이지처럼 절제된 타이포그래피와 여백으로 만듭니다.</p></div></li>
+          <li><span class="k">02</span><div><b>굿노트 · 엑셀 템플릿 맞춤 제작</b><p>가계부·플래너·체크리스트·업무표를 내 업무에 맞게. 수식·드롭다운·인쇄용 PDF까지.</p></div></li>
+          <li><span class="k">03</span><div><b>로고 · 간판 · 스티커 시안</b><p>가게 이름과 톤에 맞춘 로고 시안과 인쇄용 간판·커스텀 스티커 시안. AI 시안을 직접 다듬어 전달합니다.</p></div></li>
+        </ul>
+        <ol class="oproc">
+          <li><span class="k">STEP 1</span><b>문의</b><p>무엇이 필요한지, 참고할 곳과 마감일을 보내 주세요.</p></li>
+          <li><span class="k">STEP 2</span><b>범위·견적 회신</b><p>영업일 1~2일 안에 범위와 금액을 메일로 회신합니다.</p></li>
+          <li><span class="k">STEP 3</span><b>착수·일정</b><p>금액·일정을 서로 확인한 뒤에만 시작합니다.</p></li>
+          <li><span class="k">STEP 4</span><b>납품</b><p>수정 1회 포함. 파일과 간단한 사용법을 함께 드립니다.</p></li>
+        </ol>
+        <p class="ohonest"><b>솔직하게 말씀드립니다.</b> 가격은 범위에 따라 다르며, 견적 전에는 확정 금액을 약속하지 않습니다. 아직 실고객 후기는 없습니다. 문의는 이메일(<a href="mailto:wogns1943@gmail.com" style="color:#E6E1D7;text-decoration:underline">wogns1943@gmail.com</a>)로만 받습니다.</p>
+      </div>
+      <form class="oform" id="orderForm" novalidate>
+        <h3>주문문의 메일 쓰기</h3>
+        <p>아래에 적고 버튼을 누르면 메일 앱이 열립니다. 이 페이지는 입력 내용을 저장하지 않습니다.</p>
+        <div class="row">
+          <label><span>성함 / 상호</span><input type="text" id="ofName" placeholder="예: 올리브 베이커리" maxlength="30"></label>
+          <label><span>답장 받을 이메일</span><input type="email" id="ofMail" placeholder="you@example.com" maxlength="60"></label>
+        </div>
+        <label><span>무엇이 필요하세요?</span>
+          <select id="ofKind">
+            <option>원페이지 홈페이지</option>
+            <option>굿노트·엑셀 템플릿</option>
+            <option>로고·간판·스티커 시안</option>
+            <option>기타 문의</option>
+          </select>
+        </label>
+        <label><span>내용</span><textarea id="ofBody" placeholder="만들고 싶은 것, 참고할 사이트, 희망 마감일, 예산 범위를 적어 주세요."></textarea></label>
+        <button class="btn btn--accent" type="submit">메일로 문의하기</button>
+        <p class="tiny">메일 앱이 열리지 않으면 <a href="mailto:wogns1943@gmail.com" style="color:#C9C3B8;text-decoration:underline">wogns1943@gmail.com</a> 으로 직접 보내 주세요.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FAQ ═══ -->
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="sec__head">
+      <div>
+        <p class="eyebrow"><b>05</b> · FAQ</p>
+        <h2 class="h2" style="margin-top:14px">자주 묻는 질문</h2>
+      </div>
+      <p class="lead">결제·환불·데이터에 관한 원칙을 먼저 적어 두었습니다.</p>
+    </div>
+    <div class="faq">
+      <details><summary>1개월 무료 체험권은 정말 0원인가요?</summary><p>네. 체험권은 0원이고, 정식판에서 잠금이 풀리는 범위만 차이가 있습니다. 체험 기간이 끝나도 자동으로 결제되지 않습니다.</p></details>
+      <details><summary>결제는 어디서 하나요?</summary><p>모든 정식판은 크티(CTEE)에서 결제합니다. 가계부 12,900원 · CreatorKit Pro 9,900원 · 사주 20p 리포트 9,900원 · Biz Studio 9,900원 · CardNews Studio 9,900원입니다. 결제·환불은 크티의 약관과 정책을 따릅니다.</p></details>
+      <details><summary>내가 입력한 기록은 어디에 저장되나요?</summary><p>웹앱의 기록은 서버로 전송되지 않고 지금 쓰는 브라우저(localStorage)에만 저장됩니다. 브라우저 기록을 지우면 함께 사라지니, 정식판 엑셀·PDF에 옮겨 두는 것을 권합니다.</p></details>
+      <details><summary>수익·조회수·환급액을 보장하나요?</summary><p>아니요. CreatorKit Studio의 수익 계산은 내가 넣은 가정값으로 계산하는 참고용이며, Biz Studio의 세액공제 계산은 간이 추정입니다. 실제 결과는 플랫폼 정책·개인의 소득·공제 항목에 따라 달라집니다.</p></details>
+      <details><summary>사주풀이를 중요한 결정의 근거로 써도 되나요?</summary><p>아니요. 사주는 전통 명리학에 기반한 참고용 해석이며, 의료·투자·법률 등 중요한 결정의 근거로 사용하지 마세요.</p></details>
+      <details><summary>환불(청약철회)과 저작권은 어떻게 되나요?</summary><p>디지털 상품은 <b>다운로드·열람을 시작하기 전</b>에는 청약철회(환불)를 요청할 수 있습니다. <b>다운로드·열람을 개시한 뒤</b>에는 내용을 확인한 것으로 보아 청약철회가 제한됩니다(단, 상품에 하자가 있거나 표시·광고 내용과 다를 때는 예외). 환불 요청은 결제한 크티(CTEE) 고객센터 또는 <a href="mailto:wogns1943@gmail.com">wogns1943@gmail.com</a>으로 보내 주세요. 모든 앱·템플릿·스티커는 구매자 개인 사용용이며 재판매·재배포는 금지됩니다.</p></details>
+      <details><summary>사업자 정보와 문의처는 어디인가요?</summary><p>상호 모찌랩(Mochi Lab) · 문의 wogns1943@gmail.com. 사업자등록번호·통신판매업 신고번호·소재지·대표자·전화번호는 확인된 정보만 표기하며, 확인 전인 항목은 아직 적지 않았습니다(추정값을 적지 않습니다). 결제는 크티(CTEE)를 통해 이루어지므로 크티의 사업자 정보와 약관이 함께 적용됩니다.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft__in">
+      <a class="brand" href="#top">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#111110"/><path d="M16 8c5.4 0 9.6 3.8 9.6 8.6S21.4 25.2 16 25.2 6.4 21.4 6.4 16.6 10.6 8 16 8z" fill="#F7EFDF"/><circle cx="12.8" cy="16.6" r="1.4" fill="#111110"/><circle cx="19.2" cy="16.6" r="1.4" fill="#111110"/><path d="M14.7 20c.9.8 1.7.8 2.6 0" stroke="#111110" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>
+        모찌랩 <span style="font-weight:400;color:var(--faint);font-size:13px;letter-spacing:0;margin-left:4px">MOCHI LAB</span>
+      </a>
+      <div class="ft__links">
+        <a href="#apps">앱</a><a href="#trial">체험권</a><a href="#stickers">스티커</a><a href="#order">주문문의</a><a href="#faq">FAQ</a>
+        <a href="https://ctee.kr/place/mochilab" target="_blank" rel="noopener">크티 스토어 ↗</a>
+        <a href="mailto:wogns1943@gmail.com">wogns1943@gmail.com</a>
+      </div>
+    </div>
+    <p class="tiny">© 2026 Mochi Lab (모찌랩) · 문의 <a href="mailto:wogns1943@gmail.com">wogns1943@gmail.com</a><br>사업자 정보(상호·대표자·사업자등록번호·통신판매업 신고번호·소재지·전화번호)는 확인된 정보만 표기하며, 확인 전인 항목은 비워 두었습니다. 결제는 크티(CTEE)에서 이루어지며 크티의 약관·환불 정책이 함께 적용됩니다.<br>디지털 상품은 다운로드·열람을 시작하기 전에는 청약철회(환불)를 요청할 수 있고, 다운로드·열람을 개시한 뒤에는 청약철회가 제한됩니다. 사주 해석은 참고용이며 의료·투자·법률 자문이 아닙니다.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var f = document.getElementById('orderForm');
+  if (f) f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = (document.getElementById('ofName').value || '').trim();
+    var mail = (document.getElementById('ofMail').value || '').trim();
+    var kind = document.getElementById('ofKind').value;
+    var body = (document.getElementById('ofBody').value || '').trim();
+    var subject = '[모찌랩 주문문의] ' + kind + (name ? ' — ' + name : '');
+    var text = '안녕하세요, 모찌랩입니다.\n\n요청 종류: ' + kind + '\n성함/상호: ' + (name || '(미입력)') + '\n답장 이메일: ' + (mail || '(미입력)') + '\n\n' + (body || '(내용 미입력)') + '\n';
+    window.location.href = 'mailto:wogns1943@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
+  });
+})();
+</script>
 </body>
 </html>
