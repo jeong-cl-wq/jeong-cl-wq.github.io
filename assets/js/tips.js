@@ -95,10 +95,16 @@
     $('#tm-mat').innerHTML = t.materials.map(function (m) { return '<span>' + m + '</span>'; }).join('');
     $('#tm-steps').innerHTML = t.steps.map(function (s) { return '<li>' + s + '</li>'; }).join('');
     $('#tm-warn').innerHTML = '<strong>주의할 점</strong><ul>' + t.warn.map(function (w) { return '<li>' + w + '</li>'; }).join('') + '</ul>';
-    $('#tm-promo-kind').textContent = t.promo.kind;
-    $('#tm-promo-title').textContent = t.promo.title;
-    $('#tm-promo-text').textContent = t.promo.text;
-    $('#tm-promo-link').href = t.promo.href;
+    var promoBox = $('.tmodal__promo', modal);
+    if (t.promo) {
+      $('#tm-promo-kind').textContent = t.promo.kind;
+      $('#tm-promo-title').textContent = t.promo.title;
+      $('#tm-promo-text').textContent = t.promo.text;
+      $('#tm-promo-link').href = t.promo.href;
+      if (promoBox) promoBox.style.display = '';
+    } else if (promoBox) {
+      promoBox.style.display = 'none';
+    }
 
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');

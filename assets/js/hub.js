@@ -144,7 +144,7 @@
     modal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
     if (lastFocus && lastFocus.focus) lastFocus.focus();
-    if (history.replaceState) history.replaceState(null, '', location.pathname + location.search + '#shop');
+    if (history.replaceState) history.replaceState(null, '', location.pathname + location.search + '#digital');
   }
 
   if (modal) {
