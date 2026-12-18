@@ -461,11 +461,6 @@
   /* ---------------- 후기 ---------------- */
   const RV_KEY = 'fitroom.comments.v1';
   let memComments = null;
-  const SAMPLE_REVIEWS = [
-    { name: '민트초코', stars: 5, text: '코트에 니트 넣고 로퍼까지 맞춰봤는데 화면에서 보는 것과 실제 비슷해서 놀랐어요. 세트 금액이 바로 나오는 게 제일 편했습니다.', look: ['오버핏 울 코트', '울 니트', '테이퍼드 슬랙스', '페니 로퍼'], sample: true, date: '2026-12-14T11:20:00' },
-    { name: '주말엔카페', stars: 4, text: '코디봇이 추천한 조합이 평소에 안 입던 색이라 신선했어요. 다른 조합 추천 계속 눌러보는 재미가 있네요.', look: ['데님 트러커', '오버핏 후드', '데님 팬츠', '러닝 스니커즈'], sample: true, date: '2026-12-15T18:05:00' }
-  ];
-
   function readComments() {
     if (memComments) return memComments.slice();
     try {
@@ -498,26 +493,24 @@
       : '';
     return `<li class="review" data-rv="${rv.id || ''}">
       <div class="review-top">
-        <span class="avatar" style="background:${rv.sample ? '#8b7d6e' : '#17130f'}">${escapeHTML(initial)}</span>
+        <span class="avatar" style="background:#17130f">${escapeHTML(initial)}</span>
         <b>${escapeHTML(rv.name || '익명')}</b>
-        ${rv.sample ? '<span class="tag" style="background:#efe8dd;color:#8b7d6e;border-radius:6px;padding:1px 6px;font-size:10.5px">예시</span>' : ''}
         ${stars}
         <span class="date">${fmtDate(rv.date)}</span>
       </div>
       <p class="review-text">${escapeHTML(rv.text)}</p>
       ${look}
-      ${rv.sample ? '' : `<button class="review-del" type="button" data-del="${rv.id}">삭제</button>`}
+      <button class="review-del" type="button" data-del="${rv.id}">삭제</button>
     </li>`;
   }
   function renderReviews() {
     const stored = readComments();
     const list = $('#reviewList');
     if (!stored.length) {
-      list.innerHTML = SAMPLE_REVIEWS.map(reviewHTML).join('');
-    } else {
-      const all = stored.concat(SAMPLE_REVIEWS);
-      list.innerHTML = all.map(reviewHTML).join('');
+      list.innerHTML = '<li class="review-empty">아직 후기가 없습니다. 첫 후기를 남겨 보세요.</li>';
+      return;
     }
+    list.innerHTML = stored.map(reviewHTML).join('');
   }
 
   function updateReviewLook() {
