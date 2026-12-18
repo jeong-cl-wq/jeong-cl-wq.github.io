@@ -1,5 +1,5 @@
 /* ==========================================================================
-   모찌랩 × 살림템연구소 — 통합 자사몰 (hub-site)
+   모찌랩 (Mochi Lab) — 자사몰·생활포털 (hub-site)
    공통 스타일시트 · 100% 정적 · 외부 의존 없음
    ========================================================================== */
 
@@ -1568,3 +1568,18 @@ a.adstrip{display:block}
 /* 30. 게시판 더보기 버튼 */
 .post__more{display:inline-block;padding:2px 0;font-size:.74rem;font-weight:800;color:var(--accent);cursor:pointer}
 .post__more:hover{text-decoration:underline;text-underline-offset:2px}
+
+/* 2c. 가계부 무료 체험 배너 · 카드 보조 링크 ---------------------------- */
+.trial-banner{padding:14px 0 0}
+.trial-banner__box{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:16px 20px;border-radius:20px;background:linear-gradient(135deg,#F7F3FF,#FFF7EE);border:1px solid #DDD3FB}
+.trial-banner__badge{flex:none;padding:6px 10px;border-radius:8px;background:var(--mochi);color:#fff;font-size:.68rem;font-weight:800;letter-spacing:.02em}
+.trial-banner__text{flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:2px}
+.trial-banner__text b{font-size:.95rem;font-weight:800;letter-spacing:-.03em}
+.trial-banner__text span{font-size:.78rem;color:var(--muted);line-height:1.6}
+.trial-banner__cta{display:flex;gap:8px;flex-wrap:wrap}
+.dcard__sub{margin-top:5px;text-align:center;font-size:.71rem;font-weight:800;color:var(--mochi-deep);text-decoration:underline;text-underline-offset:2px;line-height:1.4}
+@media (max-width:640px){
+  .trial-banner__cta{width:100%}
+  .trial-banner__cta .btn{flex:1;padding:0 10px}
+  .dcard__sub{font-size:.66rem}
+}
