@@ -122,7 +122,7 @@
 
       "pro.h2": "무료로 점검했다면, 이제<br>진짜 숫자로 진단하세요.",
       "pro.p": "구독 없이 1회 결제. 내 유튜브 스튜디오 CSV의 실제 노출·CTR로 “썸네일 문제 vs 내용 문제”를 갈라내는 오프라인 진단기와, 롱폼·숏폼 대본·제목 100선, 첫 30일 캘린더·수익화 퍼널까지 한 번에 받습니다.",
-      "pro.was": "정가 ₩19,900", "pro.price": "₩9,900", "pro.unit": "1회 결제 · 구독 없음 · 평생 소장",
+      "pro.price": "₩9,900", "pro.unit": "1회 결제 · 구독 없음 · 평생 소장",
       "pro.buyKr": "CTEE에서 구매 · ₩9,900", "pro.buyEn": "Gumroad · $9.99", "pro.lock": "Pro 포함",
       "pro.p1h": "유튜브 스튜디오 CSV 진짜 노출·CTR 정밀 진단기",
       "pro.p1p": "스튜디오에서 내려받은 CSV를 끌어다 놓으면, 실제 노출수·클릭률·평균 조회율로 영상을 4가지 유형으로 자동 분류하고 우선 고칠 영상을 뽑아 줍니다.",
@@ -407,7 +407,7 @@
 
       "pro.h2": "You checked it for free.<br>Now diagnose with real numbers.",
       "pro.p": "One-time payment, no subscription. Get an offline diagnostic that reads your YouTube Studio CSV to separate “thumbnail problem vs content problem”, 100 long-form & Shorts titles and scripts, plus a first-30-day calendar and monetization funnel.",
-      "pro.was": "Regular $19.99", "pro.price": "$9.99", "pro.unit": "One-time · no subscription · yours forever",
+      "pro.price": "$9.99", "pro.unit": "One-time · no subscription · yours forever",
       "pro.buyKr": "Buy on CTEE · ₩9,900", "pro.buyEn": "Gumroad · $9.99", "pro.lock": "In Pro",
       "pro.p1h": "YouTube Studio CSV impressions & CTR diagnostic",
       "pro.p1p": "Drop in a CSV exported from YouTube Studio and it auto-classifies each video into 4 types using real impressions, click-through rate and average view percentage — then picks the videos to fix first.",
