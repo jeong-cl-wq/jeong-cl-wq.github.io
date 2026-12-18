@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>가계부 1개월 무료 체험 | 로그인 없음 · 이 브라우저에 자동 저장 | 모찌랩</title>
+<meta name="description" content="모찌랩 가계부 1개월 무료 체험판. 로그인 없이 예산과 수입·지출을 적으면 남은 예산, 예산 소진율, 카테고리별 지출 차트가 바로 계산되고 이 브라우저에 자동 저장됩니다.">
+<meta property="og:title" content="가계부 1개월 무료 체험 — 모찌랩">
+<meta property="og:description" content="로그인 없이 바로 쓰는 이번 달 가계부. 예산·지출 입력 → 남은 돈·카테고리 차트 자동 계산.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FBFAF7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231A1713'/%3E%3Cpath d='M16 8c5.6 0 10 4 10 9s-4.4 9-10 9-10-4-10-9 4.4-9 10-9z' fill='%23F7EFDF'/%3E%3Ccircle cx='12.6' cy='17' r='1.5' fill='%231A1713'/%3E%3Ccircle cx='19.4' cy='17' r='1.5' fill='%231A1713'/%3E%3Cpath d='M14.6 20.6c1 .9 1.8.9 2.8 0' stroke='%231A1713' stroke-width='1.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/budget.css">
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로가기</a>
+
+<!-- 상단 공지바 -->
+<div class="noticebar">
+  <div class="wrap">
+    <span class="noticebar__tag">FREE</span>
+    <div class="noticebar__track" aria-live="off">
+      <div class="noticebar__item is-on"><b>가계부 1개월 무료 체험</b><span class="dot"></span>로그인 없음 · 이 브라우저에 자동 저장 · 무료는 이번 달 1개월만</div>
+    </div>
+    <a class="noticebar__mail" href="mailto:jaw00214@naver.com">jaw00214@naver.com</a>
+  </div>
+</div>
+
+<!-- 헤더 -->
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="index.html" aria-label="모찌랩 디지털 스토어 홈">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><path d="M16 8c5.6 0 10 4 10 9s-4.4 9-10 9-10-4-10-9 4.4-9 10-9z" fill="#F7EFDF"/><circle cx="12.6" cy="17" r="1.5" fill="#1A1713"/><circle cx="19.4" cy="17" r="1.5" fill="#1A1713"/><path d="M14.6 20.6c1 .9 1.8.9 2.8 0" stroke="#1A1713" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle cx="16" cy="7.4" r="2.2" fill="#E2603A"/></svg>
+      </span>
+      <span class="brand__txt"><b>모찌랩</b><span>Living &amp; Digital Store</span></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html#digital">디지털 스토어</a>
+      <a href="budget.html" class="is-live" aria-current="page">가계부 체험</a>
+      <a href="play.html">매일 놀이터</a>
+      <a href="tips.html">살림 꿀팁</a>
+      <a href="ads.html">주문의뢰·협업·광고</a>
+    </nav>
+    <div class="head-actions">
+      <a class="icon-btn" href="index.html#digital" aria-label="디지털 스토어로">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16l-1.4 11.2a2 2 0 0 1-2 1.8H7.4a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      </a>
+      <a class="head-cta" href="#pro">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        정식판 보기
+      </a>
+      <button class="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="drawer"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 히어로 -->
+  <section class="bg-hero">
+    <div class="wrap bg-hero__in">
+      <span class="hero__kicker"><span class="pulse" aria-hidden="true"></span>FREE · 로그인 없는 가계부 1개월 체험판</span>
+      <h1>이번 달 가계부,<br><em>여기서 바로</em> 써보세요</h1>
+      <p class="bg-hero__lead">예산을 정하고 수입·지출을 적으면 <b>남은 돈</b>과 <b>카테고리별 지출</b>이 바로 계산됩니다. 로그인 없이 이 브라우저에 자동 저장되고, 무료 체험판은 <b>이번 달 1개월만</b> 기록할 수 있어요.</p>
+      <div class="bg-chips" aria-label="체험판 안내">
+        <span class="bg-chip">무료 0원</span>
+        <span class="bg-chip">로그인 없음</span>
+        <span class="bg-chip">브라우저 자동 저장</span>
+        <span class="bg-chip">당월 1개월</span>
+      </div>
+      <div class="bg-hero__cta">
+        <a class="btn btn--accent" href="#entry">가계부 시작하기
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v14M6 12l6 6 6-6"/></svg>
+        </a>
+        <a class="btn btn--ghost" href="#pro">정식판 구성 미리보기</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-section">
+    <div class="wrap">
+
+      <!-- 기록할 달 -->
+      <div class="bg-month" aria-label="기록할 달">
+        <span class="bg-month__label">기록할 달</span>
+        <div class="bg-month__pills" id="monthPills"></div>
+      </div>
+      <div class="bg-rollnote" id="rollNote" hidden>
+        <span>지난달에 적은 기록은 무료 체험판에서 이어지지 않아요. 정식판은 2027년 1~12월 시트와 연간 대시보드로 한 해를 이어서 관리합니다.</span>
+        <button type="button" id="rollNoteBtn">정식판 보기</button>
+      </div>
+
+      <!-- ① 예산 + 요약 -->
+      <section class="bg-card bg-budget" aria-labelledby="budgetTitle">
+        <div class="bg-card__head">
+          <div>
+            <span class="bg-eyebrow">STEP 1</span>
+            <h2 id="budgetTitle">이번 달 예산을 정하세요</h2>
+          </div>
+          <span class="bg-saved" id="savedBadge" aria-live="polite">이 브라우저에 자동 저장됨</span>
+        </div>
+        <div class="bg-budget__row">
+          <label class="bg-budget__field" for="budgetInput">
+            <span>월 예산</span>
+            <span class="bg-money">
+              <input id="budgetInput" type="number" inputmode="numeric" min="0" step="1000" placeholder="예: 2500000" autocomplete="off">
+              <i>원</i>
+            </span>
+          </label>
+          <div class="bg-budget__quick" aria-label="예산 빠른 선택">
+            <button type="button" data-budget-preset="2000000">200만</button>
+            <button type="button" data-budget-preset="2500000">250만</button>
+            <button type="button" data-budget-preset="3000000">300만</button>
+          </div>
+        </div>
+        <div class="bg-summary">
+          <div class="bg-sum bg-sum--in"><span>총 수입</span><b id="sumIncome">0원</b></div>
+          <div class="bg-sum bg-sum--out"><span>총 지출</span><b id="sumExpense">0원</b></div>
+          <div class="bg-sum bg-sum--left"><span>남은 예산</span><b id="sumLeft">예산 미설정</b></div>
+          <div class="bg-sum bg-sum--rate"><span>예산 소진율</span><b id="sumRate">—</b></div>
+        </div>
+        <div class="bg-gauge">
+          <div class="bg-gauge__track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="예산 소진율" id="gaugeBar"><i id="gaugeFill"></i></div>
+          <p class="bg-gauge__msg" id="gaugeMsg">월 예산을 먼저 입력해 주세요. 예산을 정하면 소진율을 계산해 드립니다.</p>
+        </div>
+        <div class="bg-fv">
+          <div><span>고정비</span><b id="sumFixed">0원</b></div>
+          <div><span>변동비</span><b id="sumVariable">0원</b></div>
+        </div>
+      </section>
+
+      <!-- ② 빠른 입력 -->
+      <section class="bg-card bg-entry" id="entry" aria-labelledby="entryTitle">
+        <div class="bg-card__head">
+          <div>
+            <span class="bg-eyebrow">STEP 2</span>
+            <h2 id="entryTitle">수입·지출 빠른 입력</h2>
+          </div>
+          <div class="bg-tools">
+            <button type="button" class="bg-tool" id="btnExample">예시 데이터 채우기</button>
+            <button type="button" class="bg-tool bg-tool--danger" id="btnReset">초기화</button>
+          </div>
+        </div>
+        <form id="entryForm" novalidate>
+          <div class="bg-seg" role="group" aria-label="수입 또는 지출">
+            <button type="button" class="is-on" data-type="expense" aria-pressed="true">지출</button>
+            <button type="button" data-type="income" aria-pressed="false">수입</button>
+          </div>
+          <div class="bg-formgrid">
+            <label class="bg-field" for="fDate">
+              <span>날짜</span>
+              <input type="date" id="fDate" required>
+            </label>
+            <label class="bg-field" for="fName">
+              <span>항목</span>
+              <input type="text" id="fName" maxlength="30" placeholder="예: 이마트 장보기" required autocomplete="off">
+            </label>
+            <div class="bg-field bg-field--wide" id="catField">
+              <span>카테고리</span>
+              <div class="bg-chips" role="group" aria-label="카테고리">
+                <button type="button" data-cat="식비" aria-pressed="false">식비</button>
+                <button type="button" data-cat="카페" aria-pressed="false">카페</button>
+                <button type="button" data-cat="생활·마트" aria-pressed="false">생활·마트</button>
+                <button type="button" data-cat="교통" aria-pressed="false">교통</button>
+                <button type="button" data-cat="고정비" aria-pressed="false">고정비</button>
+                <button type="button" data-cat="육아·반려" aria-pressed="false">육아·반려</button>
+                <button type="button" data-cat="기타" aria-pressed="false">기타</button>
+              </div>
+            </div>
+            <div class="bg-field bg-field--wide" id="costField">
+              <span>구분</span>
+              <div class="bg-chips" data-group="cost" role="group" aria-label="고정비 또는 변동비">
+                <button type="button" data-cost="fixed" aria-pressed="false">고정비</button>
+                <button type="button" data-cost="variable" aria-pressed="true" class="is-on">변동비</button>
+              </div>
+            </div>
+            <label class="bg-field" for="fAmount">
+              <span>금액</span>
+              <span class="bg-money">
+                <input type="number" id="fAmount" inputmode="numeric" min="1" step="1" placeholder="0" required>
+                <i>원</i>
+              </span>
+            </label>
+            <button type="submit" class="btn btn--accent bg-submit">기록 추가</button>
+          </div>
+          <p class="bg-err" id="entryErr" role="alert" hidden></p>
+        </form>
+      </section>
+
+      <!-- ③ 차트 + 내역 -->
+      <div class="bg-grid">
+        <section class="bg-card bg-chart" aria-labelledby="chartTitle">
+          <div class="bg-card__head">
+            <div>
+              <span class="bg-eyebrow">STEP 3</span>
+              <h2 id="chartTitle">카테고리별 지출</h2>
+            </div>
+            <span class="bg-total" id="chartTotal"></span>
+          </div>
+          <div class="bg-bars" id="catChart"></div>
+          <p class="bg-empty" id="chartEmpty">아직 지출 기록이 없어요. 예시 데이터를 채우거나 지출을 추가해 보세요.</p>
+        </section>
+
+        <section class="bg-card bg-listcard" aria-labelledby="listTitle">
+          <div class="bg-card__head">
+            <div>
+              <span class="bg-eyebrow">이번 달 내역</span>
+              <h2 id="listTitle">기록한 내역 <small id="listCount">0건</small></h2>
+            </div>
+          </div>
+          <div class="bg-example-note" id="exampleNote" hidden>예시 데이터가 채워져 있어요. 숫자를 바꾸거나 초기화한 뒤 내 기록으로 써보세요.</div>
+          <ul class="bg-list" id="entryList"></ul>
+          <div class="bg-empty" id="listEmpty">아직 기록이 없어요. 위에서 첫 지출을 적거나 <b>예시 데이터 채우기</b>를 눌러 보세요.</div>
+        </section>
+      </div>
+
+      <!-- 무료 PDF 체험판 배너 -->
+      <a class="bg-pdf" href="https://ctee.kr/item/store/125359" target="_blank" rel="noopener">
+        <span class="bg-pdf__badge">FREE 0원</span>
+        <span class="bg-pdf__body">
+          <b>손으로 쓰는 가계부가 좋다면 — 2027 살림·육아 굿노트 가계부 1개월 체험판</b>
+          <span>무료 PDF 4페이지 + 사용가이드 · 크티에서 0원으로 받기</span>
+        </span>
+        <span class="bg-pdf__go">받기 →</span>
+      </a>
+
+      <!-- PRO -->
+      <section class="bg-pro" id="pro" aria-labelledby="proTitle">
+        <div class="bg-pro__head">
+          <span class="bg-eyebrow" style="color:#C9BCFF">PRO · 정식판</span>
+          <h2 id="proTitle">다음 달에도 이어서 쓰고 싶다면</h2>
+          <p>무료 체험판은 <b>이번 달 1개월</b>만 기록할 수 있어요. 정식판 <b>「2027 살림·육아 자동 가계부 올인원」</b>은 엑셀 12개월 자동 계산 시트와 굿노트 가계부 40페이지로 2027년 한 해를 이어서 관리합니다.</p>
+        </div>
+        <div class="bg-locks">
+          <button class="bg-lock" type="button" data-feature="1">
+            <span class="bg-lock__top"><span class="bg-lock__no">01</span><span class="bg-lock__badge">🔒 PRO</span></span>
+            <b>12개월 연간 누적 &amp; 연간 대시보드</b>
+            <span>2027년 1~12월 시트와 연간 대시보드로 1년 흐름을 한 장에서 봅니다.</span>
+            <em>미리보기 →</em>
+          </button>
+          <button class="bg-lock" type="button" data-feature="2">
+            <span class="bg-lock__top"><span class="bg-lock__no">02</span><span class="bg-lock__badge">🔒 PRO</span></span>
+            <b>고정비·구독료 12개월 관리</b>
+            <span>통신비·구독료·보험료처럼 매달 나가는 돈을 12개월 납부 체크로 한눈에.</span>
+            <em>미리보기 →</em>
+          </button>
+          <button class="bg-lock" type="button" data-feature="3">
+            <span class="bg-lock__top"><span class="bg-lock__no">03</span><span class="bg-lock__badge">🔒 PRO</span></span>
+            <b>엑셀(.xlsx) · 구글 시트 원본 전체</b>
+            <span>정식판 전체 파일을 ZIP으로 바로 받습니다. 엑셀·구글 시트·한셀에서 열려요.</span>
+            <em>미리보기 →</em>
+          </button>
+          <button class="bg-lock" type="button" data-feature="4">
+            <span class="bg-lock__top"><span class="bg-lock__no">04</span><span class="bg-lock__badge">🔒 PRO</span></span>
+            <b>2027 연간 캘린더 &amp; 가족과 함께</b>
+            <span>굿노트 PDF의 2027 연간 캘린더·연간 예산 계획과, 구글 시트로 가족이 함께 보는 방법까지.</span>
+            <em>미리보기 →</em>
+          </button>
+        </div>
+        <div class="bg-pro__buy">
+          <div>
+            <small>정식판 전체 구성</small>
+            <b>2027 살림·육아 자동 가계부 올인원 <strong>12,900원</strong></b>
+            <span>엑셀 16시트 · 굿노트 PDF 40p · 체크리스트 12p · 스티커 40종 · 미니 다이어리 24p · 회고/목표 워크시트 8p · 사용가이드 6p</span>
+          </div>
+          <a class="btn btn--accent" href="https://ctee.kr/item/store/125332" target="_blank" rel="noopener">크티에서 정식판 받기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+        </div>
+        <p class="bg-pro__note">결제·다운로드·환불은 크티(CTEE) 정책을 따릅니다. 구성과 가격은 크티 상품 페이지를 기준으로 한 표시입니다.</p>
+      </section>
+
+    </div>
+  </section>
+</main>
+
+<!-- 푸터 -->
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot__top">
+      <div>
+        <div class="foot__brand">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><path d="M16 8c5.6 0 10 4 10 9s-4.4 9-10 9-10-4-10-9 4.4-9 10-9z" fill="#F7EFDF"/><circle cx="12.6" cy="17" r="1.5" fill="#1A1713"/><circle cx="19.4" cy="17" r="1.5" fill="#1A1713"/><path d="M14.6 20.6c1 .9 1.8.9 2.8 0" stroke="#1A1713" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>
+          </span>
+          <b>모찌랩</b>
+        </div>
+        <p class="foot__desc">모찌랩이 직접 만든 2027 디지털 상품. 가계부·스티커·플래너와 세탁·살림 꿀팁, 무료 사주·미니게임을 함께 나눕니다.</p>
+      </div>
+      <div>
+        <h4>SHOP</h4>
+        <div class="foot__links">
+          <a href="index.html#digital">디지털 스토어</a>
+          <a href="budget.html">가계부 1개월 체험</a>
+          <a href="https://ctee.kr/place/mochilab" target="_blank" rel="noopener">크티 스토어</a>
+          <a href="https://wogns7.gumroad.com" target="_blank" rel="noopener">검로드 스토어</a>
+        </div>
+      </div>
+      <div>
+        <h4>FREE</h4>
+        <div class="foot__links">
+          <a href="play.html">매일 놀이터</a>
+          <a href="saju.html">2027 무료 사주</a>
+          <a href="game.html">미니게임</a>
+          <a href="tips.html">살림 꿀팁 10편</a>
+        </div>
+      </div>
+      <div>
+        <h4>CONTACT</h4>
+        <a class="foot__mail" href="mailto:jaw00214@naver.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+          jaw00214@naver.com
+        </a>
+        <div class="foot__links" style="margin-top:10px">
+          <a href="ads.html">주문의뢰 · 협업 · 광고</a>
+        </div>
+        <p class="foot__note">상품 주문·입고 문의, 제작 의뢰, 공구·제휴, 배너 입점 모두 이메일로 받습니다. 영업일 기준 1~2일 안에 답장드립니다.</p>
+      </div>
+    </div>
+    <div class="foot__bottom">
+      <span>© 2026 Mochi Lab. All rights reserved.</span>
+      <span class="legal">
+        <span>가계부 기록은 이 브라우저에만 저장되며 서버로 전송되지 않습니다</span>
+        <span>디지털 상품 결제·환불은 크티·검로드 정책을 따릅니다</span>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<!-- 모바일 드로어 -->
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer__scrim" data-drawer-close></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="메뉴">
+    <div class="drawer__top">
+      <span class="brand__txt"><b>모찌랩</b><span>Living &amp; Digital</span></span>
+      <button class="drawer__close" type="button" data-drawer-close aria-label="메뉴 닫기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <nav class="drawer__nav" aria-label="모바일 메뉴">
+      <a href="index.html#digital">디지털 스토어 <small>0원 포함</small></a>
+      <a href="budget.html">가계부 체험 <small>무료 · 로그인 없음</small></a>
+      <a href="play.html">매일 놀이터 <small>운세·테스트·게임</small></a>
+      <a href="tips.html">세탁·살림 꿀팁 <small>10편</small></a>
+      <a href="game.html">미니게임 <small>무료</small></a>
+      <a href="saju.html">2027 무료 사주 <small>0원</small></a>
+      <a href="ads.html">주문의뢰·협업·광고 <small>제작·공구·배너</small></a>
+      <a href="mall-bot.html">쇼핑몰 창업 A-to-Z 봇 <small>무료 진단</small></a>
+      <a href="agency/index.html">홈페이지 제작 샘플 <small>소상공인</small></a>
+      <a href="agency/design.html">로고·간판 디자인 <small>주문제작</small></a>
+    </nav>
+    <div class="drawer__foot">
+      <a class="btn btn--accent btn--block" href="ads.html#order">제작·협업 문의</a>
+      <a class="drawer__mail" href="mailto:jaw00214@naver.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+        jaw00214@naver.com
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- PRO 미리보기 모달 -->
+<div class="bg-modal" id="proModal" hidden>
+  <div class="bg-modal__scrim" data-modal-close></div>
+  <div class="bg-modal__panel" role="dialog" aria-modal="true" aria-labelledby="proModalTitle">
+    <button class="bg-modal__close" type="button" data-modal-close aria-label="닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <span class="bg-modal__badge">🔒 PRO 기능 미리보기</span>
+    <h3 id="proModalTitle">12개월 연간 누적 &amp; 연간 대시보드</h3>
+    <p class="bg-modal__lead" id="proModalLead"></p>
+    <div class="bg-modal__preview" id="proModalPreview" aria-hidden="true"></div>
+    <ul class="bg-modal__list" id="proModalList"></ul>
+    <div class="bg-modal__cta">
+      <a class="btn btn--accent btn--block" id="proModalBuy" href="https://ctee.kr/item/store/125332" target="_blank" rel="noopener">크티에서 정식판 받기 · 12,900원</a>
+      <div class="bg-modal__sub">
+        <a href="https://ctee.kr/item/store/125359" target="_blank" rel="noopener">무료 PDF 체험판 0원 받기</a>
+        <button type="button" data-modal-close>무료 체험 계속하기</button>
+      </div>
+    </div>
+    <p class="bg-modal__note">미리보기는 정식판 구성 안내이며, 실제 파일과 가격은 크티 상품 페이지를 기준으로 합니다.</p>
+  </div>
+</div>
+
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/budget.js"></script>
+</body>
+</html>
