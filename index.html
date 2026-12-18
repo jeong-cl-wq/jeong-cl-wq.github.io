@@ -21,9 +21,7 @@
   <div class="wrap">
     <span class="noticebar__tag">NOTICE</span>
     <div class="noticebar__track" aria-live="off">
-      <div class="noticebar__item is-on"><b>겨울 살림 큐레이션</b><span class="dot"></span>세탁·건조 용품 6종 샘플을 공개했습니다</div>
-      <div class="noticebar__item"><b>0원 3종</b><span class="dot"></span>무료 스티커 체험팩 · 가계부 1개월 체험판 · 2027 무료 사주</div>
-      <div class="noticebar__item"><b>주문 안내</b><span class="dot"></span>생활용품은 주문 전 재고·배송 가능일을 이메일로 먼저 확인합니다</div>
+      <div class="noticebar__item is-on"><b>0원 3종</b><span class="dot"></span>무료 스티커 체험팩 · 가계부 1개월 체험판 · 2027 무료 사주</div>
     </div>
     <a class="noticebar__mail" href="mailto:jaw00214@naver.com">jaw00214@naver.com</a>
   </div>
@@ -39,7 +37,6 @@
       <span class="brand__txt"><b>모찌랩 × 살림템연구소</b><span>Living &amp; Digital Store</span></span>
     </a>
     <nav class="nav" aria-label="주요 메뉴">
-      <a href="#shop">생활용품</a>
       <a href="#digital">디지털 스토어</a>
       <a href="play.html">매일 놀이터</a>
       <a href="tips.html">살림 꿀팁</a>
@@ -85,10 +82,6 @@
         <h1>살림은 가볍게,<br>디지털은 <em>귀엽게</em>.</h1>
         <p class="hero__lead">세탁·주방·육아에 실제로 쓰는 생활용품은 꼼꼼히 골라 놓고, 2027년 살림은 <span class="mochi-txt">모찌랩</span>의 가계부·스티커로 가볍게 시작하세요. 오늘은 무료로 써볼 수 있는 것부터.</p>
         <div class="hero__cta">
-          <a class="btn btn--dark" href="#shop">
-            생활용품 둘러보기
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-          </a>
           <a class="btn btn--accent" href="https://ctee.kr/item/store/125353" target="_blank" rel="noopener">
             무료 스티커 받기
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
@@ -186,47 +179,6 @@
     </div>
   </div>
 
-  <!-- ① 위탁·생활용품 스토어 -->
-  <section class="section shop" id="shop">
-    <div class="wrap">
-      <div class="shead shead--row reveal">
-        <div class="shead__text">
-          <span class="eyebrow">Living Selection</span>
-          <h2>매일 쓰는 살림용품,<br>직접 골라 큐레이션했습니다</h2>
-          <p>주방·세탁·육아·건강 카테고리에서 실제로 손이 자주 가는 것만 모았습니다. 상품을 누르면 구성·스펙·주문 안내가 열립니다.</p>
-        </div>
-        <a class="btn btn--ghost btn--sm" href="mailto:jaw00214@naver.com?subject=%5B%EB%AA%A8%EC%B0%8C%EB%9E%A9%5D%20%EC%83%81%ED%92%88%20%EA%B5%AC%EB%8F%85%20%EC%A0%9C%EC%95%88">갖고 싶은 상품 제안하기</a>
-      </div>
-
-      <div class="notice-inline reveal">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
-        <div><b>아래 6종은 판매 예시(샘플 큐레이션)입니다.</b> 표시 가격·구성은 실제 판매가와 다를 수 있고, 재고는 주문 전 이메일로 확인해 안내드립니다. 결제는 재고·배송일 확정 후 진행합니다.</div>
-      </div>
-
-      <div class="filterbar reveal">
-        <div class="filters" role="group" aria-label="상품 카테고리">
-          <button type="button" aria-pressed="true" data-cat="all">전체<span class="n">6</span></button>
-          <button type="button" aria-pressed="false" data-cat="kitchen">주방·살림<span class="n">2</span></button>
-          <button type="button" aria-pressed="false" data-cat="laundry">세탁·의류관리<span class="n">2</span></button>
-          <button type="button" aria-pressed="false" data-cat="baby">육아·생활<span class="n">1</span></button>
-          <button type="button" aria-pressed="false" data-cat="wellness">건강·웰니스<span class="n">1</span></button>
-        </div>
-        <div class="result-count" id="product-count"><b>6</b>개 상품</div>
-      </div>
-
-      <noscript><div class="notice-inline" style="margin-bottom:16px">상품 목록은 자바스크립트로 표시됩니다. 스크립트를 켜면 6개 상품이 나타나며, 상품 문의는 jaw00214@naver.com 으로 받습니다.</div></noscript>
-      <div class="pgrid" id="product-grid">
-        <!-- data/products.js 의 상품이 여기에 렌더링됩니다. -->
-      </div>
-      <div class="empty" id="product-empty" hidden><b>해당 카테고리 상품을 준비 중입니다.</b>다른 카테고리를 보거나, 갖고 싶은 상품을 이메일로 알려주세요.</div>
-
-      <p class="notice-inline reveal" style="background:#fff">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
-        <span>위탁 상품 문의·주문은 <a href="mailto:jaw00214@naver.com" style="font-weight:800;text-decoration:underline;text-underline-offset:2px">jaw00214@naver.com</a> 으로 상품명과 수량을 보내주세요. 영업일 기준 1~2일 안에 재고·배송일·결제 방법을 회신합니다.</span>
-      </p>
-    </div>
-  </section>
-
   <!-- ② 모찌랩 디지털 스토어 -->
   <section class="section digital" id="digital">
     <div class="wrap">
@@ -263,7 +215,7 @@
             <span class="dcard__kind">Excel · PDF · 스티커</span>
             <h3 class="dcard__name">2027 살림·육아 자동 가계부 올인원</h3>
             <p class="dcard__desc">항목만 입력하면 월 합계·연간 그래프가 자동. 육아비·고정비 카테고리 포함.</p>
-            <div class="dcard__price"><b>12,900원</b><s>19,000원</s></div>
+            <div class="dcard__price"><b>12,900원</b></div>
             <a class="dcard__buy" href="https://ctee.kr/item/store/125332" target="_blank" rel="noopener">바로 구매하기
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
             </a>
@@ -296,7 +248,7 @@
             <span class="dcard__kind">GIF · MP3</span>
             <h3 class="dcard__name">크림냥 움직이는 스티커 + BGM 콤보</h3>
             <p class="dcard__desc">움직이는 스티커와 로파이 BGM을 함께. 메신저·영상 배경에 바로 사용.</p>
-            <div class="dcard__price"><b>6,900원</b><s>11,000원</s></div>
+            <div class="dcard__price"><b>6,900원</b></div>
             <a class="dcard__buy" href="https://ctee.kr/item/store/125335" target="_blank" rel="noopener">바로 구매하기
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
             </a>
@@ -536,7 +488,7 @@
           <h2>동네 가게 홈페이지,<br>3일이면 이 정도가 됩니다</h2>
           <p>카페·식당·미용실·공방 사장님을 위한 원페이지 홈페이지. 모바일 예약·문의 버튼까지 한 장에 담아 드립니다.</p>
           <ul class="agency__list">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>업종별 샘플 3종</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>업종별 샘플 2종</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>3일 완성</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>수정 2회 포함</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>모바일 우선 제작</li>
@@ -683,7 +635,6 @@
       <div>
         <h4>SHOP</h4>
         <div class="foot__links">
-          <a href="#shop">생활용품 스토어</a>
           <a href="#digital">디지털 스토어</a>
           <a href="https://ctee.kr/place/mochilab" target="_blank" rel="noopener">크티 스토어</a>
           <a href="https://wogns7.gumroad.com" target="_blank" rel="noopener">검로드 스토어</a>
@@ -733,7 +684,6 @@
       </button>
     </div>
     <nav class="drawer__nav" aria-label="모바일 메뉴">
-      <a href="#shop">생활용품 스토어 <small>6종</small></a>
       <a href="#digital">디지털 스토어 <small>0원 포함</small></a>
       <a href="play.html">매일 놀이터 <small>운세·테스트·게임</small></a>
       <a href="tips.html">세탁·살림 꿀팁 <small>10편</small></a>
@@ -755,40 +705,7 @@
   </div>
 </div>
 
-<!-- 상품 상세 모달 -->
-<div class="modal" id="pmodal" role="dialog" aria-modal="true" aria-labelledby="pm-title" aria-hidden="true">
-  <div class="modal__scrim" data-close></div>
-  <div class="modal__wrap">
-    <div class="modal__panel">
-      <button class="modal__close" type="button" data-close aria-label="상세 닫기">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
-      </button>
-      <div class="pmodal">
-        <div class="pmodal__art" id="pm-art"></div>
-        <div class="pmodal__body">
-          <div class="pmodal__badges" id="pm-badges"></div>
-          <span class="pmodal__brand" id="pm-brand"></span>
-          <h3 id="pm-title"></h3>
-          <p class="pmodal__desc" id="pm-desc"></p>
-          <div class="pmodal__price" id="pm-price"></div>
-          <dl class="pmodal__spec" id="pm-spec"></dl>
-          <ul class="pmodal__points" id="pm-points"></ul>
-          <div class="pmodal__box">
-            <b>주문·입고 안내</b>
-            샘플 큐레이션 상품이라 실제 재고·가격은 달라질 수 있습니다. 아래 버튼으로 상품명을 보내주시면 재고와 배송 가능일, 결제 방법을 이메일로 안내드립니다.
-          </div>
-          <div class="pmodal__cta">
-            <a class="btn btn--accent" id="pm-order" href="mailto:jaw00214@naver.com">주문·입고 문의</a>
-            <button class="btn btn--ghost" type="button" data-close>계속 둘러보기</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
 <script src="assets/js/ui.js"></script>
-<script src="data/products.js"></script>
 <script src="assets/js/hub.js"></script>
 <script src="assets/js/comments.js"></script>
 </body>
