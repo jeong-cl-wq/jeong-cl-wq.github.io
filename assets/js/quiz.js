@@ -9,7 +9,7 @@
   if (!root) return;
 
   var SITE = 'https://jeong-cl-wq.github.io/play.html';
-  var ACCOUNT_BOOK = 'https://ctee.kr/item/store/125332';
+  var ACCOUNT_BOOK = 'budget.html';
 
   var TYPES = {
     save: {
@@ -219,7 +219,7 @@
             '<button class="btn btn--dark" type="button" data-qshare>결과 공유하기</button>' +
             '<button class="btn btn--ghost" type="button" data-qcopy>결과 복사</button>' +
             '<button class="btn btn--ghost" type="button" data-qretry>다시 하기</button>' +
-            '<a class="btn btn--accent" href="' + ACCOUNT_BOOK + '" target="_blank" rel="noopener">가계부 보기</a>' +
+            '<a class="btn btn--accent" href="' + ACCOUNT_BOOK + '">가계부 1개월 무료 체험</a>' +
           '</div>' +
           '<p class="fcard__note">테스트 결과는 재미로 보는 것이고, 응답은 어디에도 저장·전송되지 않습니다.</p>' +
         '</div>' +
