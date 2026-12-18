@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CreatorKit Studio — 숏폼 대본·썸네일·수익 실무 앱 | 모찌랩</title>
+<meta name="description" content="주제만 넣으면 숏폼 대본·제목 5개·썸네일 문구·30일 캘린더·수익 계산까지. 무료 체험 후 정식판 잠금 해제. 브라우저에서 바로 쓰는 모찌랩 CreatorKit Studio.">
+<meta name="theme-color" content="#111014">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23111014'/%3E%3Cpath d='M9 22V10h4l3 5 3-5h4v12h-3.4v-6.4L16.6 20h-1.2l-3-4.4V22z' fill='%23C8FF4D'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#100F13; --bg2:#17161C; --card:#1C1B22; --card2:#23222B; --line:#2E2C38; --line2:#262430;
+  --ink:#F4F1E8; --ink2:#C9C4B8; --muted:#8E8899;
+  --lime:#C8FF4D; --lime-ink:#1A2200; --violet:#A78BFA; --violet-deep:#7C5CE6; --pink:#FF7AA8; --orange:#FF9F45; --sky:#5CC8FF;
+  --r:20px; --r-sm:12px;
+  --sans:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"SFMono-Regular",ui-monospace,"Menlo",monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#08080A;color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55;letter-spacing:-.01em;word-break:keep-all;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+a{color:inherit}
+ul{margin:0;padding:0;list-style:none}
+h1,h2,h3,h4,p{margin:0}
+:focus-visible{outline:2px solid var(--lime);outline-offset:2px;border-radius:8px}
+[hidden]{display:none!important}
+.app{max-width:560px;margin:0 auto;background:var(--bg);min-height:100vh;position:relative;padding-bottom:96px;box-shadow:0 0 0 1px var(--line2)}
+.top{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:8px;padding:12px 16px;background:rgba(16,15,19,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line2)}
+.logo{width:32px;height:32px;border-radius:9px;background:var(--lime);display:grid;place-items:center;color:var(--lime-ink);font-weight:900;font-size:1rem;letter-spacing:-.05em}
+.top b{font-size:.95rem;letter-spacing:-.02em}
+.top small{display:block;font-size:.56rem;letter-spacing:.14em;color:var(--muted);font-weight:800;margin-top:-2px}
+.free-pill{margin-left:auto;padding:5px 10px;border-radius:100px;font-size:.66rem;font-weight:800;background:rgba(200,255,77,.12);color:var(--lime);border:1px solid rgba(200,255,77,.3);white-space:nowrap}
+.free-pill.is-pro{background:rgba(167,139,250,.16);color:#D9CCFF;border-color:rgba(167,139,250,.45)}
+.buy{margin-left:6px;padding:7px 11px;border-radius:100px;background:var(--ink);color:#111;font-size:.7rem;font-weight:900;white-space:nowrap}
+main{padding:14px 16px 20px}
+.view{display:none}
+.view.is-on{display:block;animation:fade .2s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line2);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.card.hi{background:linear-gradient(150deg,#1D1B27,#191822);border-color:#353247}
+.eyebrow{display:inline-block;font-size:.62rem;font-weight:800;letter-spacing:.15em;color:var(--lime);text-transform:uppercase}
+.h2{font-size:1.16rem;letter-spacing:-.04em;line-height:1.3;margin-top:3px}
+.sub{font-size:.74rem;color:var(--muted);line-height:1.55;margin-top:4px}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:100px;background:var(--card2);color:var(--ink2);font-size:.66rem;font-weight:800;white-space:nowrap}
+.pill--lock{background:#2A2640;color:#B9A9F5;border:1px dashed #4A4270}
+.head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
+.field{display:block;margin-bottom:10px}
+.field>span{display:block;font-size:.7rem;font-weight:800;color:var(--muted);margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;background:#131218;padding:11px 12px;font:inherit;font-size:.88rem;color:var(--ink);appearance:none}
+.field textarea{min-height:64px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--lime);outline:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{padding:7px 11px;border-radius:100px;border:1.5px solid var(--line);background:#16151B;font-size:.72rem;font-weight:800;color:var(--ink2);white-space:nowrap}
+.chip.is-on{border-color:var(--lime);background:rgba(200,255,77,.12);color:var(--lime)}
+.btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:48px;border-radius:14px;padding:11px 14px;font-size:.9rem;font-weight:900;text-decoration:none}
+.btn--lime{background:var(--lime);color:var(--lime-ink)}
+.btn--violet{background:var(--violet-deep);color:#fff}
+.btn--ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink2)}
+.btn--sm{min-height:40px;font-size:.78rem;border-radius:11px}
+.btn small{font-weight:700;opacity:.78;font-size:.7rem}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;display:inline-flex;align-items:center;gap:4px;padding:8px 12px;border-radius:100px;border:1.5px solid var(--line);background:#16151B;font-size:.75rem;font-weight:800;color:var(--ink2);white-space:nowrap}
+.tab.is-on{border-color:var(--ink);background:var(--ink);color:#111}
+.tab.is-lock{border-style:dashed;color:#9C93B5}
+.tab.is-lock::after{content:"🔒";font-size:.62rem}
+/* script output */
+.beat{border:1px solid var(--line);border-radius:14px;padding:12px;background:#15141A;margin-bottom:8px}
+.beat__top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.beat__tag{font-size:.62rem;font-weight:900;letter-spacing:.06em;color:#0E1400;background:var(--lime);padding:2px 7px;border-radius:6px}
+.beat__time{font-size:.64rem;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+.beat__say{font-size:.86rem;line-height:1.62;color:var(--ink)}
+.beat__note{font-size:.68rem;color:var(--muted);margin-top:6px;line-height:1.5}
+.beat__note b{color:var(--ink2)}
+.hooklist li{padding:8px 10px;border-radius:11px;background:#15141A;border:1px solid var(--line2);font-size:.8rem;margin-bottom:6px;display:flex;gap:8px}
+.hooklist li i{font-style:normal;flex:none;font-size:.62rem;font-weight:900;color:var(--violet);width:34px;padding-top:2px}
+.titlelist li{display:flex;gap:8px;align-items:flex-start;padding:9px 10px;border-radius:11px;background:#15141A;border:1px solid var(--line2);margin-bottom:6px}
+.titlelist li b{flex:1;font-size:.8rem;font-weight:800;line-height:1.45}
+.titlelist li span{flex:none;font-size:.6rem;font-weight:900;padding:2px 6px;border-radius:6px;background:rgba(255,122,168,.16);color:var(--pink);white-space:nowrap}
+.titlelist li em{flex:none;font-style:normal;font-size:.62rem;color:var(--muted);font-variant-numeric:tabular-nums;min-width:38px;text-align:right}
+/* thumbnail */
+.thumb-wrap{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.thumb{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:14px;text-align:center;font-weight:900;line-height:1.12;letter-spacing:-.04em;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.thumb span{position:relative;z-index:1}
+.thumb.t1{background:linear-gradient(135deg,#FFDD33,#FF8A00);color:#1A1200}
+.thumb.t2{background:linear-gradient(135deg,#8C6BFF,#3B1E9E);color:#fff}
+.thumb.t3{background:linear-gradient(135deg,#121117,#2A2833);color:var(--lime);border:2px solid var(--lime)}
+.thumb.t4{background:linear-gradient(135deg,#FF5C8A,#B03C1B);color:#fff}
+.thumb.t5{background:linear-gradient(135deg,#19B384,#0B4F3A);color:#EAFFF6}
+.thumb.t6{background:linear-gradient(135deg,#E9E4D8,#B9AF9F);color:#1A1713}
+.thumb::after{content:"";position:absolute;right:-20%;bottom:-40%;width:70%;height:120%;border-radius:50%;background:rgba(255,255,255,.13)}
+.tline1{font-size:clamp(13px,4.1vw,18px)}
+.tline2{font-size:clamp(15px,4.9vw,22px);display:block}
+.thumb-opt{position:relative}
+.thumb-opt .lockmask{position:absolute;inset:0;border-radius:12px;background:rgba(10,9,13,.72);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:.68rem;font-weight:800;color:#D9CCFF;text-align:center;padding:8px}
+/* revenue */
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}
+.kpi>div{padding:11px 10px;border-radius:13px;background:#15141A;border:1px solid var(--line2)}
+.kpi span{display:block;font-size:.62rem;font-weight:800;color:var(--muted)}
+.kpi b{display:block;font-size:.96rem;letter-spacing:-.03em;margin-top:2px;color:var(--lime);font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi b.v{color:var(--violet)} .kpi b.p{color:var(--pink)}
+.note{font-size:.68rem;color:var(--muted);line-height:1.6;margin-top:10px}
+.note b{color:var(--ink2)}
+.cal{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.cal i{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:1/1;border-radius:10px;background:#16151B;border:1px solid var(--line2);font-style:normal;font-size:.6rem;font-weight:800;color:var(--muted);gap:1px}
+.cal i b{font-size:.8rem;color:var(--ink)}
+.cal i.is-on{border-color:var(--lime);color:var(--lime)}
+.lockwrap{position:relative;border-radius:14px;overflow:hidden}
+.lockwrap .blur{filter:blur(3px);opacity:.5;pointer-events:none;user-select:none}
+.lockbar{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:14px;background:linear-gradient(180deg,rgba(16,15,19,.3),rgba(16,15,19,.86))}
+.lockbar b{font-size:.86rem;letter-spacing:-.03em}
+.lockbar span{font-size:.68rem;color:var(--muted);font-weight:700}
+.lockbar button{margin-top:4px;padding:9px 14px;border-radius:10px;background:var(--violet-deep);color:#fff;font-size:.74rem;font-weight:900}
+.upsell{display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;background:linear-gradient(140deg,#221E33,#17131F);border:1px solid #3A3358;margin-bottom:12px}
+.upsell__ico{flex:none;width:42px;height:42px;border-radius:12px;background:rgba(167,139,250,.18);display:grid;place-items:center;font-size:1.05rem}
+.upsell b{display:block;font-size:.84rem;letter-spacing:-.03em}
+.upsell span{display:block;font-size:.68rem;color:var(--muted);line-height:1.5;margin-top:2px}
+.upsell button{flex:none;padding:9px 12px;border-radius:10px;background:var(--lime);color:var(--lime-ink);font-size:.72rem;font-weight:900;white-space:nowrap}
+.keybox{display:flex;gap:6px;margin-top:8px}
+.keybox input{flex:1;border:1.5px solid var(--line);border-radius:11px;background:#131218;padding:10px 11px;font:inherit;font-size:.8rem;color:var(--ink);text-transform:uppercase}
+.keybox button{flex:none;padding:0 13px;border-radius:11px;background:var(--violet-deep);color:#fff;font-size:.74rem;font-weight:900}
+/* modal */
+.scrim{position:fixed;inset:0;z-index:70;background:rgba(4,4,7,.72);display:flex;align-items:center;justify-content:center;padding:16px;animation:fade .18s ease}
+.modal{width:100%;max-width:420px;max-height:92vh;overflow:auto;background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:18px 16px 16px}
+.modal__top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.x{width:32px;height:32px;border-radius:50%;background:var(--card2);display:grid;place-items:center;color:var(--muted);font-size:.9rem}
+.modal h3{font-size:1.14rem;letter-spacing:-.04em;line-height:1.3;margin-top:8px}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:100px;background:rgba(167,139,250,.16);color:#D9CCFF;font-size:.64rem;font-weight:800}
+.modal p.lead{font-size:.78rem;color:var(--muted);line-height:1.6;margin-top:6px}
+.what{margin:12px 0;display:flex;flex-direction:column;gap:6px}
+.what li{display:flex;gap:8px;font-size:.76rem;color:var(--ink2);line-height:1.5}
+.what li::before{content:"✓";flex:none;width:18px;height:18px;border-radius:6px;background:rgba(200,255,77,.14);color:var(--lime);font-size:.66rem;font-weight:900;display:grid;place-items:center;margin-top:1px}
+.pricebox{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:14px;background:#15141A;border:1px solid var(--line);margin-bottom:10px}
+.pricebox span{display:block;font-size:.66rem;color:var(--muted);font-weight:700}
+.pricebox b{font-size:1.04rem;color:var(--lime);letter-spacing:-.03em}
+.pricebox small{display:block;font-size:.62rem;color:var(--muted);text-align:right;font-weight:700}
+.foot{display:flex;flex-direction:column;gap:7px}
+.mnote{font-size:.62rem;color:var(--muted);line-height:1.55;margin-top:8px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(10px);z-index:90;background:var(--ink);color:#111;padding:10px 16px;border-radius:100px;font-size:.76rem;font-weight:900;opacity:0;pointer-events:none;transition:.2s;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+.toast.is-on{opacity:1;transform:translateX(-50%)}
+.footer-note{font-size:.62rem;color:#6C6678;text-align:center;line-height:1.6;padding:6px 4px}
+@media (min-width:760px){
+  body{padding:26px 0}
+  .app{border-radius:32px;overflow:hidden;min-height:auto;box-shadow:0 50px 90px -60px #000,0 0 0 1px var(--line2);padding-bottom:24px}
+  .toast{bottom:30px}
+}
+</style>
+<!-- Mochi Lab analytics: Microsoft Clarity + Google Analytics 4 (GA4) -->
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){
+  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "zv0ech0t7i");
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MW4WVEB6C1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-MW4WVEB6C1');
+</script>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="top">
+    <span class="logo">CK</span>
+    <div><b>CreatorKit Studio</b><small>MOCHI LAB · SHORT-FORM DESK</small></div>
+    <span class="free-pill" id="planPill">무료 체험</span>
+    <button class="buy" type="button" id="btnBuy">정식판 9,900원</button>
+  </header>
+
+  <main>
+    <div class="tabs" id="tabsTop"></div>
+    <!-- ═══ 입력 + 대본 ═══ -->
+    <section class="view is-on" data-view="script">
+      <div class="card hi">
+        <span class="eyebrow">STEP 1 · 주제만 넣으세요</span>
+        <h2 class="h2" style="margin-bottom:10px">숏폼 한 편, 30초 만에 뼈대까지</h2>
+        <label class="field"><span>영상 주제</span><input type="text" id="fTopic" placeholder="예: 2027 가계부 쓰는 법" value="2027 가계부 쓰는 법" maxlength="40"></label>
+        <div class="row2">
+          <label class="field"><span>타깃 시청자</span><input type="text" id="fAud" value="사회초년생" maxlength="20"></label>
+          <label class="field"><span>CTA 목표</span>
+            <select id="fGoal"><option value="follow">팔로우·구독</option><option value="save">저장·공유</option><option value="link">프로필 링크 클릭</option><option value="sell">상품 판매</option></select>
+          </label>
+        </div>
+        <div class="field"><span>톤</span><div class="chips" id="toneChips" role="group" aria-label="톤">
+          <button type="button" class="chip is-on" data-tone="friendly">친근한 반말</button>
+          <button type="button" class="chip" data-tone="expert">전문가</button>
+          <button type="button" class="chip" data-tone="meme">웃긴 밈</button>
+          <button type="button" class="chip" data-tone="calm">차분한 감성</button>
+        </div></div>
+        <div class="field"><span>길이</span><div class="chips" id="lenChips" role="group" aria-label="길이">
+          <button type="button" class="chip is-on" data-len="45">45초 숏폼</button>
+          <button type="button" class="chip" data-len="60">60초 숏폼</button>
+        </div></div>
+        <button class="btn btn--lime" type="button" id="btnMake">대본 만들기 →</button>
+        <p class="note">생성된 대본은 언제든 직접 고칠 수 있는 초안입니다. 조회수·수익을 보장하지 않️⃣ 않아요. 🚫</p>
+      </div>
+
+      <div id="scriptResult"></div>
+    </section>
+
+    <!-- ═══ 제목·썸네일 ═══ -->
+    <section class="view" data-view="title">
+      <div class="card">
+        <div class="head"><div><span class="eyebrow">제목 5개 (무료)</span><h3 class="h2">클릭하고 싶은 제목</h3></div><span class="pill" id="titleCount">5개</span></div>
+        <ul class="titlelist" id="titleList"></ul>
+        <div class="upsell" style="margin:10px 0 0;padding:12px">
+          <span class="upsell__ico">🗂</span>
+          <div><b>롱폼·숏폼 제목 50선 + 대본 50선</b><span>정식판 라이브러리 100선 전체</span></div>
+          <button type="button" data-pay="library">보기</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="head"><div><span class="eyebrow">썸네일 카드</span><h3 class="h2">문구 넣고 바로 미리보기</h3></div><span class="pill" id="thumbStyleName">옐로 임팩트</span></div>
+        <div class="row2">
+          <label class="field"><span>윗줄 (짧게)</span><input type="text" id="tL1" maxlength="10" value="가계부 3일 만에"></label>
+          <label class="field"><span>아랫줄 (핵심)</span><input type="text" id="tL2" maxlength="12" value="포기하는 이유"></label>
+        </div>
+        <div class="thumb-wrap" id="thumbWrap"></div>
+        <div class="chips" id="thumbStyles" style="margin-top:10px"></div>
+      </div>
+    </section>
+
+    <!-- ═══ 수익 계산 ═══ -->
+    <section class="view" data-view="money">
+      <div class="card">
+        <div class="head"><div><span class="eyebrow">수익 참고 계산</span><h3 class="h2">이 속도면 한 달에 얼마?</h3></div><span class="pill">가정 계산 · 보장 아님</span></div>
+        <div class="row2">
+          <label class="field"><span>영상당 평균 조회수</span><input type="text" id="mViews" inputmode="numeric" value="5,000"></label>
+          <label class="field"><span>한 달 업로드 편수</span><input type="text" id="mUploads" inputmode="numeric" value="12"></label>
+        </div>
+        <div class="row2">
+          <label class="field"><span>가정 RPM (조회 1,000회당 광고 수익)</span><input type="text" id="mRpm" inputmode="numeric" value="3,500"></label>
+          <label class="field"><span>광고 수익률 가정</span>
+            <select id="mShare"><option value="100">100% (롱폼·수익화 승인)</option><option value="35" selected>35% (쇼츠 보수 가정)</option><option value="0">0% (아직 미승인)</option></select>
+          </label>
+        </div>
+        <div class="kpi">
+          <div><span>월 조회수</span><b id="kViews">—</b></div>
+          <div><span>월 광고 수익(가정)</span><b class="v" id="kAd">—</b></div>
+          <div><span>1년이면(가정)</span><b class="p" id="kYear">—</b></div>
+        </div>
+        <p class="note">RPM은 <b>내가 직접 넣는 가정값</b>입니다. 실제 광고 수익은 시청 시간·지역·광고주·정책에 따라 크게 달라지고, 구독자 1,000명·시청 시간 4,000시간(또는 쇼츠 1,000만 회) 등 YouTube 파트너 프로그램 조건을 넘겨야 광고가 붙습니다. 이 계산기는 “숫자를 감으로 잡는 습관”을 돕는 참고용 도구예요. 제휴·상품 판매 수익은 포함하지 않아요.</p>
+      </div>
+      <div class="card">
+        <div class="head"><div><span class="eyebrow">🔒 정식판</span><h3 class="h2">매출 시나리오 3종 + 제휴 슬롯 설계</h3></div></div>
+        <div class="lockwrap">
+          <div class="blur"><div class="kpi"><div><span>보수</span><b class="v">—</b></div><div><span>기본</span><b class="v">—</b></div><div><span>도전</span><b class="p">—</b></div></div></div>
+          <div class="lockbar"><b>🔒 매출 시나리오·제휴 슬롯 설계표</b><span>정식판에서 열립니다</span><button type="button" data-pay="money">잠금 해제</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ 30일 캘린더 ═══ -->
+    <section class="view" data-view="calendar">
+      <div class="card">
+        <div class="head"><div><span class="eyebrow">첫 30일</span><h3 class="h2">무엇을 언제 올릴까 — 30일 캘린더</h3></div><span class="pill pill--lock">🔒 정식판</span></div>
+        <div class="lockwrap">
+          <div class="blur">
+            <div class="cal" id="calBlur"></div>
+            <div style="font-size:.7rem;color:var(--muted);margin-top:8px;line-height:1.6">Day 1~30 · 주제 로테이션(정보→사례→반전→Q&A→CTA) · 하루 20분 최소 코스 · 주간 KPI 점검</div>
+          </div>
+          <div class="lockbar" style="min-height:240px"><b>🔒 30일 캘린더 전체</b><span>정식판에서 30일 주제·첫 3초 훅·CTA가 자동 배정됩니다</span><button type="button" data-pay="calendar">정식판에서 열기</button></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="head"><div><span class="eyebrow">오늘의 단계</span><h3 class="h2">Day 1~7 미리보기</h3></div><span class="pill">무료</span></div>
+        <ul class="titlelist" id="calFree"></ul>
+      </div>
+    </section>
+
+    <!-- ═══ 보관함/정식판 ═══ -->
+    <section class="view" data-view="pro">
+      <div class="card hi">
+        <span class="eyebrow">정식판 잠금 해제</span>
+        <h2 class="h2">정식판은 크티에서 구매 후 받습니다</h2>
+        <p class="sub">정식판 CreatorKit Pro(9,900원 · 크티 125973)는 크티에서 결제하면 받는 정식판 파일입니다. 이 무료 체험 화면에는 잠금을 푸는 코드 입력이 없고, 아래 크티 구매 링크로만 정식판을 안내합니다.</p>
+        <p class="note" id="keyMsg">정식판 구성: 대본·제목 100선 라이브러리 · 30일 캘린더 · 썸네일 스타일 6종 · CSV CTR 진단기</p>
+      </div>
+      <div class="card">
+        <div class="head"><div><span class="eyebrow">무료 vs 정식판</span><h3 class="h2">무엇이 잠겨 있나</h3></div></div>
+        <ul class="what" id="compareList"></ul>
+      </div>
+      <div class="card">
+        <div class="head"><div><span class="eyebrow">정식판</span><h3 class="h2">CreatorKit Pro 전체 구성</h3></div></div>
+        <ul class="what">
+          <li>숏폼·롱폼 대본 설계도 50 + 제목 50 = <b>100선 라이브러리</b></li>
+          <li><b>30일 콘텐츠 캘린더</b> + 0명 수익화 6단계 퍼널 설계표</li>
+          <li>썸네일 스타일 6종·문구 프리셋 24 · 쇼츠 가림영역 체크</li>
+          <li>유튜브 스튜디오 CSV <b>진짜 노출·CTR 진단기</b>(오프라인 HTML)</li>
+          <li>아웃라이어 스냅샷 (30채널·450영상·5배 이상 34건) — 2026-12-16 공개 RSS 기준</li>
+        </ul>
+        <a class="btn btn--lime" href="https://ctee.kr/item/store/125973" target="_blank" rel="noopener">크티에서 정식판 받기 · 9,900원 ↗</a>
+        <p class="note">해외 구매자는 Gumroad에서 $9.99에 구매할 수 있어요. 결제·환불은 각 플랫폼 정책을 따릅니다.</p>
+      </div>
+      <p class="footer-note">모찌랩 MOCHI LAB · CreatorKit Studio (숏폼 대본·썸네일·수익 실무 앱) · 문의 wogns1943@gmail.com<br>사업자등록번호·통신판매업 신고번호 등 사업자 정보는 확인된 정보만 표기하며 확인 전인 항목은 비워 두었습니다. 결제·환불은 크티(CTEE) 정책을 따릅니다. 디지털 상품은 다운로드·열람 개시 전에는 청약철회(환불) 가능, 개시 후에는 제한됩니다. 이 화면의 수치·대본은 예시 초안이며 조회수·수익을 보장하지 않습니다. YouTube와 제휴·후원 관계가 없습니다.</p>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="scrim" id="modalScrim" hidden><div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"></div></div>
+
+<script>
+(function(){
+'use strict';
+var PAY_URL = 'https://ctee.kr/item/store/125973';
+var KEY_STORE = 'mochi_ck_studio_v1';
+var s = { topic:'2027 가계부 쓰는 법', aud:'사회초년생', goal:'follow', tone:'friendly', len:45,
+          t1:'가계부 3일 만에', t2:'포기하는 이유', style:1,
+          money:{views:5000, uploads:12, rpm:3500, share:35}, pro:false };
+var TONES = {friendly:'친근한 반말', expert:'전문가', meme:'웃긴 밈', calm:'차분한 감성'};
+var STYLES = [
+  {id:1,name:'옐로 임팩트',cls:'t1'},{id:2,name:'바이올렛',cls:'t2'},{id:3,name:'다크 라임',cls:'t3'},
+  {id:4,name:'핑크',cls:'t4'},{id:5,name:'민트',cls:'t5'},{id:6,name:'모노 페이퍼',cls:'t6'}
+];
+var FREE_STYLES = [1,2];
+
+function $(q,r){ return (r||document).querySelector(q); }
+function $$(q,r){ return Array.prototype.slice.call((r||document).querySelectorAll(q)); }
+function esc(x){ return String(x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+function num(x){ return (Number(x)||0).toLocaleString('ko-KR'); }
+function save(){ try{ localStorage.setItem(KEY_STORE, JSON.stringify(s)); }catch(e){} }
+function load(){ try{ var o=JSON.parse(localStorage.getItem(KEY_STORE)||'null'); if(o&&o.topic){ s=Object.assign(s,o); s.pro=false; return true; } }catch(e){} return false; }
+var tT=null; function toast(m){ var t=$('#toast'); t.textContent=m; t.classList.add('is-on'); clearTimeout(tT); tT=setTimeout(function(){t.classList.remove('is-on');},2300); }
+
+/* ── 대본 생성 ── */
+function goalCTA(goal, topic){
+  if (goal==='follow') return '이런 돈·살림 꿀팁 매일 올려요. 팔로우해 두면 놓치지 않아요.';
+  if (goal==='save') return '나중에 꺼내 쓰게 저장해 두세요. 댓글에 “' + topic + '” 남기면 순서대로 정리해 드려요.';
+  if (goal==='link') return '자세한 표와 체크리스트는 프로필 링크에 있어요. 지금 확인해 보세요.';
+  return '제가 쓰는 도구는 프로필 링크에 있어요. 필요할 때만 눌러 보세요.';
+}
+function makeScript(){
+  var t = s.topic.trim() || '주제';
+  var a = s.aud.trim() || '초보자';
+  var tone = s.tone;
+  var hook = {
+    friendly: ['"' + t + '", 이거 모르고 시작하면 3일 만에 포기해요.', '혹시 ' + t + ' 하다가 중간에 멈췄다면, 이유가 있어요.'],
+    expert: ['[' + t + '] 3분이면 핵심만 남습니다. 오늘 기준으로 정리했어요.', '대부분 ' + t + '을(를) 순서 없이 하다가 지칩니다. 순서가 답이에요.'],
+    meme: ['나: 오늘부터 ' + t + ' 한다 / 현실: 3일 뒤 나 / 왜 이럴까?', '진짜 ' + t + ' 안 되는 이유, 그냥 말해요.'],
+    calm: ['오늘은 ' + t + '에 대해 조용히 한 가지만 이야기해요.', t + ' 뒤에 남는 건 결국 한 가지예요.']
+  }[tone];
+  var b = [];
+  b.push({tag:'HOOK', time:'0–3초', say:hook[0], note:'첫 장면: <b>얼굴 또는 결과 화면 클로즈업</b>. 자막은 위 말 그대로 8~12자 단위로 끊어 크게.'});
+  b.push({tag:'공감', time:'3–10초', say: (tone==='expert' ? a + ' 분들이 ' + t + ' 앞에서 가장 자주 멈추는 지점은 시작 순서예요.' : a + '라면 한 번쯤 겪어 봤을 상황이에요. 시작만 해 놓고 어디서부터 꼬였는지 모르게 되죠.'),
+    note:'화면: <b>흔한 실패 장면</b> 1컷(스크린샷·손글씨·에러 메시지). 시청자의 “내 얘기네”를 1~2초 안에 만드세요.'});
+  b.push({tag:'핵심 1', time: (s.len===45?'10–22초':'10–26초'), say: '첫째, ' + t + '은(는) ' + (tone==='meme'?'거창하게 시작하지 마세요. 3가지만 먼저 합니다.':'작게 시작해서 기준을 먼저 잡습니다. 한 번에 다 하려면 첫 주에 지쳐요.'),
+    note:'화면: <b>제목 카드 #1</b> + 실제 예시 1개. 말로만 하지 말고 화면에 숫자·화면 캡처를 보여 주세요.'});
+  b.push({tag:'핵심 2', time: (s.len===45?'22–34초':'26–44초'), say: '둘째, ' + a + '에게 정말 필요한 것만 남기고 나머지는 빼세요. 기준은 간단해요. “이번 달에 안 쓰면 다음 달에도 안 쓴다”면 빼기.',
+    note:'화면: <b>비포 → 애프터</b> 비교. 정의(무료 도구·체크리스트도 좋아요).'});
+  b.push({tag:'증거', time: (s.len===45?'34–40초':'44–52초'), say: (tone==='expert'? '실제로 이 순서로 바꾼 분들은 같은 시간을 써도 결과가 달라지더라고요. 지금 화면에 있는 예시처럼요.' : '저도 이 순서로 바꾸고 나서야 아예 안 보던 선을 넘었어요. 큰 비법이 아니라 순서였어요.'),
+    note:'화면: <b>실제 전후 화면</b> 또는 내 예시 데이터. 없는 실적은 지어내지 말고 “예시”라고 표시하세요.'});
+  b.push({tag:'CTA', time: (s.len===45?'40–45초':'52–60초'), say: goalCTA(s.goal, t), note:'화면: <b>다음 행동 1개만</b> 크게. (팔로우/저장/프로필 링크 중 목표한 것 하나)'});
+  return b;
+}
+function renderScript(){
+  var b = makeScript();
+  var titles = makeTitles();
+  var html = '<div class="card"><div class="head"><div><span class="eyebrow">STEP 2 · 완성된 대본 초안</span><h2 class="h2">' + esc(s.topic) + ' · ' + s.len + '초</h2></div><span class="pill">' + TONES[s.tone] + ' · 타깃 ' + esc(s.aud) + '</span></div>';
+  html += b.map(function(x){ return '<div class="beat"><div class="beat__top"><span class="beat__tag">' + x.tag + '</span><span class="beat__time">' + x.time + '</span></div><p class="beat__say">' + esc(x.say) + '</p><p class="beat__note">' + x.note + '</p></div>'; }).join('');
+  html += '<div class="row2" style="margin-top:10px"><button type="button" class="btn btn--ghost btn--sm" id="btnCopyScript">대본 복사</button><button type="button" class="btn btn--violet btn--sm" id="btnGoTitle">제목·썸네일 보기 →</button></div></div>';
+  html += '<div class="card"><div class="head"><div><span class="eyebrow">첫 3초 훅 3안</span><h3 class="h2">훅은 골라서 갈아 끼우세요</h3></div></div><ul class="hooklist">' + b.slice(0,1).concat(makeHooks()).map(function(h,i){ return '<li><i>' + ['A안','B안','C안'][i] + '</i>' + esc(h.say||h) + '</li>'; }).join('') + '</ul></div>';
+  html += '<div class="card"><div class="head"><div><span class="eyebrow">제목 5개</span><h3 class="h2">길이까지 맞춘 제목</h3></div><span class="pill">' + titles.length + '개</span></div><ul class="titlelist">' + titles.map(function(t){ return '<li><b>' + esc(t.text) + '</b><span>' + t.type + '</span><em>' + t.len + '자</em></li>'; }).join('') + '</ul></div>';
+  $('#scriptResult').innerHTML = html;
+  var cb = $('#btnCopyScript'); if (cb) cb.addEventListener('click', function(){
+    var txt = b.map(function(x){ return '[' + x.tag + ' ' + x.time + ']\n' + x.say + '\n(연출: ' + x.note.replace(/<[^>]+>/g,'') + ')'; }).join('\n\n');
+    try { navigator.clipboard.writeText(txt); toast('대본을 복사했어요'); } catch(e){ toast('복사가 안 되면 길게 눌러 선택해 주세요'); }
+  });
+  var gt = $('#btnGoTitle'); if (gt) gt.addEventListener('click', function(){ goto('title'); });
+}
+function makeHooks(){
+  var t = s.topic.trim();
+  return [
+    {say: '“' + t + '”, 남들은 안 알려주는 3가지 순서만 알면 됩니다.'},
+    {say: '잠깐, ' + t + ' 하기 전에 이거 하나만 확인하세요.'}
+  ];
+}
+function makeTitles(){
+  var t = s.topic.trim();
+  var list = [
+    {text: t + ' 3분 정리 | 2027 최신', type:'리스트'},
+    {text: t + ' 하지 마세요 (이유 3가지)', type:'손실회피'},
+    {text: t + ', 이거 하나면 끝납니다', type:'결과선공개'},
+    {text: '아무도 안 알려준 ' + t + '의 진실', type:'호기심'},
+    {text: t + ' 처음이면 꼭 보세요 | 5단계', type:'How-to'}
+  ];
+  return list.map(function(x){ return {text:x.text, type:x.type, len: Array.from(x.text).length}; });
+}
+function renderTitle(){
+  $('#titleList').innerHTML = makeTitles().map(function(t){ return '<li><b>' + esc(t.text) + '</b><span>' + t.type + '</span><em>' + t.len + '자</em></li>'; }).join('');
+  $('#tL1').value = s.t1; $('#tL2').value = s.t2;
+  renderThumbs();
+}
+function thumbHTML(st, big){
+  var fs1 = big ? '' : 'font-size:' + (s.t1.length>8 ? '11px' : '13px');
+  return '<div class="thumb ' + st.cls + '"><span><em class="tline1" style="font-style:normal;' + fs1 + '">' + esc(s.t1||'윗줄') + '</em><em class="tline2" style="font-style:normal">' + esc(s.t2||'핵심 문구') + '</em></span></div>';
+}
+function renderThumbs(){
+  var w = $('#thumbWrap'); if (!w) return;
+  var cur = STYLES.filter(function(x){ return x.id===s.style; })[0] || STYLES[0];
+  var grid = '';
+  // 2 big preview: current style + alternate preview
+  grid += thumbHTML(cur, true);
+  var alt = STYLES[(STYLES.indexOf(cur)+1) % STYLES.length];
+  grid += thumbHTML(alt, true);
+  w.innerHTML = grid;
+  $('#thumbStyleName').textContent = cur.name + (isFreeStyle(cur.id) || s.pro ? '' : ' 🔒');
+  $('#thumbStyles').innerHTML = STYLES.map(function(st){
+    var locked = !isFreeStyle(st.id) && !s.pro;
+    return '<button type="button" class="chip ' + (st.id===s.style?'is-on':'') + '" data-style="' + st.id + '">' + st.name + (locked ? ' 🔒' : '') + '</button>';
+  }).join('');
+}
+function isFreeStyle(id){ return FREE_STYLES.indexOf(id) >= 0; }
+
+/* ── 수익 계산 ── */
+function renderMoney(){
+  $('#mViews').value = num(s.money.views); $('#mUploads').value = s.money.uploads; $('#mRpm').value = num(s.money.rpm); $('#mShare').value = String(s.money.share);
+  calcMoney();
+}
+function calcMoney(){
+  var v = s.money.views, u = s.money.uploads, rpm = s.money.rpm, share = Number(s.money.share)/100;
+  var monthViews = v*u;
+  var ad = Math.round(monthViews/1000*rpm*share);
+  $('#kViews').textContent = (monthViews>=10000 ? Math.round(monthViews/10000*10)/10 + '만' : num(monthViews)) + '회';
+  $('#kAd').textContent = num(ad) + '원';
+  $('#kYear').textContent = (ad*12>=10000 ? Math.round(ad*12/10000) + '만' : num(ad*12)) + '원';
+}
+
+/* ── 30일 캘린더 ── */
+var CAL_ROT = ['정보', '사례', '반전', 'Q&A', 'CTA'];
+function calDays30(){ return Array.from({length:30}, function(_,i){ return {d:i+1, kind:CAL_ROT[(i)%5], day:TODAY_OFF(i)}; }); }
+function TODAY_OFF(i){ return i+1; }
+function renderCalendar(){
+  var t = s.topic.trim();
+  var blur = ''; for (var d=1; d<=30; d++){ blur += '<i><b>' + d + '</b>' + CAL_ROT[(d-1)%5] + '</i>'; }
+  $('#calBlur').innerHTML = blur;
+  var free7 = '';
+  for (var d=1; d<=7; d++){
+    var kind = CAL_ROT[(d-1)%5];
+    var idea = kind==='정보' ? t + ' 기초 1분 정리' : kind==='사례' ? t + ' 실제 전후 예시' : kind==='반전' ? t + ' 흔한 오해 바로잡기' : kind==='Q&A' ? '독자가 가장 많이 묻는 질문 1개' : '이번 주 정리 + 다음 편 예고';
+    free7 += '<li><b>Day ' + d + ' · ' + kind + ' — ' + esc(t) + ' ' + (kind==='정보'?'기초':kind==='사례'?'전후 예시':kind==='반전'?'흔한 오해':'Q&A') + '</b><span>' + kind + '</span><em>20분</em></li>';
+  }
+  $('#calFree').innerHTML = free7;
+  var locked7 = '';
+  for (var d=8; d<=30; d++){
+    locked7 += '<li><b>Day ' + d + ' · 🔒 ' + CAL_ROT[(d-1)%5] + ' — ' + esc(s.topic) + '</b><span>🔒</span><em>20분</em></li>';
+  }
+}
+
+/* ── 정식판·잠금 ── */
+function renderPlan(){
+  var pill = $('#planPill');
+  pill.textContent = '무료 체험';
+  pill.classList.toggle('is-pro', false);
+  $('#btnBuy').textContent = '정식판 9,900원';
+  $('#compareList').innerHTML = [
+    [true, '숏폼 대본 생성(1편) · 훅 3안', '무료'],
+    [false, '제목 5개', '무료'],
+    [false, '썸네일 스타일 2종 미리보기', '무료'],
+    [false, '수익 참고 계산기', '무료'],
+    [true, '제목·대본 100선 라이브러리', '정식판'],
+    [true, '30일 캘린더 + 수익화 퍼널', '정식판'],
+    [true, '썸네일 스타일 6종 + 문구 프리셋', '정식판'],
+    [true, 'CSV CTR 진단기 · 아웃라이어 스냅샷', '정식판'],
+    [true, '대본·제목·캘린더 내보내기(TXT/CSV)', '정식판']
+  ].map(function(r){
+    return '<li style="' + (r[1] ? '' : 'opacity:1') + '">' + (r[1] ? '<b>' : '') + r[1] + (r[1] ? '</b>' : '') + ' <span class="pill" style="margin-left:auto;flex:none;font-size:.6rem">' + r[2] + '</span></li>';
+  }).join('');
+}
+
+function modal(html){ $('#modal').innerHTML = html; $('#modalScrim').hidden = false; document.body.style.overflow='hidden'; }
+function modalClose(){ $('#modalScrim').hidden = true; document.body.style.overflow=''; }
+function payModal(feature){
+  var map = {
+    library: ['대본·제목 100선 라이브러리', '롱폼 제목 25 + 쇼츠 제목 25, 롱폼 대본 설계도 25 + 숏폼 대본 25. 카테고리별 구조 태그와 이유까지 붙어 있어요.'],
+    calendar: ['30일 캘린더 + 0명 수익화 퍼널', 'Day 1~30 주제·형식·CTA 배정과, 노출→클릭→시청→구독→신뢰→전환 6단계 설계표.'],
+    thumb: ['썸네일 스타일 6종 + 문구 프리셋', '스타일 6종, 클릭을 부르는 문구 프리셋 24개, 쇼츠 가림영역(하단 19%·우측 15%) 체크.'],
+    money: ['매출 시나리오 3종 + 제휴 슬롯 설계', '보수·기본·도전 시나리오와 영상 내 제휴·상품 슬롯 위치 설계표. 실제 수익을 보장하지 않습니다.'],
+    export: ['내보내기(TXT/CSV)', '대본·제목·30일 캘린더를 내보내 다른 도구에서 이어 쓰기.']
+  }[feature] || ['정식판 잠금 해제', '정식판에서 열리는 기능입니다.'];
+  modal('<div class="modal__top"><div><span class="badge">🔒 무료 체험에는 없는 기능</span><h3 id="mTitle">' + map[0] + '</h3></div><button class="x" type="button" data-close aria-label="닫기">✕</button></div>' +
+    '<p class="lead">' + map[1] + '</p>' +
+    '<ul class="what"><li>대본·제목 <b>100선 라이브러리</b></li><li><b>30일 캘린더</b>와 수익화 퍼널</li><li>썸네일 스타일 6종·문구 프리셋 24</li><li>CSV CTR 진단기 + 아웃라이어 스냅샷</li></ul>' +
+    '<div class="pricebox"><div><span>정식판 · 한 번 결제로 계속 소유</span><b>CreatorKit Pro</b></div><div style="text-align:right"><b>9,900원</b><small>크티(CTEE) 결제</small></div></div>' +
+    '<div class="foot"><a class="btn btn--lime" href="' + PAY_URL + '" target="_blank" rel="noopener">크티에서 정식판 받기 · 9,900원 ↗</a><button class="btn btn--ghost" type="button" data-close>무료로 계속 쓰기</button></div>' +
+    '<p class="mnote">정식판은 크티(CTEE)에서 결제한 뒤 받는 정식판 파일입니다. 이 무료 체험 화면에서 잠금이 풀리는 코드는 제공하지 않습니다.</p>');
+}
+
+/* ── 뷰/탭 ── */
+var cur = 'script';
+var VIEWS = [['script','대본'],['title','제목·썸네일'],['money','수익 계산'],['calendar','30일 캘린더',true],['pro','정식판']];
+function goto(v){
+  cur = v;
+  $$('.view').forEach(function(el){ el.classList.toggle('is-on', el.getAttribute('data-view')===v); });
+  renderTabs();
+  window.scrollTo(0,0);
+  if (v==='title') renderTitle();
+  if (v==='money') renderMoney();
+  if (v==='calendar') renderCalendar();
+  if (v==='pro') renderPlan();
+  if (v==='script') renderScript();
+}
+function renderTabs(){
+  var html = VIEWS.map(function(x){ return '<button type="button" class="tab' + (x[0]===cur?' is-on':'') + '" data-go="' + x[0] + '">' + x[1] + '</button>'; }).join('');
+  if ($('#tabsTop')) $('#tabsTop').innerHTML = html;
+}
+
+/* ── 이벤트 ── */
+document.addEventListener('click', function(e){
+  var el = e.target.closest ? e.target.closest('[data-tone],[data-len],[data-style],[data-pay],[data-go],[data-close]') : null;
+  if (!el) return;
+  if (el.hasAttribute('data-tone')){ s.tone = el.getAttribute('data-tone'); $$('#toneChips .chip').forEach(function(c){ c.classList.toggle('is-on', c===el); }); save(); return; }
+  if (el.hasAttribute('data-len')){ s.len = parseInt(el.getAttribute('data-len'),10); $$('#lenChips .chip').forEach(function(c){ c.classList.toggle('is-on', c===el); }); save(); return; }
+  if (el.hasAttribute('data-style')){
+    var id = parseInt(el.getAttribute('data-style'),10);
+    if (!isFreeStyle(id) && !s.pro){ payModal('thumb'); return; }
+    s.style = id; save(); renderThumbs(); return;
+  }
+  if (el.hasAttribute('data-pay')){ payModal(el.getAttribute('data-pay')); return; }
+  if (el.hasAttribute('data-go')){ goto(el.getAttribute('data-go')); return; }
+  if (el.hasAttribute('data-close')){ modalClose(); return; }
+});
+$('#btnMake').addEventListener('click', function(){
+  s.topic = $('#fTopic').value.trim() || '주제'; s.aud = $('#fAud').value.trim() || '초보자'; s.goal = $('#fGoal').value;
+  save(); renderScript(); toast('대본 초안을 만들었어요 · 아래로 스크롤');
+  setTimeout(function(){ var el = $('#scriptResult'); if (el) el.scrollIntoView({behavior:'smooth', block:'start'}); }, 60);
+});
+['tL1','tL2'].forEach(function(id){ $('#'+id).addEventListener('input', function(){ s[id==='tL1'?'t1':'t2'] = this.value; save(); renderThumbs(); }); });
+['mViews','mUploads','mRpm'].forEach(function(id){ $('#'+id).addEventListener('input', function(){
+  var k = id==='mViews'?'views':id==='mUploads'?'uploads':'rpm';
+  var v = parseInt(this.value.replace(/[^0-9]/g,''),10)||0; s.money[k] = v; this.value = num(v); save(); calcMoney();
+}); });
+$('#mShare').addEventListener('change', function(){ s.money.share = Number(this.value); save(); calcMoney(); });
+$('#btnBuy').addEventListener('click', function(){ payModal('library'); });
+$('#modalScrim').addEventListener('click', function(e){ if (e.target===this) modalClose(); });
+document.addEventListener('keydown', function(e){ if (e.key==='Escape') modalClose(); });
+
+if (!load()) save();
+$('#fTopic').value = s.topic; $('#fAud').value = s.aud; $('#fGoal').value = s.goal;
+$$('#toneChips .chip').forEach(function(c){ c.classList.toggle('is-on', c.getAttribute('data-tone')===s.tone); });
+$$('#lenChips .chip').forEach(function(c){ c.classList.toggle('is-on', parseInt(c.getAttribute('data-len'),10)===s.len); });
+renderPlan(); renderTabs(); renderScript(); renderTitle(); renderCalendar();
+
+window.CK = { goto:goto, setTopic:function(t,a){ s.topic=t; s.aud=a||s.aud; $('#fTopic').value=t; $('#fAud').value=s.aud; renderScript(); renderTitle(); }, pay:payModal, close:modalClose, state:function(){return s;} };
+})();
+</script>
+</body>
+</html>
