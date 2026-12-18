@@ -7,7 +7,7 @@
 
   /* TODO after listing: paste the CTEE product URL and Gumroad product URL here. */
   var CONFIG = {
-    cteeUrl: "https://ctee.kr/place/mochilab",
+    cteeUrl: "https://ctee.kr/item/store/125973",
     gumroadUrl: "https://wogns7.gumroad.com/l/creator-kit-pro",
     githubPages: "https://jeong-cl-wq.github.io/creator-kit/"
   };
