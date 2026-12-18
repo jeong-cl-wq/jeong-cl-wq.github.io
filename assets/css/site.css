@@ -760,7 +760,7 @@ ul,ol{margin:0;padding:0;list-style:none}
   .reveal{opacity:1;transform:none}
 }
 
-/* 17. 방문자 댓글·의견 (미리보기 모드) ------------------------------------ */
+/* 17. 방문자 댓글·의견 (미사용) ------------------------------------------ */
 .comments{background:var(--paper-2);border-top:1px solid var(--line)}
 .comments__head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:20px}
 .comments__head h2{font-size:clamp(1.3rem,2.6vw,1.78rem);letter-spacing:-.045em;font-weight:800;line-height:1.34}
@@ -792,11 +792,6 @@ ul,ol{margin:0;padding:0;list-style:none}
 .citem__del{margin-left:auto;font-size:.7rem;color:#A79D8E;padding:3px 6px;border-radius:5px}
 .citem__del:hover{background:#F6F1E8;color:var(--accent-ink)}
 .citem__text{font-size:.84rem;line-height:1.72;color:#3E382F;white-space:pre-wrap;word-break:break-word}
-.giscus-slot{border:1px dashed #D3C9B7;border-radius:var(--radius);padding:22px 18px;background:#FCFAF5;text-align:center}
-.giscus-slot b{display:flex;align-items:center;justify-content:center;gap:7px;font-size:.83rem;font-weight:800;color:#4E473D;margin-bottom:6px}
-.giscus-slot b svg{width:16px;height:16px;color:#7C7263}
-.giscus-slot p{font-size:.75rem;color:#8B8272;line-height:1.65}
-.giscus-slot code{font-family:var(--mono);font-size:.72rem;background:#F1ECE2;padding:2px 6px;border-radius:5px;color:#5C5347}
 @media (max-width:960px){
   .comments__grid{grid-template-columns:1fr}
   .clist{max-height:none}
@@ -807,8 +802,6 @@ ul,ol{margin:0;padding:0;list-style:none}
   .cform{padding:15px}
   .cform input[type="text"]{max-width:none}
   .cform__row{flex-direction:column}
-  .giscus-slot{text-align:left}
-  .giscus-slot b{justify-content:flex-start}
 }
 
 /* ==========================================================================
@@ -1055,7 +1048,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .match__rank i{font-style:normal;width:6px;height:6px;border-radius:50%;background:var(--accent)}
 
 /* ==========================================================================
-   20. 수다방
+   20. 게시판 (미사용)
    ========================================================================== */
 .board-hero{background:
   radial-gradient(600px 260px at 88% -6%,#E4F0E8 0%,rgba(228,240,232,0) 70%),
