@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>무료 놀이터 | 타로점·로또 행운 번호·오늘의 운세·소비 유형 테스트 | 모찌랩</title>
+<meta name="description" content="카드 한 장으로 보는 오늘의 타로점, 매일 0시에 새로 뽑히는 오늘의 운세와 로또 행운 번호(6+1), 10초 소비 유형 테스트, 살림 아이템 짝맞추기까지. 로그인·결제 없이 무료로 놀고 카톡방에 공유하세요.">
+<meta property="og:title" content="무료 놀이터 — 오늘의 타로점·로또 행운 번호·소비 유형 테스트">
+<meta property="og:description" content="오늘의 타로 한 장, 오늘의 운세와 로또 행운 번호, 10초 소비 유형 테스트, 짝맞추기. 결과는 복사해서 바로 공유.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FBFAF7">
+<link rel="canonical" href="https://jeong-cl-wq.github.io/play.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231A1713'/%3E%3Cpath d='M16 8c5.6 0 10 4 10 9s-4.4 9-10 9-10-4-10-9 4.4-9 10-9z' fill='%23F7EFDF'/%3E%3Ccircle cx='12.6' cy='17' r='1.5' fill='%231A1713'/%3E%3Ccircle cx='19.4' cy='17' r='1.5' fill='%231A1713'/%3E%3Cpath d='M14.6 20.6c1 .9 1.8.9 2.8 0' stroke='%231A1713' stroke-width='1.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+/* ── 오늘의 타로 (무료 놀이터) ── */
+.tarot{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:stretch}
+.tarot__stage{position:relative;overflow:hidden;border-radius:var(--radius-xl);padding:clamp(22px,3vw,36px);min-height:380px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center;color:#F2ECFF;background:radial-gradient(520px 280px at 50% -8%,#3B2E74 0%,rgba(59,46,116,0) 72%),linear-gradient(165deg,#221B3E,#151129 60%,#100D20);box-shadow:var(--shadow)}
+.tarot__stage::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.2px);background-size:28px 28px;opacity:.3;pointer-events:none}
+.tarot__hint{position:relative;z-index:1;font-size:.84rem;font-weight:800;color:#CFC4F5;letter-spacing:-.01em}
+.tarot__hint[hidden],.tarot__deck[hidden],.tarot__result[hidden]{display:none}
+.tarot__deck{position:relative;z-index:1;display:flex;gap:clamp(10px,2.4vw,22px);justify-content:center}
+.tarot-card{position:relative;width:clamp(82px,21vw,126px);aspect-ratio:2/3;border-radius:14px;background:linear-gradient(150deg,#5546A8,#2E2460 55%,#1C163D);border:1px solid rgba(232,205,133,.6);box-shadow:0 22px 36px -22px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.06);display:grid;place-items:center;transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s,border-color .2s}
+.tarot-card::before{content:"";position:absolute;inset:7px;border-radius:9px;border:1px solid rgba(232,205,133,.38);pointer-events:none}
+.tarot-card__art{position:relative;font-size:clamp(1.5rem,5vw,2rem);line-height:1;color:#E8CD85;text-shadow:0 0 18px rgba(232,205,133,.55)}
+.tarot-card:nth-child(1){transform:rotate(-3deg)}
+.tarot-card:nth-child(3){transform:rotate(3deg)}
+.tarot-card:hover,.tarot-card:focus-visible{border-color:#E8CD85;box-shadow:0 28px 40px -20px rgba(0,0,0,.95),0 0 0 2px rgba(232,205,133,.55)}
+.tarot-card:nth-child(1):hover,.tarot-card:nth-child(1):focus-visible{transform:rotate(-3deg) translateY(-8px)}
+.tarot-card:nth-child(2):hover,.tarot-card:nth-child(2):focus-visible{transform:translateY(-8px)}
+.tarot-card:nth-child(3):hover,.tarot-card:nth-child(3):focus-visible{transform:rotate(3deg) translateY(-8px)}
+.tarot__result{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,2.6vw,28px);align-items:center;text-align:left}
+.tface{position:relative;width:clamp(112px,24vw,164px);aspect-ratio:2/3;border-radius:16px;padding:12px 10px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;background:linear-gradient(160deg,#46379A,#251C55 60%,#1A1438);border:1px solid rgba(232,205,133,.7);box-shadow:0 24px 40px -22px rgba(0,0,0,.95),inset 0 0 0 4px rgba(255,255,255,.05);animation:tarotIn .38s cubic-bezier(.2,.8,.2,1)}
+.tface::before{content:"";position:absolute;inset:6px;border-radius:11px;border:1px solid rgba(232,205,133,.4);pointer-events:none}
+.tface__num{font-size:.68rem;font-weight:900;letter-spacing:.14em;color:#E8CD85}
+.tface__art{font-size:clamp(2.1rem,6vw,2.9rem);line-height:1}
+.tface.is-rev .tface__art{transform:rotate(180deg)}
+.tface__name{font-size:.78rem;font-weight:800;color:#F5EFFF;letter-spacing:-.02em}
+.tarot__kicker{display:block;font-size:.64rem;font-weight:900;letter-spacing:.14em;color:#D7B46A}
+.tarot__info h3{font-size:clamp(1.15rem,2.4vw,1.5rem);font-weight:900;letter-spacing:-.04em;line-height:1.3;margin:6px 0 10px;color:#FBF7FF}
+.tarot__info h3 em{font-style:normal;font-size:.6rem;font-weight:800;letter-spacing:.08em;color:#BFB4E8;margin-left:6px;text-transform:uppercase}
+.tarot__kws{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tarot__kws span{font-size:.72rem;font-weight:800;padding:5px 9px;border-radius:100px;background:rgba(232,205,133,.14);border:1px solid rgba(232,205,133,.34);color:#EBD7A6}
+.tarot__msg{font-size:.92rem;line-height:1.78;color:#DCD4F5}
+.tarot__tip{margin-top:12px;padding:11px 14px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);font-size:.84rem;line-height:1.65;color:#EFE9FA}
+.tarot__tip b{display:block;font-size:.64rem;font-weight:900;letter-spacing:.12em;color:#E8CD85;margin-bottom:3px}
+.tarot__actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.tarot__actions .btn{min-height:44px;font-size:.84rem;border-radius:11px;padding:0 18px}
+.tarot__copy{border:1.5px solid rgba(255,255,255,.34);background:transparent;color:#F2ECFF}
+.tarot__copy:hover{border-color:#E8CD85;color:#fff}
+.tarot__note{margin-top:12px;font-size:.72rem;line-height:1.6;color:#A79BD0}
+.tarot__side{display:flex;flex-direction:column;gap:12px}
+.tarot__side p{font-size:.78rem;color:var(--muted);line-height:1.7}
+@keyframes tarotIn{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+@media (max-width:960px){
+  .tarot{grid-template-columns:1fr}
+  .tarot__side{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .tarot__side .side-promo{grid-column:1/-1}
+}
+@media (max-width:640px){
+  .tarot__stage{padding:18px 14px;min-height:300px}
+  .tarot__result{grid-template-columns:1fr;justify-items:center;gap:16px}
+  .tarot__info{width:100%}
+  .tarot__side{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.tface{animation:none}}
+</style>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+<!-- Mochi Lab analytics: Microsoft Clarity + Google Analytics 4 (GA4) -->
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){
+  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "zv0ech0t7i");
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MW4WVEB6C1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-MW4WVEB6C1');
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로가기</a>
+
+<div class="noticebar">
+  <div class="wrap">
+    <span class="noticebar__tag">PLAY</span>
+    <div class="noticebar__track" aria-live="off">
+      <div class="noticebar__item is-on"><b>타로점</b><span class="dot"></span>카드 한 장으로 오늘의 메시지를 뽑아보세요</div>
+      <div class="noticebar__item"><b>매일 0시</b><span class="dot"></span>오늘의 운세와 로또 행운 번호가 새로 뽑힙니다</div>
+      <div class="noticebar__item"><b>10초</b><span class="dot"></span>6문항이면 내 소비 유형이 보입니다</div>
+    </div>
+    <a class="noticebar__mail" href="mailto:wogns1943@gmail.com">wogns1943@gmail.com</a>
+  </div>
+</div>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="index.html" aria-label="모찌랩 디지털 스토어 홈">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><path d="M16 8c5.6 0 10 4 10 9s-4.4 9-10 9-10-4-10-9 4.4-9 10-9z" fill="#F7EFDF"/><circle cx="12.6" cy="17" r="1.5" fill="#1A1713"/><circle cx="19.4" cy="17" r="1.5" fill="#1A1713"/><path d="M14.6 20.6c1 .9 1.8.9 2.8 0" stroke="#1A1713" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle cx="16" cy="7.4" r="2.2" fill="#E2603A"/></svg>
+      </span>
+      <span class="brand__txt"><b>모찌랩</b><span>Living &amp; Digital Store</span></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html">디지털 스토어</a>
+      <a href="apps/budget/">가계부 체험</a>
+      <a href="play.html" class="is-live" aria-current="page">무료 놀이터</a>
+      <a href="game.html">비행기 게임</a>
+      <a href="saju.html">무료 사주</a>
+      <a href="index.html#order">주문문의</a>
+    </nav>
+    <div class="head-actions">
+      <a class="icon-btn" href="game.html" aria-label="살림 비행기 미니게임">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12a4 4 0 0 1 4 4v3a3 3 0 0 1-5.2 2L15 15H9l-1.8 2A3 3 0 0 1 2 15v-3a4 4 0 0 1 4-4z"/><path d="M8 11v2M7 12h2M16 11.5h.01M18 13.5h.01"/></svg>
+      </a>
+      <a class="head-cta" href="index.html#order">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+        주문문의
+      </a>
+      <button class="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="drawer"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="play-hero">
+    <div class="wrap play-hero__in">
+      <div>
+        <span class="hero__kicker"><span class="pulse" aria-hidden="true"></span>무료 놀이터 · 로그인·결제 없음</span>
+        <h1>하루 한 번,<br><em>1분</em> 놀이터</h1>
+        <p>카드 한 장으로 오늘의 타로를 보고, 생년월일만 넣으면 오늘의 운세와 로또 행운 번호가 나옵니다. 6문항이면 내 소비 유형이 보이고, 비행기 게임과 무료 사주까지 — 로그인도 결제도 없이 지금 바로.</p>
+        <div class="play-hero__chips">
+          <a href="#tarot"><i aria-hidden="true">🃏</i>오늘의 타로</a>
+          <a href="#fortune"><i aria-hidden="true">🍀</i>오늘의 운세·로또 번호</a>
+          <a href="#quiz"><i aria-hidden="true">🧾</i>10초 소비 유형 테스트</a>
+          <a href="#match"><i aria-hidden="true">🧩</i>짝맞추기</a>
+        </div>
+      </div>
+      <div class="play-hero__today">
+        <span class="today-tag"><span class="pulse" aria-hidden="true"></span>오늘의 놀이터</span>
+        <div class="today-date" data-today-date>오늘</div>
+        <div class="today-sub" data-today-sub>매일 0시에 운세·로또 행운 번호가 새로 뽑힙니다</div>
+        <div class="today-row">
+          <div><b data-today-top>—</b><span>오늘 1위 띠</span></div>
+          <div><b>12띠</b><span>띠별 운세</span></div>
+          <div><b>무료</b><span>결제·가입 없음</span></div>
+        </div>
+        <span class="play-hero__ghost" aria-hidden="true">
+          <svg viewBox="0 0 100 100" fill="none" stroke="#1A1713" stroke-width="4"><circle cx="50" cy="46" r="30"/><path d="M50 30v18l12 8"/></svg>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="play-nav" aria-label="놀이터 바로가기">
+    <div class="wrap play-nav__in">
+      <a href="#tarot"><i aria-hidden="true">🃏</i>타로점</a>
+      <a href="#fortune"><i aria-hidden="true">🍀</i>오늘의 운세·로또</a>
+      <a href="#quiz"><i aria-hidden="true">🧾</i>소비 유형 테스트</a>
+      <a href="#match"><i aria-hidden="true">🧩</i>짝맞추기</a>
+      <a href="game.html"><i aria-hidden="true">✈️</i>비행기 게임</a>
+      <a href="saju.html"><i aria-hidden="true">🔮</i>무료 사주</a>
+    </div>
+  </nav>
+
+  <!-- ⓪ 오늘의 타로 -->
+  <section class="mini-sec" id="tarot" data-tarot>
+    <div class="wrap">
+      <div class="mini-sec__head reveal">
+        <div>
+          <span class="eyebrow">Today's Tarot</span>
+          <h2>오늘의 타로 한 장</h2>
+          <p>질문 하나를 마음속에 떠올리고, 카드 세 장 중 한 장을 골라 보세요. 22장의 타로 카드 중 한 장이 정방향 또는 역방향으로 나옵니다.</p>
+        </div>
+        <span class="mini-sec__badge">무료 · 저장 없음</span>
+      </div>
+
+      <div class="tarot reveal">
+        <div class="tarot__stage">
+          <div class="tarot__hint" data-tarot-hint>카드를 한 장 골라 주세요</div>
+          <div class="tarot__deck" data-tarot-deck>
+            <button class="tarot-card" type="button" data-tarot-pick="1" aria-label="타로 카드 1번 뽑기"><span class="tarot-card__art" aria-hidden="true">✦</span></button>
+            <button class="tarot-card" type="button" data-tarot-pick="2" aria-label="타로 카드 2번 뽑기"><span class="tarot-card__art" aria-hidden="true">✦</span></button>
+            <button class="tarot-card" type="button" data-tarot-pick="3" aria-label="타로 카드 3번 뽑기"><span class="tarot-card__art" aria-hidden="true">✦</span></button>
+          </div>
+          <div class="tarot__result" data-tarot-result hidden></div>
+        </div>
+
+        <aside class="tarot__side">
+          <div class="side-card">
+            <h4>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M12 8v8M8.5 12h7"/></svg>
+              이렇게 봐요
+            </h4>
+            <p>질문 하나를 마음속에 정하고 카드 세 장 중 한 장을 고르세요. 22장의 메이저 아르카나에서 한 장이 뽑히고, 정방향 또는 역방향의 뜻으로 읽습니다.</p>
+          </div>
+          <div class="side-card">
+            <h4>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+              기록 안내
+            </h4>
+            <p>뽑은 카드는 어디에도 저장·전송되지 않습니다. 다시 뽑으면 다른 카드가 나올 수 있고, 결과는 복사해서 카톡방에 나눠 볼 수 있어요.</p>
+          </div>
+          <a class="side-promo side-promo--mochi" href="saju.html">
+            <span class="side-promo__kicker">Free Saju</span>
+            <b>2027 무료 사주도 있어요</b>
+            <p>생년월일시로 사주팔자·오행·대운을 10초 만에 봅니다.</p>
+            <span class="go">무료 사주 보기
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+            </span>
+          </a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ① 오늘의 운세 & 로또 행운 번호 -->
+  <section class="mini-sec" id="fortune" data-fortune>
+    <div class="wrap">
+      <div class="mini-sec__head reveal">
+        <div>
+          <span class="eyebrow">Today's Fortune</span>
+          <h2>오늘의 운세 &amp; 로또 행운 번호</h2>
+          <p>띠와 생년월일로 오늘 하루를 보고, 로또 행운 번호 6개 + 보너스 1개를 뽑아 드립니다. 같은 날에는 같은 결과, 날짜가 바뀌면 새로 뽑힙니다. 번호는 재미로만 봐주세요.</p>
+        </div>
+        <span class="mini-sec__badge">무료 · 저장 없음</span>
+      </div>
+
+      <div class="fortune reveal">
+        <form class="fortune__form" id="fortune-form" novalidate>
+          <h3>생년월일 넣고 뽑기</h3>
+          <p>띠와 오늘의 흐름, 로또 행운 번호를 함께 봅니다. 입력한 값은 서버로 보내지 않고 이 화면에서만 계산합니다.</p>
+          <div class="field">
+            <label for="fb-date">생년월일</label>
+            <input type="date" id="fb-date" name="birth" required>
+          </div>
+          <label class="checkline" for="fb-save">
+            <input type="checkbox" id="fb-save">
+            <span>이 기기에 저장하고 다음에도 바로 보기</span>
+          </label>
+          <button class="btn btn--accent btn--block" type="submit">
+            오늘의 운세·행운 번호 보기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+          </button>
+          <p class="hint">운세와 번호는 재미로 보는 것입니다. 매일 0시에 결과가 새로 뽑힙니다.</p>
+        </form>
+
+        <div class="fortune__result" id="fortune-result">
+          <div class="fortune__empty">
+            <span class="ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.4"/></svg>
+            </span>
+            <b>아직 오늘의 운세를 뽑지 않았어요</b>
+            <p>생년월일을 넣으면 총운·행운 색·로또 행운 번호 6+1까지 한 번에 나옵니다. 마음에 들면 복사해서 카톡방에 붙여넣으세요.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <h3 class="subhead">띠별 오늘의 운세 순위</h3>
+        <p class="subhead__desc">생년월일 없이도 볼 수 있어요. 오늘 1~3위 띠부터 확인해 보세요.</p>
+        <div class="zgrid" id="zgrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ② 소비 유형 테스트 -->
+  <section class="mini-sec" id="quiz" data-quiz>
+    <div class="wrap">
+      <div class="mini-sec__head reveal">
+        <div>
+          <span class="eyebrow">10-Second Test</span>
+          <h2>10초 소비·절약 유형 테스트</h2>
+          <p>여섯 개의 질문에 마음 가는 대로 답하면, 내 소비 습관 유형과 어울리는 한마디를 알려드립니다.</p>
+        </div>
+        <span class="mini-sec__badge">6문항 · 10초</span>
+      </div>
+
+      <div class="quiz reveal">
+        <div class="quiz__intro" data-quiz-intro>
+          <span class="ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 11h7M9 15h4"/><circle cx="17" cy="16" r="3.2"/><path d="M17 14.6v1.8l1 1"/></svg>
+          </span>
+          <h3>나는 어떤 소비 유형일까요?</h3>
+          <p>편의점 1+1, 카드값, 장보기 목록까지 — 평소에 손이 가는 쪽으로 답해주세요. 정답은 없습니다.</p>
+          <div class="meta"><span>6문항</span><span>약 10초</span><span>결과 복사·공유</span></div>
+          <button class="btn btn--accent" type="button" data-quiz-start>테스트 시작하기</button>
+        </div>
+        <div class="quiz__panel" data-quiz-panel hidden></div>
+        <div data-quiz-result hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ③ 짝맞추기 -->
+  <section class="mini-sec" id="match" data-match>
+    <div class="wrap">
+      <div class="mini-sec__head reveal">
+        <div>
+          <span class="eyebrow">Memory Game</span>
+          <h2>살림 아이템 짝맞추기</h2>
+          <p>카드를 뒤집어 같은 살림 아이템 8쌍을 맞추세요. 16장, 30초면 끝납니다. 기록은 이 화면에서만 남습니다.</p>
+        </div>
+        <span class="mini-sec__badge">16장 · 8쌍</span>
+      </div>
+
+      <div class="match reveal">
+        <div class="match__wrap">
+          <div class="match__board-wrap">
+            <div class="match__hud">
+              <div class="match__stat"><span>시도</span><b data-match-moves>0</b></div>
+              <div class="match__stat"><span>짝</span><b data-match-pairs>0 / 8</b></div>
+              <div class="match__stat"><span>시간</span><b data-match-time>0:00</b></div>
+              <button class="btn btn--ghost" type="button" data-match-restart>처음부터</button>
+            </div>
+            <div class="match__board" data-match-board aria-label="짝맞추기 카드 16장"></div>
+          </div>
+          <div class="match__over" data-match-over hidden></div>
+        </div>
+
+        <aside class="match__side">
+          <div class="side-card">
+            <h4>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>
+              이렇게 해요
+            </h4>
+            <p>카드를 눌러 뒤집고, 같은 아이템이 나오면 짝이 맞습니다. 틀리면 잠시 뒤 다시 덮입니다. 시도 횟수가 적을수록 좋은 기록이에요.</p>
+          </div>
+          <div class="side-card">
+            <h4>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+              기록 안내
+            </h4>
+            <p>점수·기록은 메모리에만 있어 새로고침하면 사라집니다. 개인정보를 저장하지 않는 대신, 서버 랭킹은 두지 않습니다.</p>
+          </div>
+          <a class="side-promo side-promo--mochi" href="game.html">
+            <span class="side-promo__kicker">Another Game</span>
+            <b>살림 비행기 게임도 있어요</b>
+            <p>떨어지는 먼지를 피해 얼룩을 맞히는 아케이드.</p>
+            <span class="go">게임 하러 가기
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+            </span>
+          </a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 더 놀거리 -->
+  <section class="section--tight" style="padding:26px 0 8px">
+    <div class="wrap">
+      <div class="hub3">
+        <a class="hub3__card" href="game.html">
+          <span class="hub3__n">ARCADE</span>
+          <b>먼지 잡는 살림 비행기</b>
+          <span>먼지는 피하고 얼룩은 맞히는 무료 미니게임. PC 방향키, 폰은 드래그.</span>
+        </a>
+        <a class="hub3__card" href="saju.html">
+          <span class="hub3__n">SAJU</span>
+          <b>2027 정미년 무료 사주</b>
+          <span>생년월일시로 사주팔자·오행·대운 흐름을 10초 만에.</span>
+        </a>
+        <a class="hub3__card" href="index.html">
+          <span class="hub3__n">STORE</span>
+          <b>모찌랩 디지털 스토어</b>
+          <span>바로 쓰는 웹앱 5종과 1개월 무료 체험권, 스티커를 만나보세요.</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section faq">
+    <div class="wrap faq__grid">
+      <div>
+        <span class="eyebrow">FAQ</span>
+        <h2 style="font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.34;letter-spacing:-.045em;font-weight:800;margin:14px 0 12px">놀이터에 대해<br>많이 묻는 것들</h2>
+        <p style="color:var(--muted);font-size:.9rem;line-height:1.75">타로·운세·테스트는 재미로 보는 콘텐츠입니다. 궁금한 점은 <a href="mailto:wogns1943@gmail.com" style="color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:2px">wogns1943@gmail.com</a> 으로 보내주세요.</p>
+      </div>
+      <div class="faq__list">
+        <details open>
+          <summary><span class="q">Q</span>타로 카드는 어떻게 뽑나요?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="faq__a">카드 세 장 중 한 장을 고르면 22장의 메이저 아르카나에서 한 장이 뽑히고, 정방향 또는 역방향의 뜻으로 읽습니다. 뽑은 카드는 어디에도 저장되지 않으며, 타로는 재미로 보는 콘텐츠입니다.</div>
+        </details>
+        <details>
+          <summary><span class="q">Q</span>운세와 로또 번호는 어떻게 계산하나요?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="faq__a">오늘 날짜와 생년월일을 숫자로 바꿔 <b>같은 날엔 항상 같은 결과</b>가 나오도록 계산합니다. 로또 행운 번호는 1~45 중 겹치지 않는 6개와 보너스 1개를 뽑습니다. 당첨을 보장하는 번호가 아니라 가벼운 재미용입니다.</div>
+        </details>
+        <details>
+          <summary><span class="q">Q</span>생년월일이 저장되나요?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="faq__a">기본은 <b>저장하지 않습니다</b>. 화면에서만 계산하고 서버로도 보내지 않습니다. 다만 “이 기기에 저장”을 체크하시면 다음 방문에 바로 결과를 보실 수 있게 브라우저에만 보관하며, 체크를 풀거나 브라우저 기록을 지우면 사라집니다.</div>
+        </details>
+        <details>
+          <summary><span class="q">Q</span>결과가 매일 바뀌나요?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="faq__a">날짜가 바뀔 때마다 운세 문장·총운·행운 색·로또 행운 번호가 새로 나옵니다. 같은 날 다시 봐도 결과는 같으니, 아침에 한 번 보시고 하루 동안 그대로 보셔도 됩니다.</div>
+        </details>
+        <details>
+          <summary><span class="q">Q</span>결과를 카톡방에 보내려면?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="faq__a">결과 카드 아래 <b>카톡·문자로 공유</b>를 누르면 휴대폰 공유 창이 열립니다. PC에서는 공유 창 대신 <b>결과 복사</b>를 눌러 붙여넣으시면 됩니다.</div>
+        </details>
+        <details>
+          <summary><span class="q">Q</span>짝맞추기 기록이 사라졌어요<span class="plus" aria-hidden="true"></span></summary>
+          <div class="faq__a">짝맞추기 기록은 <b>메모리에만</b> 있어 새로고침하거나 페이지를 나가면 초기화됩니다. 순위를 서버에 저장하지 않는 대신, 누구의 기록도 남기지 않는 방식입니다.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 공유 유도 -->
+  <section class="section--tight" style="padding-top:8px">
+    <div class="wrap">
+      <div class="today-tip" style="background:linear-gradient(150deg,#2B2621,#1A1713)">
+        <span class="today-tip__kicker" style="color:#D9906F">SHARE</span>
+        <div class="today-tip__body">
+          <b>오늘 결과, 단톡방에 던져보세요</b>
+          <span>가족·친구 단톡방에 링크를 붙이면 서로 타로·운세·유형을 비교하며 놀 수 있어요.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot__top">
+      <div>
+        <div class="foot__brand">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><path d="M16 8c5.6 0 10 4 10 9s-4.4 9-10 9-10-4-10-9 4.4-9 10-9z" fill="#F7EFDF"/><circle cx="12.6" cy="17" r="1.5" fill="#1A1713"/><circle cx="19.4" cy="17" r="1.5" fill="#1A1713"/><path d="M14.6 20.6c1 .9 1.8.9 2.8 0" stroke="#1A1713" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>
+          </span>
+          <b>모찌랩</b>
+        </div>
+        <p class="foot__desc">모찌랩의 무료 놀이터. 오늘의 타로·로또 행운 번호·오늘의 운세·비행기 게임·무료 사주를 무료로 즐기고, 바로 쓰는 디지털 상품과 주문 제작도 함께 만납니다.</p>
+      </div>
+      <div>
+        <h4>PLAY</h4>
+        <div class="foot__links">
+          <a href="#tarot">오늘의 타로</a>
+          <a href="#fortune">오늘의 운세·로또</a>
+          <a href="#quiz">소비 유형 테스트</a>
+          <a href="#match">짝맞추기</a>
+          <a href="game.html">비행기 게임</a>
+          <a href="saju.html">2027 무료 사주</a>
+        </div>
+      </div>
+      <div>
+        <h4>MORE</h4>
+        <div class="foot__links">
+          <a href="index.html">디지털 스토어</a>
+          <a href="apps/budget/">가계부 1개월 체험</a>
+          <a href="index.html#order">주문문의</a>
+        </div>
+      </div>
+      <div>
+        <h4>CONTACT</h4>
+        <a class="foot__mail" href="mailto:wogns1943@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+          wogns1943@gmail.com
+        </a>
+        <p class="foot__note">상품·주문·제작 문의는 이메일로 받습니다. 영업일 기준 1~2일 안에 답장드립니다.</p>
+      </div>
+    </div>
+    <div class="foot__bottom">
+      <span>© 2026 Mochi Lab. All rights reserved.</span>
+      <span class="legal">
+        <span>타로·운세·테스트 결과는 재미로 보는 것입니다</span>
+        <span>생년월일은 서버로 전송되지 않습니다</span>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer__scrim" data-drawer-close></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="메뉴">
+    <div class="drawer__top">
+      <span class="brand__txt"><b>모찌랩</b><span>Living &amp; Digital</span></span>
+      <button class="drawer__close" type="button" data-drawer-close aria-label="메뉴 닫기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <nav class="drawer__nav" aria-label="모바일 메뉴">
+      <a href="play.html" aria-current="page">무료 놀이터 <small>타로·로또·운세·테스트</small></a>
+      <a href="game.html">비행기 게임 <small>무료</small></a>
+      <a href="saju.html">2027 무료 사주 <small>0원 · 10초</small></a>
+      <a href="index.html">디지털 스토어 <small>앱 5종 · 체험권</small></a>
+      <a href="apps/budget/">가계부 체험 <small>무료 · 로그인 없음</small></a>
+      <a href="index.html#stickers">스티커 <small>53종</small></a>
+      <a href="index.html#order">주문문의 <small>홈페이지 · 디자인</small></a>
+    </nav>
+    <div class="drawer__foot">
+      <a class="btn btn--accent btn--block" href="index.html#order">주문문의</a>
+      <a class="drawer__mail" href="mailto:wogns1943@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+        wogns1943@gmail.com
+      </a>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/fortune.js"></script>
+<script src="assets/js/quiz.js"></script>
+<script src="assets/js/cardgame.js"></script>
+<script>
+/* ==========================================================================
+   오늘의 타로 한 장 (무료 놀이터) — 서버 없음 · 화면 계산 · 저장 없음
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var root = document.querySelector('[data-tarot]');
+  if (!root) return;
+
+  var SITE = 'https://jeong-cl-wq.github.io/play.html';
+  var CARDS = [
+    { num: '0', name: '바보', en: 'The Fool', art: '🎒',
+      up: { kw: ['새 출발', '가벼움', '모험'], msg: '짐을 덜고 첫걸음을 떼기 좋은 날입니다. 완벽한 계획보다 작은 시도 하나가 길을 열어요.', tip: '미뤄둔 시작 하나를 오늘 10분만 해보세요.' },
+      rev: { kw: ['무모함', '준비 부족', '한눈팔기'], msg: '들뜬 마음에 발이 앞서면 꼬이기 쉬운 날입니다. 한 번 더 확인하고 움직여도 늦지 않아요.', tip: '결제·약속·출발 전에 한 가지만 더 확인하세요.' } },
+    { num: 'I', name: '마법사', en: 'The Magician', art: '✨',
+      up: { kw: ['재능', '집중', '시작'], msg: '가진 도구를 잘 쓰면 오늘 원하는 결과를 만들 수 있습니다. 생각만 하던 일을 손으로 옮겨 보세요.', tip: '필요한 건 이미 손안에 있습니다. 지금 있는 것으로 시작하세요.' },
+      rev: { kw: ['산만함', '욕심', '겉치레'], msg: '하려는 일이 여러 갈래로 벌어지면 하나도 끝내기 어렵습니다. 가장 중요한 하나만 고르세요.', tip: '오늘은 딱 한 가지에만 집중해 보세요.' } },
+    { num: 'II', name: '여사제', en: 'The High Priestess', art: '🌙',
+      up: { kw: ['직관', '통찰', '비밀'], msg: '말로 다 하지 않아도 마음속 답은 이미 알고 있습니다. 조용히 귀 기울이면 흐름이 보여요.', tip: '결정 전에 5분만 조용히 내 생각을 들어보세요.' },
+      rev: { kw: ['불안', '망설임', '겉만 보기'], msg: '남의 말에 흔들리거나 겉모습만 보고 판단하기 쉬운 날입니다. 내 직감을 한 번 믿어보세요.', tip: '중요한 건 말보다 내 느낌을 먼저 확인하세요.' } },
+    { num: 'III', name: '여황제', en: 'The Empress', art: '🌾',
+      up: { kw: ['풍요', '돌봄', '창의'], msg: '마음을 챙기고 가꾸는 만큼 풍요가 돌아오는 날입니다. 식탁·방 안·관계에 온기를 더해 보세요.', tip: '나와 가까운 사람에게 따뜻한 한 끼를 챙겨주세요.' },
+      rev: { kw: ['과한 돌봄', '지침', '미루기'], msg: '남을 챙기느라 내 몫을 놓치기 쉽습니다. 오늘은 나를 먼저 채워야 내일도 넉넉해요.', tip: '오늘은 내가 먼저 쉬고 먹고 챙기세요.' } },
+    { num: 'IV', name: '황제', en: 'The Emperor', art: '🏛️',
+      up: { kw: ['질서', '책임', '안정'], msg: '기준과 순서를 세우면 일이 단단해집니다. 예산·일정·약속을 정리해 두기 좋은 날이에요.', tip: '해야 할 일의 순서를 적어 보세요. 그것만으로 절반은 됩니다.' },
+      rev: { kw: ['고집', '융통성 부족', '부담'], msg: '내 방식만 고집하면 흐름이 막히는 날입니다. 한 번은 다른 의견을 들어보세요.', tip: '오늘은 내가 맞다는 걸 한 번만 내려놓아 보세요.' } },
+    { num: 'V', name: '교황', en: 'The Hierophant', art: '📜',
+      up: { kw: ['배움', '조언', '전통'], msg: '잘 정리된 방법이나 경험 있는 사람의 조언이 힘이 되는 날입니다. 배움에 시간을 써보세요.', tip: '모르는 건 찾아보거나 아는 사람에게 물어보세요.' },
+      rev: { kw: ['형식', '틀에 박힘', '물음표'], msg: '당연하던 방식에 물음표가 떠오르는 날입니다. 내 상황에 맞게 바꿔도 괜찮아요.', tip: '관성대로 하던 일 하나를 내 방식으로 바꿔 보세요.' } },
+    { num: 'VI', name: '연인', en: 'The Lovers', art: '💞',
+      up: { kw: ['선택', '관계', '조화'], msg: '마음이 가는 쪽으로 선택하면 관계와 일이 자연스레 풀립니다. 솔직한 한마디가 힘이 돼요.', tip: '오늘 결정한다면, 머리보다 마음이 편한 쪽을 고르세요.' },
+      rev: { kw: ['우유부단', '엇갈림', '비교'], msg: '두 가지 사이에서 맴돌면 시간만 흐릅니다. 기준 하나를 정해 빠르게 골라 보세요.', tip: '고민은 세 가지로 줄이고 오늘 하나만 결정하세요.' } },
+    { num: 'VII', name: '전차', en: 'The Chariot', art: '🛞',
+      up: { kw: ['추진력', '승리', '돌진'], msg: '방향을 정하면 밀어붙일 수 있는 날입니다. 미뤄둔 연락·업무를 오늘 처리하기 좋아요.', tip: '첫 행동 하나를 오전에 끝내보세요.' },
+      rev: { kw: ['속도 조절', '방향 상실', '지침'], msg: '빨리 가려다 방향을 잃기 쉬우니 속도를 반쯤 줄이세요. 확인하며 가도 충분히 빠릅니다.', tip: '서두르기 전에 목적지를 한 줄로 적어보세요.' } },
+    { num: 'VIII', name: '힘', en: 'Strength', art: '🦁',
+      up: { kw: ['용기', '인내', '부드러운 힘'], msg: '목소리를 높이지 않아도 단단하게 이길 수 있는 날입니다. 차분한 태도가 가장 큰 힘이에요.', tip: '화가 날 때 한 박자 쉬고 말하세요.' },
+      rev: { kw: ['지침', '자책', '조급함'], msg: '누그러진 마음에 스스로를 다그치기 쉽습니다. 오늘은 남은 힘을 아껴 쓰세요.', tip: '해야 할 것보다 해낸 것을 세어보세요.' } },
+    { num: 'IX', name: '은둔자', en: 'The Hermit', art: '🏮',
+      up: { kw: ['점검', '휴식', '지혜'], msg: '잠깐 멈춰 돌아보는 시간이 다음 길을 밝혀 줍니다. 혼자만의 시간을 만들어 보세요.', tip: '10분만 핸드폰을 내려놓고 정리해 보세요.' },
+      rev: { kw: ['고립', '과한 생각', '답답함'], msg: '혼자 끙끙 앓기보다 누군가에게 한 마디 꺼내보세요. 생각이 많을수록 짐이 무거워집니다.', tip: '작은 고민이라도 오늘 한 사람에게 말해보세요.' } },
+    { num: 'X', name: '운명의 수레바퀴', en: 'Wheel of Fortune', art: '🎡',
+      up: { kw: ['변화', '기회', '흐름'], msg: '흐름이 바뀌는 날입니다. 예상치 못한 기회가 지나가니, 작은 변화도 놓치지 마세요.', tip: '오늘 들어온 제안이나 연락을 가볍게라도 살펴보세요.' },
+      rev: { kw: ['타이밍', '적응', '주기'], msg: '변화가 조금 늦게 느껴질 수 있어요. 탓하기보다 지금 할 수 있는 조정을 해보세요.', tip: '흐름이 안 맞아도 오늘은 한 걸음만 정리하세요.' } },
+    { num: 'XI', name: '정의', en: 'Justice', art: '⚖️',
+      up: { kw: ['균형', '공정', '기준'], msg: '한쪽으로 기울었던 것을 되돌리기 좋은 날입니다. 정리할 것·나눌 것을 분명히 해보세요.', tip: '안 바뀐 조건이나 약속을 오늘 한 번 확인하세요.' },
+      rev: { kw: ['치우친 판단', '미루기', '변명'], msg: '내 편에 기운 시각이 들어오기 쉬운 날입니다. 다른 쪽 입장도 한 번 생각해보세요.', tip: '결정을 미루기보다 기준을 먼저 세우세요.' } },
+    { num: 'XII', name: '매달린 사람', en: 'The Hanged Man', art: '🙃',
+      up: { kw: ['시각 전환', '기다림', '다른 답'], msg: '잠시 멈추면 정반대쪽에서 답이 보입니다. 오늘은 서두르지 않아도 괜찮아요.', tip: '안 풀리던 문제를 반대로 놓고 한 번 생각해보세요.' },
+      rev: { kw: ['정체', '집착', '조급함'], msg: '같은 자리에서 맴돌고 있다면 방향을 바꾸거나 잠깐 쉬어가세요.', tip: '지금 안 되는 일은 오늘 탓하지 말고 내일로 넘기세요.' } },
+    { num: 'XIII', name: '죽음', en: 'Death', art: '🦋',
+      up: { kw: ['끝과 시작', '정리', '전환'], msg: '오래 붙들고 있던 것이 정리되면 새 자리가 생깁니다. 끝내야 할 일을 오늘 마무리하기 좋아요.', tip: '안 쓰는 물건·미룬 약속 하나를 정리해 보세요.' },
+      rev: { kw: ['미련', '변화 거부', '보류'], msg: '바꾸기 싫다는 마음에 오래된 것이 자리를 잡고 있습니다. 작은 변화부터 시작해 보세요.', tip: '한 번만 바꿔볼 작은 것 하나를 고르세요.' } },
+    { num: 'XIV', name: '절제', en: 'Temperance', art: '🍵',
+      up: { kw: ['조율', '균형', '절제'], msg: '중간에서 양을 맞추면 일도 관계도 편안해집니다. 과하지 않게, 모자라지 않게.', tip: '오늘은 하나를 덜고 하나를 더해보세요.' },
+      rev: { kw: ['극단', '서두름', '과함'], msg: '한쪽으로 쏠리기 쉽습니다. 커피·지출·일정 중 하나를 반으로 줄여보세요.', tip: '과한 것 하나만 오늘 줄여보세요.' } },
+    { num: 'XV', name: '악마', en: 'The Devil', art: '⛓️',
+      up: { kw: ['유혹', '충동', '집착'], msg: '사고 싶은 마음, 미루고 싶은 마음이 유난히 크게 느껴지는 날입니다. 끊고 싶은 습관 하나를 의식해 보세요.', tip: '결제 버튼을 누르기 전에 24시간만 두고 보세요.' },
+      rev: { kw: ['벗어남', '자각', '해방'], msg: '나를 붙잡던 습관·관계에서 한 걸음 벗어나기 좋은 날입니다. 오늘 작은 결심 하나면 충분해요.', tip: '오래 미뤄둔 ‘안 하기’ 하나를 오늘 해보세요.' } },
+    { num: 'XVI', name: '탑', en: 'The Tower', art: '⚡',
+      up: { kw: ['돌발 변화', '해체', '재정비'], msg: '예상 밖의 일로 계획이 흔들릴 수 있지만, 그 덕에 필요 없는 것이 드러납니다. 당황하지 말고 하나씩 다시 맞춰 보세요.', tip: '일이 틀어지면 숨기지 말고 바로 한 사람에게 알리세요.' },
+      rev: { kw: ['작은 균열', '예방', '흔들림'], msg: '큰일이 나기 전에 작은 흔들림이 보이는 날입니다. 불편한 부분을 먼저 점검해 두세요.', tip: '찝찝했던 일 하나를 오늘 확인해 두세요.' } },
+    { num: 'XVII', name: '별', en: 'The Star', art: '⭐',
+      up: { kw: ['희망', '회복', '영감'], msg: '힘든 날 뒤에 다시 마음이 맑아지는 날입니다. 내가 좋아하는 것을 다시 꺼내 보세요.', tip: '오늘 한 번은 기분 좋은 일을 먼저 하세요.' },
+      rev: { kw: ['지침', '회의', '미룸'], msg: '기대만큼 안 되어 속상할 수 있어요. 작은 성공 하나를 오늘 챙기면 다시 힘이 납니다.', tip: '잘된 일 작은 것 하나를 적어보세요.' } },
+    { num: 'XVIII', name: '달', en: 'The Moon', art: '🌜',
+      up: { kw: ['불안', '모호함', '상상'], msg: '확실하지 않은 것 때문에 마음이 흔들리기 쉬운 날입니다. 밤늦은 걱정은 사실이 아닐 때가 많아요.', tip: '중요한 결정은 아침으로 미루세요.' },
+      rev: { kw: ['안개 걷힘', '진실', '드러남'], msg: '묻혀 있던 것이 서서히 분명해집니다. 궁금했던 것은 오늘 직접 물어보세요.', tip: '오늘 답을 아는 사람에게 확인해 보세요.' } },
+    { num: 'XIX', name: '해', en: 'The Sun', art: '☀️',
+      up: { kw: ['기쁨', '성취', '활력'], msg: '가장 밝고 힘이 넘치는 날입니다. 자신 있게 나서면 좋은 소식이 따라옵니다.', tip: '밀어둔 일을 오늘 밝은 마음으로 마무리하세요.' },
+      rev: { kw: ['흐린 날', '속도 조절', '과신'], msg: '기대가 조금 어긋날 수 있지만 충분히 잘하고 있습니다. 속도를 맞추면 금방 밝아집니다.', tip: '오늘은 잘한 일을 스스로 한 번 칭찬해 주세요.' } },
+    { num: 'XX', name: '심판', en: 'Judgement', art: '📯',
+      up: { kw: ['각성', '재도전', '부름'], msg: '다시 해볼 수 있는 기회가 보이는 날입니다. 용기 내어 다시 시작하면 좋은 결과가 따릅니다.', tip: '한 번 실패한 일 다시 해보기를 고려해 보세요.' },
+      rev: { kw: ['미련', '자책', '판단 지연'], msg: '과거를 되짚으며 자책하기 쉬운 날입니다. 과거는 답을 주지 않으니 지금 할 일에 집중하세요.', tip: '후회되는 일은 한 줄 적고 잊고 오늘 일에 집중하세요.' } },
+    { num: 'XXI', name: '세계', en: 'The World', art: '🌍',
+      up: { kw: ['완성', '성취', '한 바퀴'], msg: '하던 일이 마무리되고 한 바퀴 끝나는 날입니다. 스스로를 축하하고 다음 계획을 그려보세요.', tip: '끝내야 할 일 하나를 오늘 완성하세요.' },
+      rev: { kw: ['마무리', '다음 단계', '아쉬움'], msg: '거의 다 왔는데 마지막 한 칸이 남았습니다. 조급해 말고 끝맺음에 집중하세요.', tip: '마지막 10%를 오늘 채워보세요.' } }
+  ];
+
+  var deckEl = root.querySelector('[data-tarot-deck]');
+  var hintEl = root.querySelector('[data-tarot-hint]');
+  var resultEl = root.querySelector('[data-tarot-result]');
+
+  function randInt(n) {
+    if (window.crypto && window.crypto.getRandomValues) {
+      var a = new Uint32Array(1);
+      window.crypto.getRandomValues(a);
+      return a[0] % n;
+    }
+    return Math.floor(Math.random() * n);
+  }
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  var toastEl = null, toastTimer = null;
+  function showToast(msg) {
+    if (!toastEl) {
+      toastEl = document.createElement('div');
+      toastEl.className = 'copy-toast';
+      toastEl.setAttribute('role', 'status');
+      document.body.appendChild(toastEl);
+    }
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('is-on'); }, 2400);
+  }
+
+  function shareText(c, face, rev) {
+    return '🃏 오늘의 타로 — ' + c.num + '. ' + c.name + ' (' + (rev ? '역방향' : '정방향') + ')\n' +
+      face.kw.map(function (k) { return '#' + k; }).join(' ') + '\n' +
+      face.msg + '\n' +
+      '오늘의 한마디: ' + face.tip + '\n' +
+      '※ 재미로 보는 타로 · 모찌랩 무료 놀이터\n' + SITE;
+  }
+
+  function copyText(text) {
+    var ok = function () { showToast('타로 결과를 복사했어요. 카톡방에 붙여넣기 하세요.'); };
+    var fail = function () { showToast('복사가 잘 안 됐어요. 길게 눌러 직접 복사해 주세요.'); };
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok2 = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok2;
+      } catch (e) { return false; }
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(ok, function () { fallback() ? ok() : fail(); });
+    } else {
+      fallback() ? ok() : fail();
+    }
+  }
+
+  function reset() {
+    resultEl.hidden = true;
+    resultEl.innerHTML = '';
+    if (deckEl) deckEl.hidden = false;
+    if (hintEl) hintEl.hidden = false;
+  }
+
+  function render(c, rev) {
+    var face = rev ? c.rev : c.up;
+    if (deckEl) deckEl.hidden = true;
+    if (hintEl) hintEl.hidden = true;
+    resultEl.hidden = false;
+    resultEl.innerHTML =
+      '<div class="tface' + (rev ? ' is-rev' : '') + '" role="img" aria-label="' + esc(c.name) + ' 카드 ' + (rev ? '역방향' : '정방향') + '">' +
+        '<span class="tface__num">' + esc(c.num) + '</span>' +
+        '<span class="tface__art" aria-hidden="true">' + c.art + '</span>' +
+        '<span class="tface__name">' + esc(c.name) + '</span>' +
+      '</div>' +
+      '<div class="tarot__info">' +
+        '<span class="tarot__kicker">TODAY&rsquo;S CARD · ' + (rev ? '역방향' : '정방향') + '</span>' +
+        '<h3 tabindex="-1">' + esc(c.num) + '. ' + esc(c.name) + ' <em>' + esc(c.en) + '</em></h3>' +
+        '<div class="tarot__kws">' + face.kw.map(function (k) { return '<span>#' + esc(k) + '</span>'; }).join('') + '</div>' +
+        '<p class="tarot__msg">' + esc(face.msg) + '</p>' +
+        '<p class="tarot__tip"><b>오늘의 한마디</b>' + esc(face.tip) + '</p>' +
+        '<div class="tarot__actions">' +
+          '<button class="btn btn--accent" type="button" data-tarot-again>다시 뽑기</button>' +
+          '<button class="btn tarot__copy" type="button" data-tarot-copy>결과 복사</button>' +
+        '</div>' +
+        '<p class="tarot__note">타로는 재미로 보는 것입니다. 중요한 결정의 근거로 삼지 마세요. 뽑은 카드는 저장되지 않습니다.</p>' +
+      '</div>';
+
+    var h = resultEl.querySelector('h3');
+    if (h) { try { h.focus({ preventScroll: true }); } catch (e) { h.focus(); } }
+    var again = resultEl.querySelector('[data-tarot-again]');
+    if (again) again.addEventListener('click', reset);
+    var copy = resultEl.querySelector('[data-tarot-copy]');
+    if (copy) copy.addEventListener('click', function () { copyText(shareText(c, face, rev)); });
+  }
+
+  function draw() {
+    var c = CARDS[randInt(CARDS.length)];
+    var rev = randInt(2) === 1;
+    render(c, rev);
+  }
+
+  Array.prototype.forEach.call(root.querySelectorAll('[data-tarot-pick]'), function (btn) {
+    btn.addEventListener('click', draw);
+  });
+})();
+</script>
+</body>
+</html>
