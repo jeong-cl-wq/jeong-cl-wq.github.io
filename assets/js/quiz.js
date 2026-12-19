@@ -9,7 +9,7 @@
   if (!root) return;
 
   var SITE = 'https://jeong-cl-wq.github.io/play.html';
-  var ACCOUNT_BOOK = 'budget.html';
+  var ACCOUNT_BOOK = 'apps/budget/';
 
   var TYPES = {
     save: {
@@ -20,7 +20,6 @@
       summary: '쓰기 전에 한 번 멈추는 힘이 있어요. 작은 지출을 그냥 넘기지 않는 게 이 유형의 진짜 무기입니다.',
       traits: ['고정비·구독료를 먼저 손봅니다', '1+1보다 "원래 살 것"을 봅니다', '모은 돈이 눈에 보여야 힘이 납니다'],
       watch: '아끼는 데 집중하다 필요한 것까지 미루면, 결국 더 비싸게 사게 됩니다. 이번 주 한 번은 "써도 되는 돈"을 정해두세요.',
-      tips: [['fridge', '냉장고 정리로 식비 줄이기', '주방·냉장고'], ['down', '패딩 오래 입는 관리법', '옷 코팅·보관']],
       art: '<svg viewBox="0 0 100 100" role="img" aria-label="짠테크 수호자 캐릭터"><ellipse cx="50" cy="88" rx="26" ry="4" fill="#EFE7DA"/><ellipse cx="50" cy="62" rx="27" ry="23" fill="#FBEFD9"/><path d="M26 44 22 20l22 12z" fill="#FBEFD9"/><path d="M30 38 28 26l13 7z" fill="#F3C3B7"/><path d="M74 44 78 20 56 32z" fill="#FBEFD9"/><path d="M70 38 72 26 59 33z" fill="#F3C3B7"/><ellipse cx="50" cy="52" rx="25" ry="22" fill="#FDF3E1"/><circle cx="41" cy="50" r="2.6" fill="#1A1713"/><circle cx="59" cy="50" r="2.6" fill="#1A1713"/><path d="M46 58c2 2 6 2 8 0" stroke="#1A1713" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="34" cy="57" r="3.4" fill="#F3C3B7" opacity=".8"/><circle cx="66" cy="57" r="3.4" fill="#F3C3B7" opacity=".8"/><rect x="38" y="70" width="24" height="18" rx="4" fill="#2C6E52"/><path d="M44 70v-4a6 6 0 0 1 12 0v4" stroke="#2C6E52" stroke-width="2.6" fill="none"/><text x="50" y="83" font-size="9" font-weight="800" fill="#E8F1EA" text-anchor="middle">₩</text></svg>'
     },
     plan: {
@@ -31,7 +30,6 @@
       summary: '예산·목록·일정을 미리 그려두면 마음이 편한 유형. 이 유형의 가계부는 3일을 못 넘기지 않습니다.',
       traits: ['장보기 전 목록은 필수', '고정비·변동비를 나눠 봅니다', '목표가 있으면 저축이 즐거워집니다'],
       watch: '계획이 틀어지면 하루를 통째로 포기하는 경향이 있어요. 80%만 지켜도 성공이라고 정해두세요.',
-      tips: [['fridge', '냉장고 재고표 만들기', '주방·냉장고'], ['wool', '울 니트 보관 수칙', '옷 코팅·보관']],
       art: '<svg viewBox="0 0 100 100" role="img" aria-label="가계부 대장 캐릭터"><ellipse cx="50" cy="88" rx="26" ry="4" fill="#EFE7DA"/><ellipse cx="50" cy="62" rx="27" ry="23" fill="#EEEAFE"/><path d="M26 44 22 20l22 12z" fill="#EEEAFE"/><path d="M30 38 28 26l13 7z" fill="#D9CFF8"/><path d="M74 44 78 20 56 32z" fill="#EEEAFE"/><path d="M70 38 72 26 59 33z" fill="#D9CFF8"/><ellipse cx="50" cy="52" rx="25" ry="22" fill="#F7F4FF"/><circle cx="41" cy="50" r="2.6" fill="#1A1713"/><circle cx="59" cy="50" r="2.6" fill="#1A1713"/><path d="M46 58c2 2 6 2 8 0" stroke="#1A1713" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="60" y="26" width="18" height="22" rx="3" fill="#6047E0"/><path d="M64 32h10M64 37h10M64 42h6" stroke="#EEEAFE" stroke-width="1.8" stroke-linecap="round"/><rect x="36" y="72" width="28" height="14" rx="3" fill="#432FAF"/><path d="M41 79h18" stroke="#C9BDF7" stroke-width="2" stroke-linecap="round"/></svg>'
     },
     hunt: {
@@ -42,7 +40,6 @@
       summary: '같은 물건이라도 더 싸게, 더 오래 쓰는 길을 찾아냅니다. 검색창과 후기 목록이 이 유형의 주무기예요.',
       traits: ['단가·용량으로 비교합니다', '후기에서 단점부터 찾습니다', '살 때보다 팔 때까지 계산합니다'],
       watch: '비교에 시간을 너무 쓰면 그 시간이 손해입니다. 30분 안에 결정, 아니면 1순위로 사는 규칙을 두세요.',
-      tips: [['collar', '셔츠 깃때 오래 관리하기', '세탁·얼룩제거'], ['knit', '니트 보풀 없이 오래 입기', '옷 코팅·보관']],
       art: '<svg viewBox="0 0 100 100" role="img" aria-label="가성비 탐정 캐릭터"><ellipse cx="50" cy="88" rx="26" ry="4" fill="#EFE7DA"/><ellipse cx="50" cy="62" rx="27" ry="23" fill="#E7F1F9"/><path d="M26 44 22 20l22 12z" fill="#E7F1F9"/><path d="M30 38 28 26l13 7z" fill="#BBD7EC"/><path d="M74 44 78 20 56 32z" fill="#E7F1F9"/><path d="M70 38 72 26 59 33z" fill="#BBD7EC"/><ellipse cx="50" cy="52" rx="25" ry="22" fill="#F1F7FC"/><circle cx="41" cy="50" r="2.6" fill="#1A1713"/><circle cx="59" cy="50" r="2.6" fill="#1A1713"/><path d="M46 58c2 2 6 2 8 0" stroke="#1A1713" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="50" cy="24" r="12" fill="#1F6FB2"/><circle cx="50" cy="24" r="7" fill="#E7F1F9"/><path d="M62 34 70 42" stroke="#1F6FB2" stroke-width="4" stroke-linecap="round"/><rect x="34" y="72" width="32" height="14" rx="3" fill="#1F6FB2"/><path d="M40 79h6M50 79h4M58 79h4" stroke="#E7F1F9" stroke-width="2" stroke-linecap="round"/></svg>'
     },
     spark: {
@@ -53,7 +50,6 @@
       summary: '망설임이 없어 기회를 놓치지 않습니다. 다만 결제 버튼과 감정이 붙어 있다는 것만 알아두면 훨씬 편해져요.',
       traits: ['마음에 들면 바로 삽니다', '할인 문구에 약합니다', '사고 나서 후회보다 활용을 잘합니다'],
       watch: '장바구니 총액을 보고 결제하는 습관 하나면 충분합니다. 24시간 보관함에 넣어두고, 내일도 필요하면 그때 사세요.',
-      tips: [['coffee', '커피 얼룩 바로 지우기', '세탁·얼룩제거'], ['wine', '와인 얼룩 응급처치', '세탁·얼룩제거']],
       art: '<svg viewBox="0 0 100 100" role="img" aria-label="즉흥 소비 드래곤 캐릭터"><ellipse cx="50" cy="88" rx="26" ry="4" fill="#EFE7DA"/><ellipse cx="50" cy="62" rx="27" ry="23" fill="#FBEDE7"/><path d="M26 44 22 20l22 12z" fill="#FBEDE7"/><path d="M30 38 28 26l13 7z" fill="#F5BFA8"/><path d="M74 44 78 20 56 32z" fill="#FBEDE7"/><path d="M70 38 72 26 59 33z" fill="#F5BFA8"/><ellipse cx="50" cy="52" rx="25" ry="22" fill="#FFF4EE"/><circle cx="41" cy="50" r="2.6" fill="#1A1713"/><circle cx="59" cy="50" r="2.6" fill="#1A1713"/><path d="M44 58c2.4 2.6 7.6 2.6 10 0" stroke="#1A1713" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M46 66c3 3 7 3 10 0" stroke="#E2603A" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M64 30c6-6 14-4 16 2-5-1-9 1-11 4z" fill="#E2603A"/><path d="M62 40c4 1 7 4 8 8" stroke="#E2603A" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="36" y="74" width="28" height="12" rx="3" fill="#D9502A"/><path d="M42 80h16" stroke="#FFF4EE" stroke-width="2" stroke-linecap="round"/></svg>'
     }
   };
@@ -209,11 +205,6 @@
               t.traits.map(function (x) { return '<li>' + x + '</li>'; }).join('') +
             '</ul></div>' +
             '<div class="qresult__box qresult__box--warn"><h4><i>!</i>이것만 조심</h4><ul><li>' + t.watch + '</li></ul></div>' +
-          '</div>' +
-          '<div class="qtips">' +
-            t.tips.map(function (tip, i) {
-              return '<a class="qtip" href="tips.html#tip=' + tip[0] + '"><span class="n">' + (i + 1) + '</span><span><b>' + tip[1] + '</b><span>' + tip[2] + ' · 30초</span></span></a>';
-            }).join('') +
           '</div>' +
           '<div class="qresult__cta">' +
             '<button class="btn btn--dark" type="button" data-qshare>결과 공유하기</button>' +

@@ -261,7 +261,7 @@
           '</div>' +
           '<p class="fcard__warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19z"/><path d="M12 9v5M12 17h.01"/></svg><span>' + data.caution + '</span></p>' +
           '<div class="lotto">' +
-            '<div class="lotto__head">행운 번호 6 + 보너스<span>' + data.tKey + ' 기준</span></div>' +
+            '<div class="lotto__head">로또 행운 번호 6 + 보너스<span>' + data.tKey + ' 기준</span></div>' +
             '<div class="lotto__balls">' + balls + '</div>' +
           '</div>' +
           actions +
@@ -286,7 +286,7 @@
       '총운 ' + d.total + '점 — ' + d.headline + '\n' +
       '일 ' + d.work + ' · 돈 ' + d.money + ' · 관계 ' + d.love + '\n' +
       '행운 색 ' + d.color + ' / 행운 아이템 ' + d.item + ' / ' + d.time + '\n' +
-      '행운 번호 ' + d.nums.join(' ') + ' + ' + d.bonus + '\n' +
+      '로또 행운 번호 ' + d.nums.join(' ') + ' + ' + d.bonus + '\n' +
       '※ 재미로 보는 운세 · 모찌랩 매일 놀이터\n' + SITE;
   }
 
@@ -397,24 +397,12 @@
 
   renderZodiac();
 
-  /* 오늘의 꿀팁 한 편 (data/tips.js) */
-  (function todayTip() {
-    var box = document.querySelector('[data-today-tip]');
-    if (!box || !window.TIP_TIPS || !window.TIP_TIPS.length) return;
-    var idx = hash(todayKey() + '|tip') % window.TIP_TIPS.length;
-    var tip = window.TIP_TIPS[idx];
-    box.innerHTML =
-      '<span class="today-tip__kicker">오늘의 꿀팁</span>' +
-      '<div class="today-tip__body"><b>' + tip.title + '</b><span>' + tip.catLabel + ' · ' + tip.time + ' · 준비물 ' + tip.materials.length + '가지</span></div>' +
-      '<a class="btn" href="tips.html#tip=' + tip.id + '">30초 만에 보기</a>';
-  })();
-
   /* 오늘 날짜 표시 */
   (function stamp() {
     var el = document.querySelector('[data-today-date]');
     if (el) el.textContent = prettyDate(new Date());
     var sub = document.querySelector('[data-today-sub]');
-    if (sub) sub.textContent = '매일 0시에 운세·행운 번호가 새로 뽑힙니다';
+    if (sub) sub.textContent = '매일 0시에 운세·로또 행운 번호가 새로 뽑힙니다';
     var top = document.querySelector('[data-today-top]');
     if (top) {
       var rows = zodiacBoard().slice().sort(function (a, b) { return a.rank - b.rank; });
