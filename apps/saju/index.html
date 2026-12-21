@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>2027 정미년 사주·월별 운세 플래너 — 1월 무료 체험 | 모찌랩</title>
-<meta name="description" content="생년월일시를 넣으면 2027 정미년 사주와 1월 31일 흐름을 인터랙티브로 보여 줍니다. 1월은 무료 체험, 2~12월과 20p 맞춤 리포트는 정식판에서.">
+<title>2027 정미년 맞춤 사주 리포트 — 1월 무료 체험 | 모찌랩</title>
+<meta name="description" content="생년월일시를 넣으면 2027 정미년 사주팔자·오행·일간 기질과 1월 31일 타임라인을 무료로 보여 줍니다. 2~12월 월운·대운·재물·직업·애정·건강은 20p 맞춤 사주 PDF 리포트(9,900원·크티 125957)로 이어집니다.">
 <meta name="theme-color" content="#141022">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23141022'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23F0C36B' stroke-width='2.2'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%23F0C36B'/%3E%3C/svg%3E">
 <style>
@@ -124,7 +124,8 @@ main{padding:14px 16px 24px}
 .modal .lead{font-size:.78rem;color:var(--muted);line-height:1.65;margin-top:6px}
 .what{margin:12px 0;display:flex;flex-direction:column;gap:6px}
 .what li{display:flex;gap:8px;font-size:.76rem;color:var(--ink2);line-height:1.5}
-.what li::before{content:"✦";flex:none;color:var(--gold);font-size:.7rem;margin-top:1px}
+.what li::before{content:"";flex:none;width:9px;height:9px;margin-top:6px;background:var(--gold);transform:rotate(45deg);border-radius:2px}
+.what li.lock::before{background:#8C7DD0}
 .pricebox{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:14px;background:#17122A;border:1px solid var(--line);margin-bottom:10px}
 .pricebox span{display:block;font-size:.64rem;color:var(--muted);font-weight:700}
 .pricebox b{font-size:1.02rem;color:var(--gold);letter-spacing:-.03em}
@@ -134,6 +135,23 @@ main{padding:14px 16px 24px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(10px);z-index:90;background:var(--gold);color:var(--gold-ink);padding:10px 16px;border-radius:100px;font-size:.76rem;font-weight:900;opacity:0;pointer-events:none;transition:.2s;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
 .toast.is-on{opacity:1;transform:translateX(-50%)}
 @media (min-width:760px){body{padding:26px 0}.app{border-radius:32px;overflow:hidden;min-height:auto;box-shadow:0 50px 90px -60px #000}}
+
+/* ── v3: 결과 하단 고정 CTA · SVG 라인 아이콘 ── */
+.ico{width:1em;height:1em;display:inline-block;vertical-align:-.14em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.pill .ico,.chip .ico,.badge .ico,.eyebrow .ico{width:11px;height:11px}
+.ctabar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:560px;z-index:55;display:flex;align-items:center;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#211A40,#141022);border-top:1px solid #3A3060;color:#F6F1E6;text-decoration:none;box-shadow:0 -16px 34px -22px rgba(0,0,0,.55)}
+.ctabar__txt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.ctabar__txt b{font-size:.8rem;font-weight:900;letter-spacing:-.02em}
+.ctabar__txt small{font-size:.62rem;font-weight:700;color:#B3A8D6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctabar__go{flex:none;display:inline-flex;align-items:center;gap:5px;padding:10px 13px;border-radius:11px;background:#F0C36B;color:#3A2800;font-size:.76rem;font-weight:900;white-space:nowrap}
+.ctabar__go svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.app{padding-bottom:106px}
+.toast{bottom:88px}
+.upsell .ic .ico{width:21px;height:21px}
+.lockbar b{display:inline-flex;align-items:center;gap:5px}
+.pill--lock .ico,.teaser__lock .ico{vertical-align:-.14em}
+.what li.lock::before{content:""}
+
 </style>
 <!-- Mochi Lab analytics: Microsoft Clarity + Google Analytics 4 (GA4) -->
 <script type="text/javascript">
@@ -155,7 +173,7 @@ main{padding:14px 16px 24px}
 <div class="app">
   <header class="top">
     <span class="logo">命</span>
-    <div><b>사주·월별 운세 플래너</b><small>MOCHI LAB · 2027 정미년</small></div>
+    <div><b>2027 사주 리포트</b><small>MOCHI LAB · 1월 무료 체험</small></div>
     <span class="free" id="planPill">1월 무료 체험</span>
     <button class="buy" type="button" id="btnBuy">정식판 9,900원</button>
   </header>
@@ -164,7 +182,7 @@ main{padding:14px 16px 24px}
     <section class="card hero-card" id="inputCard">
       <span class="eyebrow">2027 정미년 · 붉은 양의 해</span>
       <h2 class="h2" style="margin-bottom:6px">내 사주로 1월 한 달을 펼쳐 보세요</h2>
-      <p class="sub">생년월일시로 사주팔자를 계산해 2027년 흐름과 <b style="color:#F0C36B">1월 31일 타임라인</b>을 무료로 보여 드려요. 2~12월과 20p 맞춤 리포트는 정식판에서 열립니다.</p>
+      <p class="sub">생년월일시로 사주팔자를 계산해 2027년 흐름과 <b style="color:#F0C36B">1월 31일 타임라인</b>을 무료로 보여 드려요. 2~12월 월운과 대운까지 담은 <b style="color:#F0C36B">20p 맞춤 사주 PDF 리포트</b>는 정식판(9,900원)에서 이어집니다.</p>
       <div class="row2" style="margin-top:12px">
         <label class="field"><span>이름 (선택)</span><input type="text" id="fName" maxlength="12" placeholder="예: 홍길동" value="홍길동"></label>
         <label class="field"><span>성별</span>
@@ -183,9 +201,13 @@ main{padding:14px 16px 24px}
 
     <!-- 결과 -->
     <div id="result" hidden></div>
-    <p class="foot">모찌랩 MOCHI LAB · 2027 정미년 사주·월별 운세 플래너 (1월 무료 체험) · 문의 wogns1943@gmail.com<br>사업자등록번호·통신판매업 신고번호 등 사업자 정보는 확인된 정보만 표기하며 확인 전인 항목은 비워 두었습니다. 결제·환불은 크티(CTEE) 정책을 따릅니다. 디지털 상품은 다운로드·열람 개시 전에는 청약철회(환불) 가능, 개시 후에는 제한됩니다. 사주는 전통 명리학(만세력)에 기반한 참고용 해석입니다. 의료·투자·법률 등 중요한 결정의 근거로 사용하지 마세요. 생년월일시는 이 브라우저에만 저장됩니다.</p>
+    <p class="foot">모찌랩 MOCHI LAB · 2027 정미년 맞춤 사주 리포트 (1월 무료 체험 앱) · 문의 wogns1943@gmail.com<br>사업자등록번호·통신판매업 신고번호 등 사업자 정보는 확인된 정보만 표기하며 확인 전인 항목은 비워 두었습니다. 결제·환불은 크티(CTEE) 정책을 따릅니다. 디지털 상품은 다운로드·열람 개시 전에는 청약철회(환불) 가능, 개시 후에는 제한됩니다. 사주는 전통 명리학(만세력)에 기반한 참고용 해석입니다. 의료·투자·법률 등 중요한 결정의 근거로 사용하지 마세요. 생년월일시는 이 브라우저에만 저장됩니다.</p>
   </main>
 </div>
+<a class="ctabar" id="ctaBar" href="https://ctee.kr/item/store/125957" target="_blank" rel="noopener" aria-label="정식판 9,900원 · 크티 125957 — 크티에서 정식판 구매">
+  <span class="ctabar__txt"><b>정식판 9,900원 · 크티 125957</b><small>2~12월 월운 · 대운 · 재물·직업·애정·건강 20p PDF</small></span>
+  <span class="ctabar__go">크티에서 받기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+</a>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="scrim" id="modalScrim" hidden><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
 
@@ -404,6 +426,7 @@ function analyze(y,m,d,hour,minute,gender){
 (function(){
 'use strict';
 var PAY_URL='https://ctee.kr/item/store/125957';
+var LOCK_SVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.4"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>';
 var STORE='mochi_saju_planner_v1';
 var TODAY=18;
 var ELEM_COLOR={목:'#5FA46B',화:'#E0745A',토:'#C8A15A',금:'#9C9C93',수:'#5C87B8'};
@@ -439,7 +462,7 @@ function payModal(what){
   var title = what==='year' ? '2027년 2~12월 월별 월운' : what==='daewoon' ? '10년 단위 대운 전체 풀이' : what==='report' ? '2027 정미년 맞춤 사주 리포트 · 20p PDF' : '정식판에서 열리는 것';
   var lead = '1월 체험에서는 1월의 달운과 31일 타임라인까지 볼 수 있어요. 정식판 20p PDF에는 2027년 열두 달 월운, 재물·직업·애정·인간관계, 대운 전체, 개운법이 내 명식으로 담깁니다.';
   var what4 = what==='daewoon';
-  modal('<div class="modal__top"><div><span class="badge">🔒 1월 체험에는 없는 부분</span><h3>'+title+'</h3></div><button class="x" type="button" data-close>✕</button></div>'+
+  modal('<div class="modal__top"><div><span class="badge">'+LOCK_SVG+' 1월 체험에는 없는 부분</span><h3>'+title+'</h3></div><button class="x" type="button" data-close>✕</button></div>'+
     '<p class="lead">'+lead+'</p>'+
     '<ul class="what">'+ (what4? '' : '<li>2~12월 11개월 월운(달마다 간지·십신·해볼 일·살펴볼 것)</li>') +
     '<li>재물·직업·애정·인간관계 4개 분야 심층 풀이</li>'+
@@ -519,28 +542,28 @@ function render(a, name){
     '</section>';
 
   // 4. 2~12월 (잠금)
-  html += '<section class="card"><div class="head"><div><span class="eyebrow">2027년 열두 달</span><h3 class="h2">2~12월 월운</h3></div><span class="pill pill--lock">🔒 11개월 잠김</span></div><div class="mgrid">';
+  html += '<section class="card"><div class="head"><div><span class="eyebrow">2027년 열두 달</span><h3 class="h2">2~12월 월운</h3></div><span class="pill pill--lock">'+LOCK_SVG+' 11개월 잠김</span></div><div class="mgrid">';
   for(var m=2; m<=12; m++){
     var mo=a.months[m-1];
-    html += '<button type="button" class="mtile" data-pay="year"><b>'+m+'월 · '+esc(mo.ganjiKo)+'</b><span>'+esc(mo.sipsin)+'월</span><em>🔒 풀이 보기</em></button>';
+    html += '<button type="button" class="mtile" data-pay="year"><b>'+m+'월 · '+esc(mo.ganjiKo)+'</b><span>'+esc(mo.sipsin)+'월</span><em>'+LOCK_SVG+' 풀이 보기</em></button>';
   }
   html += '</div><p class="sub" style="margin-top:9px">월별로 “무엇을 해볼 일”과 “살펴볼 것”, 좋은 달·조심할 달을 정리해 드립니다.</p></section>';
 
   // 5. 분야별 teaser (잠금)
   var prof=a.profile;
-  html += '<section class="card"><div class="head"><div><span class="eyebrow">분야별 풀이</span><h3 class="h2">재물 · 직업 · 애정</h3></div><span class="pill pill--lock">🔒 정식판</span></div>';
+  html += '<section class="card"><div class="head"><div><span class="eyebrow">분야별 풀이</span><h3 class="h2">재물 · 직업 · 애정</h3></div><span class="pill pill--lock">'+LOCK_SVG+' 정식판</span></div>';
   [['재물의 구조', prof.money, 'money'],['직업·적성', prof.work, 'job'],['애정·배우자덕', a.dayBranch.spouse + ' ' + prof.love, 'love']].forEach(function(t){
-    html += '<div class="teaser" data-pay="report"><div class="teaser__blur"><h4>'+t[0]+'</h4><p>'+esc(t[1])+'</p></div><div class="teaser__lock">🔒 '+t[0]+' 전체 풀이 · 정식판에서</div></div>';
+    html += '<div class="teaser" data-pay="report"><div class="teaser__blur"><h4>'+t[0]+'</h4><p>'+esc(t[1])+'</p></div><div class="teaser__lock">'+LOCK_SVG+' '+t[0]+' 전체 풀이 · 정식판에서</div></div>';
   });
-  html += '<div class="teaser" data-pay="daewoon"><div class="teaser__blur"><h4>대운 흐름</h4><p>'+(a.daewoon.current? esc('지금은 '+a.daewoon.current.ganjiKo+' 대운('+a.daewoon.current.startAge+'~'+a.daewoon.current.endAge+'세) · '+a.daewoon.current.sipsin+' — '+DATA.DAEWOON_HINT[a.daewoon.current.sipsin]) : '대운 데이터 없음')+'</p></div><div class="teaser__lock">🔒 대운 10구간 전체 · 정식판에서</div></div></section>';
+  html += '<div class="teaser" data-pay="daewoon"><div class="teaser__blur"><h4>대운 흐름</h4><p>'+(a.daewoon.current? esc('지금은 '+a.daewoon.current.ganjiKo+' 대운('+a.daewoon.current.startAge+'~'+a.daewoon.current.endAge+'세) · '+a.daewoon.current.sipsin+' — '+DATA.DAEWOON_HINT[a.daewoon.current.sipsin]) : '대운 데이터 없음')+'</p></div><div class="teaser__lock">'+LOCK_SVG+' 대운 10구간 전체 · 정식판에서</div></div></section>';
 
   // 6. CTA
-  html += '<div class="upsell"><span class="ic">📜</span><div><b>2027 정미년 맞춤 사주 리포트 · 20p PDF</b><span>열두 달 월운 + 재물·직업·애정 + 대운 + 개운법 · 9,900원</span></div><button type="button" data-pay="report">정식판 보기</button></div>';
+  html += '<div class="upsell"><span class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v14a2 2 0 0 0 2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span><div><b>2027 정미년 맞춤 사주 리포트 · 20p PDF</b><span>열두 달 월운 + 재물·직업·애정 + 대운 + 개운법 · 9,900원</span></div><button type="button" data-pay="report">정식판 보기</button></div>';
   html += '<section class="card"><div class="head"><div><span class="eyebrow">1월 체험 vs 정식판</span><h3 class="h2">잠금 범위</h3></div></div><ul class="what">'+
     '<li>1월 월운과 31일 타임라인 <b>무료 열림</b></li>'+
-    '<li>2~12월 월운 · 좋은 달·조심할 달 · 🔒 정식판</li>'+
-    '<li>재물·직업·애정·대인관계 심층 풀이 · 🔒 정식판</li>'+
-    '<li>대운 10구간 전체 · 개운법(색·방향·숫자) · 🔒 정식판</li>'+
+    '<li class="lock">2~12월 월운 · 좋은 달·조심할 달 · 정식판</li>'+
+    '<li class="lock">재물·직업·애정·대인관계 심층 풀이 · 정식판</li>'+
+    '<li class="lock">대운 10구간 전체 · 개운법(색·방향·숫자) · 정식판</li>'+
     '<li>내 명식 표지가 들어간 <b>20페이지 PDF</b> · 정식판 9,900원</li></ul></section>';
 
   $('#result').innerHTML = html;
