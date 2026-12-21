@@ -251,6 +251,42 @@ ul,ol{padding:0;list-style:none}
   .freebar{padding:18px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+/* ── hero v2 (2026-12-21 첫 화면 개편) ── */
+.hero--v2{padding:56px 0 34px}
+.hero__v2{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:44px;align-items:center}
+.hero--v2 .h1{font-size:clamp(30px,3.8vw,52px);line-height:1.1;letter-spacing:-.05em;margin:16px 0 18px}
+.hero--v2 .h1 .hl{color:var(--accent)}
+.hero--v2 .lead{max-width:560px}
+.hero__chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
+.hchip{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:100px;border:1px solid var(--line);background:#fff;font-size:13px;font-weight:600;color:var(--ink2);white-space:nowrap;letter-spacing:-.01em}
+.hchip b{font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.hchip--accent{border-color:#F1CFBE;background:var(--accent-soft);color:var(--accent-ink)}
+.hchip--accent b{color:var(--accent-ink)}
+.hero--v2 .hero__cta{margin:22px 0 12px}
+.hero--v2 .btn{min-height:52px;padding:0 24px;font-size:15.5px}
+.hero__more{margin:0}
+.hero__shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:auto;gap:10px;align-items:end}
+.hshot{position:relative;margin:0;border-radius:22px;border:1px solid var(--line);background:#fff;overflow:hidden;box-shadow:0 24px 44px -30px rgba(17,17,16,.5)}
+.hshot img{width:100%;display:block}
+.hshot figcaption{position:absolute;left:8px;bottom:8px;font-size:11px;font-weight:700;letter-spacing:-.01em;background:rgba(17,17,16,.78);color:#FAF9F7;padding:3px 8px;border-radius:100px;white-space:nowrap}
+.hshot--main{grid-column:span 2;grid-row:span 2;border-radius:30px;box-shadow:0 40px 70px -44px rgba(17,17,16,.6)}
+.hshot--main figcaption{left:10px;bottom:10px;font-size:12px;padding:4px 10px}
+.hero__mocknote{margin-top:20px;font-size:12px;color:var(--faint);line-height:1.55}
+@media (max-width:960px){
+  .hero--v2{padding:30px 0 26px}
+  .hero__v2{grid-template-columns:1fr;gap:20px}
+  .hero--v2 .h1{font-size:clamp(28px,7.8vw,38px);margin:12px 0 14px}
+  .hero__chips{gap:6px;margin-top:16px}
+  .hchip{font-size:12px;padding:7px 11px}
+  .hero--v2 .hero__cta{margin:18px 0 10px;gap:8px}
+  .hero--v2 .btn{min-height:48px;padding:0 18px;font-size:14.5px}
+  .hero__shots{display:flex;align-items:flex-start;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0;padding:2px 0 12px;-webkit-overflow-scrolling:touch}
+  .hshot{flex:0 0 40vw;scroll-snap-align:start;border-radius:18px}
+  .hshot--main{flex-basis:52vw}
+  .hero__mocknote{margin-top:10px}
+}
+
 </style>
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jeong-cl-wq.github.io/">
@@ -308,31 +344,30 @@ ul,ol{padding:0;list-style:none}
 <a id="top"></a>
 
 <!-- ═══ HERO ═══ -->
-<section class="hero">
-  <div class="wrap hero__grid">
-    <div>
+<section class="hero hero--v2" id="hero-v2">
+  <div class="wrap hero__v2">
+    <div class="hero__copy">
       <p class="eyebrow"><b>MOCHI LAB</b> · 2027 TOOLS &amp; STUDIO</p>
-      <h1 class="h1">살림과 일에<br>바로 쓰는 작은 앱.</h1>
-      <p class="lead">가계부·크리에이터·세금·사주·카드뉴스까지. 브라우저에서 열면 바로 계산되고, 내 기록은 내 브라우저에만 저장됩니다. <strong style="color:var(--ink);font-weight:600">1개월 무료로 써보고, 계속 쓸 때만 한 번 결제.</strong></p>
+      <h1 class="h1">가계부·크리에이터·<br>세금·사주·카드뉴스<br><span class="hl">바로 쓰는 앱 5종.</span></h1>
+      <p class="lead">브라우저에서 열면 바로 계산되고, 내 기록은 내 브라우저에만 저장됩니다. <strong style="color:var(--ink);font-weight:600">1개월 무료 체험권으로 먼저 써보고, 계속 쓸 때만 한 번 결제.</strong></p>
+      <ul class="hero__chips" aria-label="한눈에 보기">
+        <li class="hchip hchip--accent"><b>0원</b> 1개월 무료 체험권 4종</li>
+        <li class="hchip"><b>5종</b> 바로 쓰는 웹앱</li>
+        <li class="hchip"><b>53종</b> 리디자인 스티커 3팩</li>
+        <li class="hchip"><b>9,900~12,900원</b> 정식판 1회 결제</li>
+      </ul>
       <div class="hero__cta">
-        <a class="btn btn--ink" href="#apps">앱 5종 보기</a>
-        <a class="btn btn--line" href="#trial">1개월 무료 체험권</a>
-        <a class="btn btn--line" href="play.html">무료 놀이터 — 타로·로또·게임</a>
+        <a class="btn btn--ink" href="#trial">1개월 무료 체험권 보기</a>
+        <a class="btn btn--line" href="#apps">앱 5종 보기</a>
       </div>
-      <div class="hero__meta">
-        <div><b>5종</b>바로 쓰는 웹앱</div>
-        <div><b>4종</b>1개월 무료 체험권</div>
-        <div><b>53종</b>리디자인 스티커 + GIF</div>
-        <div><b>메일 1통</b>주문문의 응대</div>
-      </div>
+      <p class="hero__more"><a class="textlink" href="play.html">무료 놀이터 — 타로·로또·게임 →</a></p>
     </div>
-    <div class="stage" aria-label="가계부 체험 앱 화면">
-      <div class="phone phone--back" aria-hidden="true"><img src="captures/app04-saju-hero.png" alt=""></div>
-      <div class="phone"><img src="captures/app01-budget-dashboard.png" alt="2027 가계부 1개월 체험권 대시보드 화면 — 남은 예산, 도넛 차트, 카테고리 진행률"></div>
-      <div class="stage__tag" aria-hidden="true">
-        <span><i></i>로그인 없음 · 바로 계산</span>
-        <span>1월 체험권 열림 · 2~12월은 정식판</span>
-      </div>
+    <div class="hero__shots" aria-label="실제 앱 화면 5종">
+      <figure class="hshot hshot--main"><img src="captures/app01-budget-dashboard.png" alt="2027 가계부 1개월 체험권 대시보드 화면 — 남은 예산, 도넛 차트, 카테고리 진행률"><figcaption>01 가계부</figcaption></figure>
+      <figure class="hshot"><img src="captures/app04-saju-hero.png" alt="2027 사주·월별 운세 플래너 화면"><figcaption>04 사주</figcaption></figure>
+      <figure class="hshot"><img src="captures/app03-biz-quote.png" alt="Biz Studio 견적서 화면"><figcaption>03 세금·견적</figcaption></figure>
+      <figure class="hshot"><img src="captures/app02-creatorkit-script.png" alt="CreatorKit Studio 대본 화면"><figcaption>02 크리에이터</figcaption></figure>
+      <figure class="hshot"><img src="captures/app05-cardnews-cover.png" alt="CardNews Studio 커버 미리보기 화면"><figcaption>05 카드뉴스</figcaption></figure>
     </div>
   </div>
 </section>
@@ -526,7 +561,7 @@ ul,ol{padding:0;list-style:none}
         <div class="tcard__top"><span class="tcard__k">PASS 04 · STICKER</span><span class="chip">무료 배포용</span></div>
         <h3 class="h3">만두고양이 스티커<br>무료 체험팩 6종</h3>
         <p>정식판 24종 중 6종 + 무료 체험권 안내 카드 + 정식판 전환 카드. ZIP으로 받기.</p>
-        <ul><li>투명/흰 배경 PNG 6종</li><li>안내·전환 카드 2장</li><li>정식판 24종·GIF 2종 안내</li></ul>
+        <ul><li>투명/흰 배경 PNG 6종</li><li>안내·전환 카드 2장</li><li>정식판 정지 24종·움직이는 GIF 24종(풀모션 48종) 안내</li></ul>
         <a class="textlink" href="sticker-redesign/free-trial-pack/모찌랩_스티커_무료체험팩_만두고양이6종.zip">ZIP 받기 →</a>
       </article>
     </div>
@@ -548,8 +583,8 @@ ul,ol{padding:0;list-style:none}
         <div class="scard__img"><img src="sticker-redesign/preview-packA.png" alt="만두고양이 직장인 생존기 스티커 미리보기"></div>
         <div class="scard__b">
           <h3 class="h3">만두고양이 직장인 생존기</h3>
-          <p>출근하기 싫어 · 월요병 · 점심 뭐 먹지 · 회의는 길고 · 칼퇴! · 월급날! … 직장인 24종 + 움직이는 GIF 2종.</p>
-          <div class="scard__meta"><span class="chip">24종</span><span class="chip">GIF 2종</span><span class="chip chip--accent">신작</span></div>
+          <p>출근하기 싫어 · 월요병 · 점심 뭐 먹지 · 회의는 길고 · 칼퇴! · 월급날! … 직장인 정지 24종 + 움직이는 GIF 24종(풀모션 48종).</p>
+          <div class="scard__meta"><span class="chip">정지 24종</span><span class="chip">움직이는 GIF 24종</span><span class="chip chip--accent">신작</span></div>
         </div>
       </article>
       <article class="scard">
@@ -571,7 +606,7 @@ ul,ol{padding:0;list-style:none}
     </div>
     <div class="freebar">
       <b>먼저 무료 체험팩 6종으로 받아보세요</b>
-      <span>마음에 들면 정식판 24종 + GIF 2종으로 이어집니다. 카드뉴스용 안내 카드·전환 카드도 함께 들어 있어요.</span>
+      <span>마음에 들면 정식판 정지 24종 + 움직이는 GIF 24종(풀모션 48종)으로 이어집니다. 카드뉴스용 안내 카드·전환 카드도 함께 들어 있어요.</span>
       <a class="btn btn--line btn--sm" href="sticker-redesign/free-trial-pack/모찌랩_스티커_무료체험팩_만두고양이6종.zip">무료 체험팩 ZIP</a>
     </div>
   </div>
