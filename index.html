@@ -3,18 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>모찌랩 — 바로 쓰는 디지털 앱과 주문 제작 | Mochi Lab</title>
+<title>모찌랩 — 2027 살림·육아 자동 가계부 · 바로 쓰는 디지털 앱 | Mochi Lab</title>
 <meta name="description" content="가계부·크리에이터·세금·사주·카드뉴스까지, 브라우저에서 바로 쓰는 작은 앱 5종과 1개월 무료 체험권. 그리고 홈페이지·디자인 주문문의.">
 <meta property="og:title" content="모찌랩 — 바로 쓰는 디지털 앱과 주문 제작">
 <meta property="og:description" content="1개월 무료 체험권으로 먼저 써보고, 계속 쓸 때만 한 번 결제. 홈페이지·디자인은 메일로 문의.">
-<meta name="theme-color" content="#FAF9F7">
+<meta name="theme-color" content="#F7F4EE">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111110'/%3E%3Cpath d='M16 8c5.4 0 9.6 3.8 9.6 8.6S21.4 25.2 16 25.2 6.4 21.4 6.4 16.6 10.6 8 16 8z' fill='%23F7EFDF'/%3E%3Ccircle cx='12.8' cy='16.6' r='1.4' fill='%23111110'/%3E%3Ccircle cx='19.2' cy='16.6' r='1.4' fill='%23111110'/%3E%3Cpath d='M14.7 20c.9.8 1.7.8 2.6 0' stroke='%23111110' stroke-width='1.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#FAF9F7; --bg2:#F2EFE9; --ink:#111110; --ink2:#3B3831; --muted:#6E6A63; --faint:#9B968C;
-  --line:#E7E3DB; --line2:#EFEBE4; --card:#FFFFFF;
-  --accent:#D9502A; --accent-ink:#B03C1B; --accent-soft:#FBEDE7;
-  --green:#2C6E52; --green-soft:#E8F1EA; --mochi:#6047E0; --mochi-soft:#EEEAFE;
+  --bg:#F7F4EE; --bg2:#EFEAE0; --ink:#1F3A2E; --ink2:#2E4A3C; --muted:#6E7A72; --faint:#8C948D;
+  --line:#E2DED3; --line2:#EDE9DF; --card:#FFFFFF;
+  --accent:#D9502A; --accent-ink:#B03C1B; --accent-soft:#FBECE4;
+  --green:#2F6B4F; --green-soft:#E4EDE6; --mochi:#2F5D4A; --mochi-soft:#E4EDE6;
+  --display:"Gothic A1","Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
   --dark:#0E0D0C; --dark2:#171614; --dark-line:#272420; --dark-muted:#98938A;
   --sans:"Pretendard","Inter","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:ui-monospace,"SFMono-Regular",Menlo,monospace;
@@ -37,13 +41,13 @@ ul,ol{padding:0;list-style:none}
 /* ── header ── */
 .hd{position:sticky;top:0;z-index:60;background:rgba(250,249,247,.86);backdrop-filter:blur(14px) saturate(1.2);border-bottom:1px solid var(--line2)}
 .hd__in{display:flex;align-items:center;gap:20px;height:64px}
-.brand{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:-.04em;font-size:17px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:-.04em;font-size:17px;font-family:var(--display)}
 .brand svg{width:26px;height:26px}
 .hd nav{display:flex;gap:22px;margin-left:12px}
 .hd nav a{font-size:14px;color:var(--muted);font-weight:500;letter-spacing:-.01em}
 .hd nav a:hover{color:var(--ink)}
-.hd__cta{margin-left:auto;display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:#FAF9F7;font-size:13.5px;font-weight:600;padding:9px 15px;border-radius:100px;white-space:nowrap}
-.hd__cta:hover{background:#2B2926}
+.hd__cta{margin-left:auto;display:inline-flex;align-items:center;gap:6px;background:#1F3A2E;color:#F7F4EE;font-size:13.5px;font-weight:600;padding:9px 15px;border-radius:100px;white-space:nowrap}
+.hd__cta:hover{background:#2F5D4A}
 .hd__mobs{display:none;margin-left:auto;gap:6px;align-items:center}
 .hd__mob{font-size:13.5px;font-weight:600;padding:8px 13px;border:1px solid var(--line);border-radius:100px;white-space:nowrap}
 .hd__mob--ink{background:var(--ink);color:#FAF9F7;border-color:var(--ink)}
@@ -51,9 +55,9 @@ ul,ol{padding:0;list-style:none}
 /* ── primitives ── */
 .eyebrow{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--faint);text-transform:uppercase;font-feature-settings:"tnum"}
 .eyebrow b{color:var(--accent);font-weight:700}
-.h1{font-size:clamp(36px,5.4vw,64px);line-height:1.06;letter-spacing:-.05em;font-weight:700}
-.h2{font-size:clamp(26px,3.6vw,42px);line-height:1.14;letter-spacing:-.045em;font-weight:700}
-.h3{font-size:19px;line-height:1.3;letter-spacing:-.035em;font-weight:700}
+.h1{font-size:clamp(36px,5.4vw,64px);line-height:1.06;letter-spacing:-.05em;font-weight:900;font-family:var(--display)}
+.h2{font-size:clamp(26px,3.6vw,42px);line-height:1.14;letter-spacing:-.045em;font-weight:700;font-family:var(--display)}
+.h3{font-size:19px;line-height:1.3;letter-spacing:-.035em;font-weight:700;font-family:var(--display)}
 .lead{font-size:clamp(16px,1.5vw,19px);line-height:1.65;color:var(--muted);letter-spacing:-.015em}
 .small{font-size:13.5px;line-height:1.6;color:var(--muted)}
 .tiny{font-size:12px;line-height:1.55;color:var(--faint)}
@@ -68,7 +72,7 @@ ul,ol{padding:0;list-style:none}
 .chip{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:100px;border:1px solid var(--line);background:#fff;font-size:12px;font-weight:600;color:var(--ink2);white-space:nowrap}
 .chip--accent{border-color:#F1CFBE;background:var(--accent-soft);color:var(--accent-ink)}
 .chip--green{border-color:#C7DFD0;background:var(--green-soft);color:var(--green)}
-.chip--mochi{border-color:#D8D0FB;background:var(--mochi-soft);color:#432FAF}
+.chip--mochi{border-color:#C9D6CC;background:var(--mochi-soft);color:#1F3A2E}
 .chip--dark{background:#1B1A18;border-color:#2B2926;color:#EDE9E1}
 .sec{padding:112px 0;border-top:1px solid var(--line2)}
 .sec--first{border-top:0;padding-top:84px}
@@ -287,6 +291,29 @@ ul,ol{padding:0;list-style:none}
   .hero__mocknote{margin-top:10px}
 }
 
+/* ── hero v3 (2026-12-21 2차 개편: 2027 가계부 대표 1개 + 휴대폰 목업 GIF) ── */
+.hero--v3{padding:52px 0 34px;background:radial-gradient(1100px 520px at 86% 4%,#E7EEE5 0%,rgba(231,238,229,0) 62%)}
+.hero__v3{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:44px;align-items:center}
+.hero--v3 .h1{font-size:clamp(30px,3.9vw,54px);line-height:1.12;letter-spacing:-.055em;margin:16px 0 18px}
+.hero--v3 .h1 .hl{color:var(--accent)}
+.hero--v3 .lead{max-width:566px}
+.hero__points{display:flex;flex-direction:column;gap:7px;margin-top:16px}
+.hero__points li{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;font-weight:600;color:var(--ink2);letter-spacing:-.01em}
+.hero__points svg{flex:none;width:18px;height:18px;margin-top:1px;stroke:#2F6B4F;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.hero__phone{position:relative;display:flex;justify-content:center;padding-bottom:10px}
+.phone-mock{position:relative;width:min(352px,82vw);padding:11px;border-radius:52px;background:#1F3A2E;box-shadow:0 46px 80px -44px rgba(31,58,46,.8),0 0 0 1px rgba(31,58,46,.28)}
+.phone-mock img{display:block;width:100%;height:auto;border-radius:42px;background:#F7F4EE}
+.phone-mock__notch{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:82px;height:15px;border-radius:9px;background:#1F3A2E;z-index:2}
+.phone-mock__badge{position:absolute;left:50%;bottom:0;transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;padding:9px 17px;border-radius:100px;background:#D9502A;color:#fff;font-size:13px;font-weight:700;white-space:nowrap;box-shadow:0 16px 28px -16px rgba(217,80,42,.95);letter-spacing:-.01em}
+@media (max-width:960px){
+  .hero--v3{padding:28px 0 20px}
+  .hero__v3{grid-template-columns:1fr;gap:22px}
+  .hero--v3 .h1{font-size:clamp(27px,7.6vw,36px);margin:12px 0 14px}
+  .hero__points li{font-size:13px}
+  .phone-mock{width:min(290px,76vw);padding:9px;border-radius:44px}
+  .phone-mock img{border-radius:36px}
+  .phone-mock__notch{top:18px;width:70px;height:13px}
+}
 </style>
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jeong-cl-wq.github.io/">
@@ -325,17 +352,16 @@ ul,ol{padding:0;list-style:none}
       모찌랩
     </a>
     <nav aria-label="주요 메뉴">
-      <a href="#apps">앱</a>
-      <a href="#trial">1개월 체험권</a>
+      <a href="#apps">가계부</a>
+      <a href="#trial">0원 체험권</a>
       <a href="#stickers">스티커</a>
-      <a href="play.html">무료 놀이터</a>
       <a href="#order">주문문의</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a class="hd__cta" href="#apps">앱 무료로 켜보기</a>
+    <a class="hd__cta" href="apps/budget/">1월 무료 체험 켜기</a>
     <div class="hd__mobs">
-      <a class="hd__mob hd__mob--ink" href="play.html">무료 놀이터</a>
-      <a class="hd__mob" href="#apps">앱 보기</a>
+      <a class="hd__mob hd__mob--ink" href="apps/budget/">무료 체험</a>
+      <a class="hd__mob" href="#trial">0원 체험팩</a>
     </div>
   </div>
 </header>
@@ -344,30 +370,34 @@ ul,ol{padding:0;list-style:none}
 <a id="top"></a>
 
 <!-- ═══ HERO ═══ -->
-<section class="hero hero--v2" id="hero-v2">
-  <div class="wrap hero__v2">
+<section class="hero hero--v3" id="hero-v2">
+  <div class="wrap hero__v3">
     <div class="hero__copy">
-      <p class="eyebrow"><b>MOCHI LAB</b> · 2027 TOOLS &amp; STUDIO</p>
-      <h1 class="h1">가계부·크리에이터·<br>세금·사주·카드뉴스<br><span class="hl">바로 쓰는 앱 5종.</span></h1>
-      <p class="lead">브라우저에서 열면 바로 계산되고, 내 기록은 내 브라우저에만 저장됩니다. <strong style="color:var(--ink);font-weight:600">1개월 무료 체험권으로 먼저 써보고, 계속 쓸 때만 한 번 결제.</strong></p>
+      <p class="eyebrow"><b>MOCHI LAB</b> · 2027 살림·육아 자동 가계부</p>
+      <h1 class="h1">기저귀·분유까지 따로 보이고,<br><span class="hl">예산만 넣으면 12개월이 자동으로.</span></h1>
+      <p class="lead">2027 살림·육아 자동 가계부 — 엑셀 16시트(차트 5종 · 수식 2,754개) + 굿노트 40p + 체크리스트 12p + 스티커 40종. <strong style="color:var(--ink);font-weight:700">2027년 1월 한 달은 0원 체험권으로 먼저</strong> 써보고, 마음에 들면 지금 적은 기록 그대로 이어서 쓰세요.</p>
       <ul class="hero__chips" aria-label="한눈에 보기">
-        <li class="hchip hchip--accent"><b>0원</b> 1개월 무료 체험권 4종</li>
-        <li class="hchip"><b>5종</b> 바로 쓰는 웹앱</li>
-        <li class="hchip"><b>53종</b> 리디자인 스티커 3팩</li>
-        <li class="hchip"><b>9,900~12,900원</b> 정식판 1회 결제</li>
+        <li class="hchip hchip--accent"><b>0원</b> 1월 한 달 체험권</li>
+        <li class="hchip"><b>엑셀 16시트</b> 차트 5종</li>
+        <li class="hchip"><b>굿노트 40p</b> 공휴일·만족도</li>
+        <li class="hchip"><b>12,900원</b> 한 번 결제 · 구독 없음</li>
       </ul>
       <div class="hero__cta">
-        <a class="btn btn--ink" href="#trial">1개월 무료 체험권 보기</a>
-        <a class="btn btn--line" href="#apps">앱 5종 보기</a>
+        <a class="btn btn--ink" href="apps/budget/">1월 무료 체험 앱 바로 켜기</a>
+        <a class="btn btn--line" href="#trial">0원 체험팩 받기 (엑셀·굿노트)</a>
       </div>
-      <p class="hero__more"><a class="textlink" href="play.html">무료 놀이터 — 타로·로또·게임 →</a></p>
+      <ul class="hero__points">
+        <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>로그인·회원가입 없이 1초 만에 시작 — 프리셋 고르고 내역 한 줄만 적으면 끝</li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>내 기록은 내 브라우저에만 저장 — 서버로 보내지 않습니다</li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>체험 중 적은 1월 기록은 정식판 엑셀 「2027-01」 시트에 그대로 이어쓰기</li>
+      </ul>
     </div>
-    <div class="hero__shots" aria-label="실제 앱 화면 5종">
-      <figure class="hshot hshot--main"><img src="captures/app01-budget-dashboard.png" alt="2027 가계부 1개월 체험권 대시보드 화면 — 남은 예산, 도넛 차트, 카테고리 진행률"><figcaption>01 가계부</figcaption></figure>
-      <figure class="hshot"><img src="captures/app04-saju-hero.png" alt="2027 사주·월별 운세 플래너 화면"><figcaption>04 사주</figcaption></figure>
-      <figure class="hshot"><img src="captures/app03-biz-quote.png" alt="Biz Studio 견적서 화면"><figcaption>03 세금·견적</figcaption></figure>
-      <figure class="hshot"><img src="captures/app02-creatorkit-script.png" alt="CreatorKit Studio 대본 화면"><figcaption>02 크리에이터</figcaption></figure>
-      <figure class="hshot"><img src="captures/app05-cardnews-cover.png" alt="CardNews Studio 커버 미리보기 화면"><figcaption>05 카드뉴스</figcaption></figure>
+    <div class="hero__phone" aria-label="2027 가계부 실제 작동 화면">
+      <div class="phone-mock">
+        <div class="phone-mock__notch"></div>
+        <img src="media/budget/budget-demo-15s.gif" width="420" height="908" alt="2027 가계부 1월 체험 웹앱이 실제로 작동하는 15초 화면 — 지출 추가, 대시보드 자동 계산, 도넛 차트, 고정비 캘린더, 구독 누수 탐지">
+      </div>
+      <span class="phone-mock__badge">▶ 실제 작동 15초</span>
     </div>
   </div>
 </section>
@@ -404,10 +434,10 @@ ul,ol{padding:0;list-style:none}
           <li>도넛·스파크라인·진행바·고정비 캘린더</li>
           <li>구독료 누수 탐지 + 해지 검토 절감액</li>
           <li>내역 추가·삭제, 브라우저 자동 저장</li>
-          <li>2~12월·연간 결산·가족 공유·엑셀 16시트 🔒</li>
+          <li>2~12월·연간 대시보드(차트 5종)·엑셀 16시트 잠금</li>
           <li>엑셀 체험권(1월 시트·차트) 별도 제공</li>
         </ul>
-        <div class="app__price"><b>1개월 체험 0원</b> → 정식판 <b>12,900원</b> (크티 125332) <s>다른 곳: YNAB $14.99/月</s></div>
+        <div class="app__price"><b>1월 체험 0원</b> → 정식판 <b>12,900원</b> (크티 125332 · 엑셀 16시트+굿노트 40p+체크리스트 12p+스티커 40종)</div>
         <div class="app__cta">
           <a class="btn btn--ink btn--sm" href="apps/budget/">무료로 켜보기</a>
           <a class="textlink" href="https://ctee.kr/item/store/125332" target="_blank" rel="noopener">정식판 12,900원 ↗</a>
@@ -539,15 +569,15 @@ ul,ol{padding:0;list-style:none}
       <article class="tcard">
         <div class="tcard__top"><span class="tcard__k">PASS 01 · WEB</span><span class="chip chip--green">0원</span></div>
         <h3 class="h3">가계부 웹앱 1월<br>체험권</h3>
-        <p>1월 한 달이 전부 열려 있는 인터랙티브 대시보드. 로그인 없이 내 브라우저에 저장.</p>
-        <ul><li>1월 기록·예산·고정비·구독</li><li>차트·캘린더·누수 탐지</li><li>2~12월·연간·공유·엑셀 잠금</li></ul>
+        <p>2027년 1월 한 달이 전부 열려 있는 인터랙티브 대시보드. 로그인 없이 내 브라우저에 저장.</p>
+        <ul><li>1월 기록·예산·고정비·구독</li><li>도넛·누적 그래프·캘린더·누수 탐지</li><li>2~12월·연간 대시보드·엑셀 16시트는 정식판</li></ul>
         <a class="textlink" href="apps/budget/">바로 열기 →</a>
       </article>
       <article class="tcard">
         <div class="tcard__top"><span class="tcard__k">PASS 02 · EXCEL</span><span class="chip chip--green">0원</span></div>
         <h3 class="h3">가계부 엑셀<br>1개월 체험권</h3>
-        <p>2027-01 시트·대시보드·고정비관리·차트 2종이 100% 작동. 수식 33항목 검증.</p>
-        <ul><li>1월 시트 50줄·드롭다운</li><li>대시보드 차트(막대·꺾은선)</li><li>2~12월 시트 잠금+미리보기</li></ul>
+        <p>2027-01 시트·대시보드·고정비관리가 100% 작동. 수식 검증 통과.</p>
+        <ul><li>1월 시트 80줄·드롭다운</li><li>대시보드 차트(막대·꺾은선)</li><li>2~12월 시트 잠금+미리보기</li></ul>
         <a class="textlink" href="budget-trial-files/모찌랩_2027_가계부_1개월체험권.xlsx">엑셀 파일 열기 →</a>
       </article>
       <article class="tcard">
