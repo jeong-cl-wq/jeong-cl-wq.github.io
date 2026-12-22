@@ -369,6 +369,7 @@
     $('proModalBuy').setAttribute('href', PAID_URL);
     var m = $('proModal');
     m.hidden = false;
+    try { if (window.mlGAEvent) window.mlGAEvent('view_upgrade_modal', {cta_location: location.pathname, from_param: window.mlGAFrom ? window.mlGAFrom() : '', modal_title: f.title}); } catch(e){}
     lastFocus = document.activeElement;
     document.body.style.overflow = 'hidden';
     var panel = m.querySelector('.bg-modal__panel');
