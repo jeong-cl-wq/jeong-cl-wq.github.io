@@ -341,6 +341,36 @@ ul,ol{padding:0;list-style:none}
   gtag('js', new Date());
   gtag('config', 'G-MW4WVEB6C1');
 </script>
+<script>
+/* GA4 conversion events: click_ctee_cta (outbound ctee.kr/item/store link) — 2026-12-22 */
+(function(){
+  window.mlGAFrom = function(){
+    try {
+      var q = new URLSearchParams(location.search);
+      var f = q.get('from');
+      if (f) return f;
+      if (q.get('utm_source') === 'youtube') return 'yt';
+      return '';
+    } catch(e){ return ''; }
+  };
+  window.mlGAEvent = function(name, params){
+    try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch(e){}
+  };
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a[href*="ctee.kr/item/store/"]') : null;
+    if (!a) return;
+    var m = String(a.getAttribute('href') || a.href || '').match(/ctee\.kr\/item\/store\/(\d+)/);
+    if (!m) return;
+    window.mlGAEvent('click_ctee_cta', {
+      item_id: m[1],
+      cta_location: location.pathname,
+      from_param: window.mlGAFrom(),
+      link_url: a.href,
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 100)
+    });
+  }, true);
+})();
+</script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 바로가기</a>
