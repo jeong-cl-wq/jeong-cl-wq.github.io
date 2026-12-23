@@ -314,6 +314,69 @@ ul,ol{padding:0;list-style:none}
   .phone-mock img{border-radius:36px}
   .phone-mock__notch{top:18px;width:70px;height:13px}
 }
+
+/* ── merit (2026-12-23 유료구매 메리트 3블록: 10% 우대 · 체험↔전체 비교 · 후기 리워드) ── */
+.merit{padding:26px 0 40px;border-top:1px solid var(--line2)}
+.merit__head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.merit__title{font-family:var(--display);font-size:clamp(19px,2.2vw,25px);line-height:1.25;letter-spacing:-.045em;font-weight:700}
+.merit__note{font-size:12px;color:var(--faint)}
+.merit__grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.5fr) minmax(0,.95fr);gap:12px;align-items:stretch}
+.mcard{display:flex;flex-direction:column;gap:8px;padding:18px 18px 15px;border:1px solid var(--line);border-radius:18px;background:var(--card);min-width:0}
+.mcard--offer{border-color:#F1CFBE;background:linear-gradient(180deg,#FFF6F0 0%,#fff 62%)}
+.mcard--reward{border-color:#C7DFD0;background:linear-gradient(180deg,#F3F8F4 0%,#fff 62%)}
+.mcard__k{font-family:var(--mono);font-size:11px;letter-spacing:.03em;color:var(--faint)}
+.mcard__k b{color:var(--accent);font-weight:700;margin-right:2px}
+.mcard__price{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;font-family:var(--display);letter-spacing:-.045em;line-height:1.1}
+.mcard__price b{font-size:clamp(22px,2.4vw,29px);font-weight:900;color:var(--ink)}
+.mcard--offer .mcard__price b{color:var(--accent-ink)}
+.mcard__price s{font-size:13px;font-weight:500;color:var(--faint)}
+.mcard__p{font-size:13.5px;line-height:1.55;color:var(--muted);letter-spacing:-.015em}
+.mcard__p strong{color:var(--ink);font-weight:700}
+.mcard__f{margin-top:auto;padding-top:8px;font-size:11.5px;line-height:1.5;color:var(--faint)}
+.mcard .btn{align-self:flex-start}
+.mcard .textlink{font-size:13px;align-self:flex-start}
+.mtable{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.4;table-layout:fixed;letter-spacing:-.015em}
+.mtable th,.mtable td{padding:6px 8px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line2)}
+.mtable thead th{font-size:12.5px;font-weight:700;color:var(--ink);border-bottom:1px solid var(--line);white-space:nowrap}
+.mtable thead th em{display:block;font-style:normal;font-size:11px;font-weight:600;color:var(--faint)}
+.mtable thead th:first-child{width:18%}
+.mtable thead th:nth-child(2){width:31%}
+.mtable thead th:nth-child(3){width:51%}
+.mtable tbody th{font-weight:600;color:var(--faint);white-space:nowrap}
+.mtable td{color:var(--ink2)}
+.mtable td:last-child{font-weight:600;color:var(--ink)}
+.mtable tbody tr:last-child th,.mtable tbody tr:last-child td{border-bottom:0}
+.mbr{display:none}
+.mcard__links{display:flex;gap:14px;flex-wrap:wrap;align-items:center;padding-top:2px}
+.mcard__links .textlink{font-size:12.5px}
+@media (min-width:961px) and (max-width:1023px){
+  .mtable th,.mtable td{padding:6px 6px}
+  .mtable tbody th{font-size:11.5px}
+}
+@media (max-width:960px){
+  .merit{padding:22px 0 34px}
+  .merit__grid{grid-template-columns:1fr;gap:10px}
+  .mcard{padding:16px 16px 14px}
+}
+@media (max-width:560px){
+  .mtable{font-size:11.5px}
+  .mtable th,.mtable td{padding:5px 4px}
+  .mtable thead th{font-size:11.5px;white-space:normal;word-break:keep-all}
+  .mtable thead th em{font-size:10.5px;line-height:1.35;white-space:normal}
+  .mbr{display:block}
+  .mtable thead th:first-child{width:23%}
+  .mtable thead th:nth-child(2){width:32%}
+  .mtable thead th:nth-child(3){width:45%}
+  .mtable tbody th{font-size:11px}
+}
+@media (max-width:380px){
+  .mtable{font-size:11px}
+  .mtable thead th{font-size:11px}
+  .mtable thead th em{font-size:10px}
+  .mtable tbody th{font-size:10.5px}
+  .mtable thead th:nth-child(2){width:35%}
+  .mtable thead th:nth-child(3){width:42%}
+}
 </style>
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jeong-cl-wq.github.io/">
@@ -428,6 +491,64 @@ ul,ol{padding:0;list-style:none}
         <img src="media/budget/budget-demo-15s.gif" width="420" height="908" alt="2027 가계부 1월 체험 웹앱이 실제로 작동하는 15초 화면 — 지출 추가, 대시보드 자동 계산, 도넛 차트, 고정비 캘린더, 구독 누수 탐지">
       </div>
       <span class="phone-mock__badge">▶ 실제 작동 15초</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MERIT — 유료구매 메리트 3가지 (2026-12-23) ═══ -->
+<section class="merit" id="merit" aria-labelledby="meritTitle">
+  <div class="wrap">
+    <div class="merit__head">
+      <h2 class="merit__title" id="meritTitle">먼저 0원으로 써보고, 살 때 챙기는 세 가지</h2>
+      <span class="merit__note">가격은 2026-12-23 기준 · 한 번 결제 · 구독 없음</span>
+    </div>
+    <div class="merit__grid">
+
+      <!-- ① 자사몰·블로그·카페 방문자 10% 우대 -->
+      <article class="mcard mcard--offer" id="merit-offer">
+        <p class="mcard__k"><b>01</b> · 10% 우대</p>
+        <p class="mcard__price"><s>정가 12,900원</s><b>11,610원</b></p>
+        <p class="mcard__p">자사몰·블로그·카페에서 오신 분은 <strong>2027 살림·육아 자동 가계부 올인원</strong>을 10% 우대가로 받습니다. 정식판과 같은 ZIP 파일입니다.</p>
+        <a class="btn btn--ink btn--sm" href="https://ctee.kr/item/store/133593" target="_blank" rel="noopener">10% 우대가로 받기 · 11,610원 ↗</a>
+        <p class="mcard__f">정가 12,900원의 10% 우대가 11,610원 · 엑셀 16시트 + 굿노트 40p + 체크리스트 12p + 스티커 40종</p>
+      </article>
+
+      <!-- ② 체험판(2027년 1월 한 달 0원) vs 전체판 -->
+      <article class="mcard mcard--compare" id="merit-compare">
+        <p class="mcard__k"><b>02</b> · 체험판 vs 전체판</p>
+        <table class="mtable">
+          <caption class="sr">2027 가계부 체험판(0원)과 전체판(12,900원) 비교</caption>
+          <thead>
+            <tr>
+              <th scope="col"><span class="sr">구분</span></th>
+              <th scope="col">체험판<em>0원 ·<span class="mbr"></span> 2027년 1월 한 달</em></th>
+              <th scope="col">전체판<em>12,900원 ·<span class="mbr"></span> 10% 우대 11,610원</em></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">기간</th><td>2027년 1월</td><td>2~12월 + 연간 대시보드</td></tr>
+            <tr><th scope="row">엑셀</th><td>1월 시트 · 1월 대시보드 차트</td><td>16시트 · 차트 5종 · 수식 2,754개</td></tr>
+            <tr><th scope="row">굿노트</th><td>체험 PDF 8p</td><td>40p (공휴일·만족도)</td></tr>
+            <tr><th scope="row">체크리스트</th><td>—</td><td>살림·육아 체크리스트 12p</td></tr>
+            <tr><th scope="row">스티커</th><td>별도 무료 체험팩 3컷</td><td>다이어리 스티커 40종</td></tr>
+          </tbody>
+        </table>
+        <div class="mcard__links">
+          <a class="textlink" href="https://ctee.kr/item/store/125359" target="_blank" rel="noopener">0원 체험권 받기 ↗</a>
+          <a class="textlink" href="https://ctee.kr/item/store/125332" target="_blank" rel="noopener">전체판 12,900원 ↗</a>
+        </div>
+        <p class="mcard__f">체험판 파일 4개(HTML·XLSX·PDF·TXT) · 전체판 ZIP 1개(51개 파일·약 21MB) · 체험판에 적은 1월 기록은 전체판 엑셀 「2027-01」 시트와 같은 칸 구조라 그대로 이어 씁니다.</p>
+      </article>
+
+      <!-- ③ 후기 리워드 (크티 125294에 실제 등록된 미션) -->
+      <article class="mcard mcard--reward" id="merit-reward">
+        <p class="mcard__k"><b>03</b> · 후기 리워드</p>
+        <p class="mcard__price"><b>체크리스트 12p</b></p>
+        <p class="mcard__p"><strong>월급날! 만두고양이 직장인 스티커 24종</strong>(3,900원)을 받고 크티 후기(30자 이상)를 남기면, <strong>살림·육아 체크리스트 12p PDF</strong>를 리워드로 받습니다.</p>
+        <a class="textlink" href="https://ctee.kr/item/store/125294" target="_blank" rel="noopener">만두고양이 스티커 24종 보기 ↗</a>
+        <p class="mcard__f">크티 상품 페이지 「상품 미션 · 후기 리워드」 안내 참고 · 좋은 점만 쓰지 않아도 됩니다.</p>
+      </article>
+
     </div>
   </div>
 </section>
