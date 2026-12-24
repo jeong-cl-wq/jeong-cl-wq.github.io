@@ -377,6 +377,36 @@ ul,ol{padding:0;list-style:none}
   .mtable thead th:nth-child(2){width:35%}
   .mtable thead th:nth-child(3){width:42%}
 }
+
+/* ── free3: 첫 화면 무료 바로쓰기 3종 (2026-12-24) ── */
+.free3{display:grid;gap:7px;margin:16px 0 0;max-width:566px}
+.free3__label{font-size:12px;font-weight:700;letter-spacing:.01em;color:var(--faint);margin-bottom:1px}
+.free3__item{display:flex;align-items:center;gap:11px;padding:9px 14px;min-height:56px;border:1px solid var(--line);border-radius:14px;background:#fff;transition:border-color .15s,box-shadow .15s}
+.free3__item:hover{border-color:#BFB9AC;box-shadow:0 10px 24px -20px rgba(31,58,46,.6)}
+.free3__item--main{border-color:#F1CFBE;background:linear-gradient(180deg,#FFF6F0 0%,#fff 70%)}
+.free3__item--main:hover{border-color:var(--accent)}
+.free3__k{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:60px;padding:4px 8px;border-radius:100px;background:var(--accent);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.free3__item:not(.free3__item--main) .free3__k{background:var(--green-soft);color:var(--green);border:1px solid #C7DFD0}
+.free3__t{display:flex;flex-direction:column;gap:1px;min-width:0;line-height:1.3}
+.free3__t b{font-size:14.5px;font-weight:700;letter-spacing:-.03em;color:var(--ink);font-family:var(--display)}
+.free3__t small{font-size:11.5px;color:var(--muted);letter-spacing:-.01em}
+.free3__ar{margin-left:auto;flex:none;font-size:15px;color:var(--faint)}
+.free3__item--main .free3__ar{color:var(--accent-ink)}
+@media (min-width:961px){
+  .free3__item{min-height:52px}
+}
+
+/* ── 실전 가이드 (티스토리 연결, 2026-12-24) ── */
+#guide{scroll-margin-top:70px}
+.guidegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.gcard{display:flex;flex-direction:column;gap:8px;padding:20px 20px 18px;border:1px solid var(--line);border-radius:18px;background:var(--card);min-width:0;transition:border-color .15s,box-shadow .15s}
+.gcard:hover{border-color:#CFCAC0;box-shadow:0 16px 34px -28px rgba(31,58,46,.7)}
+.gcard__k{font-family:var(--mono);font-size:11px;letter-spacing:.03em;color:var(--accent)}
+.gcard p{font-size:13.5px;line-height:1.55;color:var(--muted);letter-spacing:-.015em}
+.gcard .textlink{margin-top:auto;align-self:flex-start;font-size:13px}
+@media (max-width:560px){
+  .guidegrid{grid-template-columns:1fr}
+}
 </style>
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jeong-cl-wq.github.io/">
@@ -475,6 +505,24 @@ ul,ol{padding:0;list-style:none}
         <li class="hchip"><b>굿노트 40p</b> 공휴일·만족도</li>
         <li class="hchip"><b>12,900원</b> 한 번 결제 · 구독 없음</li>
       </ul>
+      <div class="free3" aria-label="지금 무료로 바로 쓰기">
+        <p class="free3__label">지금 무료로 바로 쓰기</p>
+        <a class="free3__item free3__item--main" href="https://ctee.kr/item/store/125359" target="_blank" rel="noopener" aria-label="2027 가계부 1개월 무료 (0원) — 카드 등록 없음, 크티 125359, 새 창">
+          <span class="free3__k">0원</span>
+          <span class="free3__t"><b>2027 가계부 1개월 무료 (0원)</b><small>카드 등록 없음 · 웹앱 + 엑셀 + 굿노트 PDF</small></span>
+          <span class="free3__ar" aria-hidden="true">↗</span>
+        </a>
+        <a class="free3__item" href="apps/biz/" aria-label="프리랜서 3.3% · 마진 무료 계산기 — Biz Studio">
+          <span class="free3__k">무료 계산</span>
+          <span class="free3__t"><b>프리랜서 3.3% · 마진 무료 계산기</b><small>Biz Studio · 로그인 없이 바로 계산</small></span>
+          <span class="free3__ar" aria-hidden="true">→</span>
+        </a>
+        <a class="free3__item" href="apps/saju/" aria-label="2027 정미년 운세 무료 — 사주 리포트 1월 무료 체험">
+          <span class="free3__k">무료</span>
+          <span class="free3__t"><b>2027 정미년 운세 무료</b><small>정미년 맞춤 사주 리포트 · 1월 무료 체험</small></span>
+          <span class="free3__ar" aria-hidden="true">→</span>
+        </a>
+      </div>
       <div class="hero__cta">
         <a class="btn btn--ink" href="apps/budget/">1월 무료 체험 앱 바로 켜기</a>
         <a class="btn btn--line" href="#trial">0원 체험팩 받기 (엑셀·굿노트)</a>
@@ -837,10 +885,37 @@ ul,ol{padding:0;list-style:none}
   </div>
 </section>
 
+<!-- ═══ FIELD GUIDE — 티스토리 실전 가이드 2편 (2026-12-24) ═══ -->
+<section class="sec" id="guide">
+  <div class="wrap">
+    <div class="sec__head">
+      <div>
+        <p class="eyebrow"><b>05</b> · FIELD GUIDE</p>
+        <h2 class="h2" style="margin-top:14px">실전 가이드 — 오늘 바로 쓰는 점검표 2편</h2>
+      </div>
+      <p class="lead">티스토리에 발행한 실전 글입니다. 점검표·장부표를 복사해 오늘 바로 쓰고, 이어서 무료 도구로 확인해 보세요.</p>
+    </div>
+    <div class="guidegrid">
+      <a class="gcard" href="https://wognszja.tistory.com/10" target="_blank" rel="noopener">
+        <span class="gcard__k">가계부 · 생활경제</span>
+        <h3 class="h3">월급날 누수 7곳 + 복붙 점검표</h3>
+        <p>월급날 10분이면 끝 — 매년 새는 수십만 원, 직장인 누수 7곳과 그대로 붙여 쓰는 점검표.</p>
+        <span class="textlink">티스토리에서 읽기 ↗</span>
+      </a>
+      <a class="gcard" href="https://wognszja.tistory.com/11" target="_blank" rel="noopener">
+        <span class="gcard__k">2027 제도 · 세금</span>
+        <h3 class="h3">3.3% 부업러 경비·영수증 7가지 + 복붙 장부표</h3>
+        <p>3.3% 떼인 부업러·프리랜서가 5월에 후회 안 하려면 — 경비·영수증 정리 7가지와 복붙 장부표.</p>
+        <span class="textlink">티스토리에서 읽기 ↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
 <!-- ═══ ORDER ═══ -->
 <section class="sec order" id="order">
   <div class="wrap">
-    <p class="eyebrow"><b>05</b> · ORDER &amp; STUDIO</p>
+    <p class="eyebrow"><b>06</b> · ORDER &amp; STUDIO</p>
     <h2 class="h2" style="margin-top:14px">홈페이지·디자인이 필요할 때,<br>메일 한 통으로 시작합니다.</h2>
     <p class="lead" style="margin-top:16px;max-width:640px">상품 소개·디지털 상품 판매·가게 홍보를 위한 원페이지 홈페이지와 굿노트·엑셀 템플릿, 로고·스티커 시안을 주문받아 제작합니다.</p>
     <div class="order__grid">
@@ -886,7 +961,7 @@ ul,ol{padding:0;list-style:none}
   <div class="wrap">
     <div class="sec__head">
       <div>
-        <p class="eyebrow"><b>06</b> · FAQ</p>
+        <p class="eyebrow"><b>07</b> · FAQ</p>
         <h2 class="h2" style="margin-top:14px">자주 묻는 질문</h2>
       </div>
       <p class="lead">결제·환불·데이터에 관한 원칙을 먼저 적어 두었습니다.</p>
@@ -913,7 +988,7 @@ ul,ol{padding:0;list-style:none}
         모찌랩 <span style="font-weight:400;color:var(--faint);font-size:13px;letter-spacing:0;margin-left:4px">MOCHI LAB</span>
       </a>
       <div class="ft__links">
-        <a href="#apps">앱</a><a href="#trial">체험권</a><a href="#stickers">스티커</a><a href="#play">무료 놀이터</a><a href="#order">주문문의</a><a href="#faq">FAQ</a>
+        <a href="#apps">앱</a><a href="#trial">체험권</a><a href="#stickers">스티커</a><a href="#play">무료 놀이터</a><a href="#guide">실전 가이드</a><a href="#order">주문문의</a><a href="#faq">FAQ</a>
         <a href="play.html">타로·로또</a><a href="game.html">비행기 게임</a><a href="saju.html">무료 사주</a>
         <a href="https://ctee.kr/place/mochilab" target="_blank" rel="noopener">크티 스토어 ↗</a>
         <a href="mailto:wogns1943@gmail.com">wogns1943@gmail.com</a>
