@@ -28,7 +28,8 @@ h1,h2,h3,p{margin:0}
 .top .mk{width:32px;height:32px;border-radius:9px;background:rgba(20,184,138,.18);display:grid;place-items:center;color:#3EE0B0;font-weight:900}
 .top b{font-size:.94rem;letter-spacing:-.02em}
 .top small{display:block;font-size:.55rem;letter-spacing:.13em;color:#8FA6BC;font-weight:800;margin-top:-2px}
-.plan{margin-left:auto;padding:5px 9px;border-radius:100px;background:rgba(62,224,176,.14);color:#3EE0B0;font-size:.64rem;font-weight:800;border:1px solid rgba(62,224,176,.3);white-space:nowrap}
+.plan{margin-left:auto;padding:5px 9px;border-radius:100px;background:rgba(62,224,176,.14);color:#3EE0B0;font-size:.64rem;font-weight:800;border:1px solid rgba(62,224,176,.3);white-space:nowrap;text-decoration:none;cursor:pointer}
+.plan:hover{border-color:#3EE0B0}
 .plan.is-pro{background:rgba(255,208,110,.16);color:#FFD06E;border-color:rgba(255,208,110,.4)}
 .buy{padding:7px 10px;border-radius:100px;background:#F2F6F9;color:var(--navy);font-size:.68rem;font-weight:900;white-space:nowrap}
 main{padding:12px 16px 20px}
@@ -125,7 +126,7 @@ main{padding:12px 16px 20px}
 @media (min-width:760px){body{padding:26px 0}.app{border-radius:32px;overflow:hidden;min-height:auto;box-shadow:0 50px 90px -60px rgba(15,30,46,.7)}}
 @media print{
   body{background:#fff;padding:0}
-  .top,.tabs,.no-print,.foot,.upsell,.toast{display:none!important}
+  .top,.topnote,.hero,.intro,.tabs,.no-print,.foot,.upsell,.toast{display:none!important}
   .app{max-width:none;box-shadow:none;background:#fff;padding:0}
   main{padding:0}
   .view{display:none!important}.view.is-on{display:block!important}
@@ -136,17 +137,50 @@ main{padding:12px 16px 20px}
 /* ── v3: 결과 하단 고정 CTA · SVG 라인 아이콘 ── */
 .ico{width:1em;height:1em;display:inline-block;vertical-align:-.14em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .pill .ico,.chip .ico,.badge .ico,.eyebrow .ico{width:11px;height:11px}
-.ctabar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:560px;z-index:55;display:flex;align-items:center;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#13293D,#0F1E2E);border-top:1px solid rgba(62,224,176,.20);color:#F2F6F9;text-decoration:none;box-shadow:0 -16px 34px -22px rgba(0,0,0,.55)}
-.ctabar__txt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
-.ctabar__txt b{font-size:.8rem;font-weight:900;letter-spacing:-.02em}
-.ctabar__txt small{font-size:.62rem;font-weight:700;color:#9FB3C6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ctabar__go{flex:none;display:inline-flex;align-items:center;gap:5px;padding:10px 13px;border-radius:11px;background:#14B88A;color:#052E22;font-size:.76rem;font-weight:900;white-space:nowrap}
-.ctabar__go svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.app{padding-bottom:106px}
-.toast{bottom:88px}
+/* ── v4 (2026-12-24): 상단 안내 · 첫 화면 헤드라인 · 2버튼 하단 바 · 데스크톱 좌측 소개 패널 ── */
+.topnote{display:flex;align-items:center;justify-content:center;gap:5px;padding:7px 12px;background:#E4F5EE;color:#0B5E42;font-size:.68rem;font-weight:800;letter-spacing:-.01em;border-bottom:1px solid #CDE9DC;text-align:center}
+.topnote .ico{width:12px;height:12px}
+.hero{margin:2px 0 12px;padding:15px 14px 14px;border-radius:18px;background:linear-gradient(145deg,#0F1E2E,#17304A);color:#F2F6F9;box-shadow:0 18px 30px -24px rgba(15,30,46,.9)}
+.hero__k{display:block;font-size:.6rem;font-weight:900;letter-spacing:.12em;color:#3EE0B0}
+.hero__h{font-size:1.04rem;line-height:1.4;letter-spacing:-.04em;margin-top:5px}
+.hero__s{font-size:.72rem;color:#B9C7D5;line-height:1.55;margin-top:6px}
+.hero .btn{margin-top:11px;min-height:44px;font-size:.8rem}
+.intro{display:none}
+.ctabar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:560px;z-index:55;display:flex;align-items:stretch;gap:8px;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#13293D,#0F1E2E);border-top:1px solid rgba(62,224,176,.20);box-shadow:0 -16px 34px -22px rgba(0,0,0,.55)}
+.ctabar__btn{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:46px;padding:7px 6px;border-radius:12px;text-decoration:none;line-height:1.25;text-align:center}
+.ctabar__btn b{font-size:.82rem;font-weight:900;letter-spacing:-.03em;white-space:nowrap}
+.ctabar__btn small{font-size:.6rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.ctabar__btn--free{background:#14B88A;color:#052E22}
+.ctabar__btn--free small{color:#0B4B37}
+.ctabar__btn--pro{background:rgba(255,255,255,.10);color:#F2F6F9;border:1px solid rgba(255,255,255,.28)}
+.ctabar__btn--pro small{color:#A7BACB}
+.app{padding-bottom:108px}
+.toast{bottom:92px}
 .what li.lock::before{background:#FFF3D6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A5A00' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='10.5' width='14' height='9.5' rx='2.4'/%3E%3Cpath d='M8 10.5V8a4 4 0 0 1 8 0v2.5'/%3E%3C/svg%3E") center/11px no-repeat}
 @media print{.ctabar{display:none!important}}
 .lockwrap{min-height:154px}
+
+/* ── v4 데스크톱(≥1100px): 좌측 소개 패널 + 앱 2단 ── */
+@media (min-width:1100px){
+  body{padding:34px 24px 112px}
+  .shell{display:flex;align-items:flex-start;justify-content:center;gap:40px}
+  .intro{display:block;position:sticky;top:34px;width:400px;flex:none;padding:30px 28px 26px;border-radius:28px;background:#fff;border:1px solid #cfd8dd;box-shadow:0 40px 70px -56px rgba(15,30,46,.75)}
+  .intro__k{display:inline-block;font-size:.66rem;font-weight:900;letter-spacing:.14em;color:var(--emerald)}
+  .intro__h{font-size:1.62rem;line-height:1.34;letter-spacing:-.045em;margin-top:10px;color:var(--ink);font-weight:900}
+  .intro__lead{font-size:.88rem;color:var(--ink2);line-height:1.68;margin-top:12px}
+  .intro__note{display:flex;align-items:center;gap:6px;margin-top:14px;padding:9px 12px;border-radius:11px;background:#E4F5EE;color:#0B5E42;font-size:.76rem;font-weight:800}
+  .intro__note .ico{width:13px;height:13px}
+  .intro__list{display:flex;flex-direction:column;gap:7px;margin-top:16px}
+  .intro__list li{display:flex;gap:8px;font-size:.8rem;color:var(--ink2);line-height:1.5}
+  .intro__list li::before{content:"";flex:none;width:19px;height:19px;border-radius:6px;background:var(--emerald-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230E7A55' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/11px no-repeat;margin-top:1px}
+  .intro__list li.lock::before{background:#FFF3D6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A5A00' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='10.5' width='14' height='9.5' rx='2.4'/%3E%3Cpath d='M8 10.5V8a4 4 0 0 1 8 0v2.5'/%3E%3C/svg%3E") center/11px no-repeat}
+  .intro__cta{display:flex;flex-direction:column;gap:8px;margin-top:18px}
+  .intro__cta .btn{min-height:48px}
+  .intro__fine{font-size:.66rem;color:var(--muted);line-height:1.6;margin-top:10px}
+  .app{flex:none;width:560px;max-width:560px;margin:0}
+  .hero{display:none}
+  .ctabar{left:calc(50% + 220px);width:560px;max-width:560px;border-radius:18px 18px 0 0;padding-left:14px;padding-right:14px}
+}
 
 </style>
 <!-- Mochi Lab analytics: Microsoft Clarity + Google Analytics 4 (GA4) -->
@@ -196,15 +230,41 @@ main{padding:12px 16px 20px}
 </script>
 </head>
 <body>
+<div class="shell">
+<aside class="intro" aria-label="Biz Studio 소개">
+  <span class="intro__k">MOCHI LAB · BIZ STUDIO</span>
+  <h1 class="intro__h">2027년 1월 연말정산·부가세, 견적서·마진을 한 화면에서 계산하세요.</h1>
+  <p class="intro__lead">회원가입·설치 없이 브라우저에서 바로 계산합니다. 마진·견적서·3.3% 원천징수는 무료로, 세액공제 5종·부가세 계산·견적 인쇄·저장은 정식판(9,900원)에서 열립니다.</p>
+  <p class="intro__note"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.4"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>로그인 없이 무료 · 워터마크만 남습니다</p>
+  <ul class="intro__list">
+    <li><span><b>마진·권장 판매가 계산기</b> — 무료 전체</span></li>
+    <li><span><b>견적서 작성·미리보기</b> — 무료 (워터마크)</span></li>
+    <li><span><b>프리랜서 3.3% 원천징수</b> — 무료 전체</span></li>
+    <li class="lock"><span><b>연말정산 세액공제 5종·부가세 계산</b> — 정식판</span></li>
+    <li class="lock"><span><b>견적 워터마크 제거·인쇄·저장</b> — 정식판</span></li>
+  </ul>
+  <div class="intro__cta">
+    <a class="btn btn--em" href="https://ctee.kr/item/store/125359" target="_blank" rel="noopener" aria-label="1개월 무료 체험 시작 — 크티 125359, 새 창">1개월 무료 체험 시작 →</a>
+    <a class="btn btn--ghost" href="https://ctee.kr/item/store/129399" target="_blank" rel="noopener" aria-label="정식판 9,900원 보기 — 크티 129399, 새 창">정식판 9,900원 보기</a>
+  </div>
+  <p class="intro__fine">결제·환불은 크티(CTEE) 정책을 따릅니다. 이 계산기는 참고용 도구이며 세무·법률 자문이 아닙니다.</p>
+</aside>
 <div class="app" id="app">
   <header class="top">
     <span class="mk">B</span>
     <div><b>Biz Studio</b><small>MOCHI LAB · 실무 계산소</small></div>
-    <span class="plan" id="planPill">1개월 무료 체험</span>
+    <a class="plan" id="planPill" href="https://ctee.kr/item/store/125359" target="_blank" rel="noopener" title="크티 125359 · 1개월 무료 체험권 (새 창)" aria-label="1개월 무료 체험 시작 — 크티 125359, 새 창">1개월 무료 체험</a>
     <button class="buy" type="button" id="btnBuy">정식판 9,900원</button>
   </header>
+  <p class="topnote"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.4"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>로그인 없이 무료 · 워터마크만 남습니다</p>
 
   <main>
+    <section class="hero" aria-label="Biz Studio 소개">
+      <span class="hero__k">MOCHI LAB · BIZ STUDIO</span>
+      <h2 class="hero__h">2027년 1월 연말정산·부가세,<br>견적서·마진을 한 화면에서 계산하세요.</h2>
+      <p class="hero__s">회원가입·설치 없이 브라우저에서 바로 계산합니다. 마진·견적서·3.3% 원천징수는 무료 전체, 세액공제 5종·부가세·견적 인쇄는 정식판에서 열립니다.</p>
+      <a class="btn btn--em" href="https://ctee.kr/item/store/125359" target="_blank" rel="noopener" aria-label="1개월 무료 체험 시작 — 크티 125359, 새 창">1개월 무료 체험 시작 <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </section>
     <div class="tabs" id="tabs"></div>
 
     <!-- ═══ 마진 ═══ -->
@@ -398,11 +458,14 @@ main{padding:12px 16px 20px}
     </section>
   </main>
 </div>
+</div>
 
-<a class="ctabar" id="ctaBar" href="https://ctee.kr/item/store/129399" target="_blank" rel="noopener" aria-label="정식판 9,900원 · 크티 129399 — 크티에서 정식판 구매">
-  <span class="ctabar__txt"><b>정식판 9,900원 · 크티 129399</b><small>워터마크 제거 · 견적 인쇄·저장 · 세액공제 5종 · 부가세</small></span>
-  <span class="ctabar__go">크티에서 받기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-</a>
+<div class="ctabar" id="ctaBar" role="group" aria-label="무료 체험과 정식판 구매">
+  <a class="ctabar__btn ctabar__btn--free" href="https://ctee.kr/item/store/125359" target="_blank" rel="noopener" aria-label="무료로 써보기 — 크티 125359 1개월 무료 체험권, 새 창"><b>무료로 써보기</b>
+    <small>크티 125359 · 1개월 체험권</small></a>
+  <a class="ctabar__btn ctabar__btn--pro" href="https://ctee.kr/item/store/129399" target="_blank" rel="noopener" aria-label="정식판 9,900원 — 크티 129399, 새 창"><b>정식판 9,900원 →</b>
+    <small>크티 129399 · 1회 결제</small></a>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="scrim" id="modalScrim" hidden><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
 
