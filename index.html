@@ -301,18 +301,19 @@ ul,ol{padding:0;list-style:none}
 .hero__points li{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;font-weight:600;color:var(--ink2);letter-spacing:-.01em}
 .hero__points svg{flex:none;width:18px;height:18px;margin-top:1px;stroke:#2F6B4F;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 .hero__phone{position:relative;display:flex;justify-content:center;padding-bottom:10px}
-.phone-mock{position:relative;width:min(352px,82vw);padding:11px;border-radius:52px;background:#1F3A2E;box-shadow:0 46px 80px -44px rgba(31,58,46,.8),0 0 0 1px rgba(31,58,46,.28)}
+.phone-mock{position:relative;width:min(352px,82vw);padding:27px 11px 11px;border-radius:52px;background:#1F3A2E;box-shadow:0 46px 80px -44px rgba(31,58,46,.8),0 0 0 1px rgba(31,58,46,.28)}
 .phone-mock img{display:block;width:100%;height:auto;border-radius:42px;background:#F7F4EE}
-.phone-mock__notch{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:82px;height:15px;border-radius:9px;background:#1F3A2E;z-index:2}
+/* 노치는 화면(GIF 상단 헤더 '실제 작동 15초 …' 글자)을 가리지 않도록 상단 베젤 안에 둔다 (2026-12-25) */
+.phone-mock__notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:82px;height:15px;border-radius:9px;background:#0F2119;z-index:2}
 .phone-mock__badge{position:absolute;left:50%;bottom:0;transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;padding:9px 17px;border-radius:100px;background:#D9502A;color:#fff;font-size:13px;font-weight:700;white-space:nowrap;box-shadow:0 16px 28px -16px rgba(217,80,42,.95);letter-spacing:-.01em}
 @media (max-width:960px){
   .hero--v3{padding:28px 0 20px}
   .hero__v3{grid-template-columns:1fr;gap:22px}
   .hero--v3 .h1{font-size:clamp(27px,7.6vw,36px);margin:12px 0 14px}
   .hero__points li{font-size:13px}
-  .phone-mock{width:min(290px,76vw);padding:9px;border-radius:44px}
+  .phone-mock{width:min(290px,76vw);padding:23px 9px 9px;border-radius:44px}
   .phone-mock img{border-radius:36px}
-  .phone-mock__notch{top:18px;width:70px;height:13px}
+  .phone-mock__notch{top:6px;width:70px;height:13px}
 }
 
 /* ── merit (2026-12-23 유료구매 메리트 3블록: 10% 우대 · 체험↔전체 비교 · 후기 리워드) ── */
