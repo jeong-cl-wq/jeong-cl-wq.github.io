@@ -164,6 +164,18 @@ main{padding:14px 16px 24px}
 .bonus__guide{margin-top:9px;padding-top:9px;border-top:1px dashed var(--line);font-size:.66rem;color:var(--muted);line-height:1.55}
 .bonus__guide a{color:#5FC8AC;font-weight:800;text-decoration:underline;text-underline-offset:2px}
 
+/* ── 결과 상단 CTA: 1월 무료 체험권 0원 (125359) — 2026-12-25 ── */
+@media (max-width:759px){#result{scroll-margin-top:60px}}
+.topcta{margin:0 0 12px;padding:14px 15px 13px;border-radius:18px;background:linear-gradient(150deg,#33265E 0%,#241C46 55%,#1E1738 100%);border:1px solid rgba(240,195,107,.5);box-shadow:0 20px 40px -30px #000}
+.topcta__row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.topcta__k{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:100px;background:rgba(240,195,107,.16);color:#F0C36B;border:1px solid rgba(240,195,107,.4);font-size:.62rem;font-weight:900;letter-spacing:.02em}
+.topcta__t{font-family:var(--serif);font-size:1.08rem;font-weight:700;letter-spacing:-.03em;line-height:1.35;margin-top:7px;color:var(--ink)}
+.topcta__p{font-size:.76rem;color:var(--ink2);line-height:1.55;margin-top:4px}
+.topcta__p strong{color:var(--ink);font-weight:800}
+.topcta__btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:46px;margin-top:10px;border-radius:12px;background:var(--gold);color:var(--gold-ink);font-size:.86rem;font-weight:900;letter-spacing:-.01em;text-decoration:none}
+.topcta__btn svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.topcta__note{margin-top:6px;font-size:.62rem;color:var(--muted);line-height:1.5;text-align:center}
+
 </style>
 <!-- Mochi Lab analytics: Microsoft Clarity + Google Analytics 4 (GA4) -->
 <script type="text/javascript">
@@ -205,7 +217,8 @@ main{padding:14px 16px 24px}
       cta_location: location.pathname,
       from_param: window.mlGAFrom(),
       link_url: a.href,
-      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 100)
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 100),
+      cta_pos: a.getAttribute('data-cta-pos') || 'other'
     });
   }, true);
 })();
@@ -249,7 +262,7 @@ main{padding:14px 16px 24px}
       <span class="bonus__k">보너스 · 0원</span>
       <h3 class="bonus__t" id="bonusBudgetT">보너스: 2027 가계부 1개월 무료 (0원)</h3>
       <p class="bonus__p">2027 정미년 한 해 살림도 함께 챙기시겠어요? 2027 살림·육아 자동 가계부를 <strong>2027년 1월 한 달</strong> 동안 0원으로 써볼 수 있어요.</p>
-      <a class="bonus__btn" href="https://ctee.kr/item/store/125359" target="_blank" rel="noopener noreferrer" aria-label="2027 가계부 1개월 무료 (0원) — 카드 등록 없음, 새 창">2027 가계부 1개월 무료 (0원) 받기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="bonus__btn" href="https://ctee.kr/item/store/125359" data-cta-pos="bottom" target="_blank" rel="noopener noreferrer" aria-label="2027 가계부 1개월 무료 (0원) — 카드 등록 없음, 새 창">2027 가계부 1개월 무료 (0원) 받기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <p class="bonus__note">카드 등록 없음 · 0원 · 1월 한 달 무료</p>
       <p class="bonus__guide">월급날 새는 돈부터 막고 싶다면 → <a href="https://wognszja.tistory.com/10" target="_blank" rel="noopener noreferrer">월급날 누수 7곳 점검 가이드</a></p>
     </section>
@@ -515,7 +528,7 @@ function payModal(what){
   var title = what==='year' ? '2027년 2~12월 월별 월운' : what==='daewoon' ? '10년 단위 대운 전체 풀이' : what==='report' ? '2027 정미년 맞춤 사주 리포트 · 20p PDF' : '정식판에서 열리는 것';
   var lead = '1월 체험에서는 1월의 달운과 31일 타임라인까지 볼 수 있어요. 정식판 20p PDF에는 2027년 열두 달 월운, 재물·직업·애정·인간관계, 대운 전체, 개운법이 내 명식으로 담깁니다.';
   var what4 = what==='daewoon';
-  modal('<div class="modal__top"><div><span class="badge">'+LOCK_SVG+' 1월 체험에는 없는 부분</span><h3>'+title+'</h3></div><button class="x" type="button" data-close>✕</button></div>'+
+  modal('<div class="modal__top"><div><span class="badge">'+LOCK_SVG+' 정식판 20p PDF에 담긴 것</span><h3>'+title+'</h3></div><button class="x" type="button" data-close>✕</button></div>'+
     '<p class="lead">'+lead+'</p>'+
     '<ul class="what">'+ (what4? '' : '<li>2~12월 11개월 월운(달마다 간지·십신·해볼 일·살펴볼 것)</li>') +
     '<li>재물·직업·애정·인간관계 4개 분야 심층 풀이</li>'+
@@ -557,6 +570,14 @@ function render(a, name){
   // 2027 총운 십신
   var y = a.y2027;
   var html='';
+  // 0. 결과 상단 CTA — 1월 무료 체험권 0원 (125359)
+  html += '<section class="topcta" id="topCta" aria-labelledby="topCtaT">'+
+    '<div class="topcta__row"><span class="topcta__k">1월 전체 무료 열림 · 0원</span><span class="pill">회원가입 없음</span></div>'+
+    '<h3 class="topcta__t" id="topCtaT">1월 무료 체험권 0원</h3>'+
+    '<p class="topcta__p">2027 살림·육아 자동 가계부를 <strong>웹앱 · 엑셀 · 굿노트</strong> 중 편한 것으로 1월 한 달 동안 0원에 써볼 수 있어요.</p>'+
+    '<a class="topcta__btn" href="https://ctee.kr/item/store/125359" data-cta-pos="result_top" target="_blank" rel="noopener noreferrer" aria-label="1월 무료 체험권 0원 받기 — 웹앱·엑셀·굿노트, 회원가입 없음, 새 창">1월 무료 체험권 0원 받기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>'+
+    '<p class="topcta__note">웹앱 · 엑셀 · 굿노트 · 회원가입 없음 · 카드 등록 없음</p>'+
+    '</section>';
   // 1. HERO
   html += '<section class="card hero-card">'+
     '<div class="head"><div><span class="eyebrow">2027 정미년 · 1월 무료 체험 리포트</span><h2 class="h2">'+esc(nm)+'님의 2027년</h2></div><span class="pill pill--gold">1월 열림</span></div>'+
@@ -595,7 +616,7 @@ function render(a, name){
     '</section>';
 
   // 4. 2~12월 (잠금)
-  html += '<section class="card"><div class="head"><div><span class="eyebrow">2027년 열두 달</span><h3 class="h2">2~12월 월운</h3></div><span class="pill pill--lock">'+LOCK_SVG+' 11개월 잠김</span></div><div class="mgrid">';
+  html += '<section class="card"><div class="head"><div><span class="eyebrow">2027년 열두 달</span><h3 class="h2">이번 달 1월은 전체 무료 열림</h3></div><span class="pill pill--gold">2~12월 월운은 정식판</span></div><div class="mgrid">';
   for(var m=2; m<=12; m++){
     var mo=a.months[m-1];
     html += '<button type="button" class="mtile" data-pay="year"><b>'+m+'월 · '+esc(mo.ganjiKo)+'</b><span>'+esc(mo.sipsin)+'월</span><em>'+LOCK_SVG+' 풀이 보기</em></button>';
@@ -612,7 +633,7 @@ function render(a, name){
 
   // 6. CTA
   html += '<div class="upsell"><span class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v14a2 2 0 0 0 2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span><div><b>2027 정미년 맞춤 사주 리포트 · 20p PDF</b><span>열두 달 월운 + 재물·직업·애정 + 대운 + 개운법 · 9,900원</span></div><button type="button" data-pay="report">정식판 보기</button></div>';
-  html += '<section class="card"><div class="head"><div><span class="eyebrow">1월 체험 vs 정식판</span><h3 class="h2">잠금 범위</h3></div></div><ul class="what">'+
+  html += '<section class="card"><div class="head"><div><span class="eyebrow">1월 체험 vs 정식판</span><h3 class="h2">1월 전체 무료 열림 범위</h3></div></div><ul class="what">'+
     '<li>1월 월운과 31일 타임라인 <b>무료 열림</b></li>'+
     '<li class="lock">2~12월 월운 · 좋은 달·조심할 달 · 정식판</li>'+
     '<li class="lock">재물·직업·애정·대인관계 심층 풀이 · 정식판</li>'+
