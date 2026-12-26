@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 WINTER STAY · 겨울 숙소·입장권 7곳 제휴 링크 허브</title>
+<meta name="description" content="2026.12.26 확인 쿠팡트래블 제휴 링크 7개(숙박 5 · 입장권 2) 모음. 요금·재고는 링크의 예약 페이지에서 확인.">
+<meta name="robots" content="noindex">
+<!--
+  ============================================================
+  겨울 숙소·입장권 제휴 링크 허브 (모바일 퍼스트 · 단일 파일)
+  - 아직 라이브 배포하지 않은 미리보기 템플릿입니다.
+  - 2026-12-26 사장님이 보내 준 쿠팡 파트너스 링크 7건(식별·검증 완료)을 연결함.
+    매핑표: ../coupang_verified_links.md · 슬롯 설명: README_slots.md
+  - 제휴 링크 연결 방법: 아래 스크립트의 AFFILIATE_LINKS 객체에서
+    슬롯 id에 제휴 URL을 붙여넣으면
+      · 해당 버튼이 제휴 링크로 바뀌고 "제휴 링크" 배지가 붙고
+      · 상단 안내가 공정위 제휴 고지 문구로 자동 전환됩니다.
+  - 배포 시 이 index.html 과 assets/ 폴더(이미지 4장)만 함께 올리면 됩니다.
+  ============================================================
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0a1218; --ink-2:#0f1b24; --ink-3:#132430;
+    --cream:#f5efe4; --cream-70:rgba(245,239,228,.72); --cream-50:rgba(245,239,228,.52); --cream-30:rgba(245,239,228,.3);
+    --amber:#e2b673; --amber-deep:#b9873f; --paper:#f1ebde; --navy:#152430;
+    --line:rgba(245,239,228,.14); --line-strong:rgba(245,239,228,.24);
+    --sans:'Noto Sans KR','Noto Sans CJK KR',system-ui,-apple-system,'Apple SD Gothic Neo',sans-serif;
+    --serif:'Noto Serif KR','Noto Serif CJK KR',serif;
+    --display:'Cormorant Garamond',Georgia,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{background:#060d13}
+  body{font-family:var(--sans);color:var(--cream);background:
+      radial-gradient(120% 42% at 50% 0%, rgba(226,182,115,.10), transparent 62%),
+      linear-gradient(180deg,#070f16 0%, #0a1218 40%, #081118 100%);
+    min-height:100vh;line-height:1.45;word-break:keep-all;-webkit-font-smoothing:antialiased;
+    padding-bottom:calc(28px + env(safe-area-inset-bottom));}
+  a{color:inherit;text-decoration:none}
+  .hub{width:100%;max-width:540px;margin:0 auto;position:relative}
+  @media (min-width:640px){
+    .hub{margin:28px auto;border:1px solid var(--line);border-radius:26px;overflow:hidden;
+      box-shadow:0 30px 80px rgba(0,0,0,.55);background:#0a1218}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;height:340px;overflow:hidden}
+  .hero .bg{position:absolute;inset:0;background:
+      linear-gradient(180deg, rgba(6,12,18,.35) 0%, rgba(6,12,18,.08) 30%, rgba(6,12,18,.62) 68%, #0a1218 100%),
+      url('assets/cover.jpg') center 42%/cover no-repeat}
+  .hero .gi{position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay;pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .hero .txt{position:absolute;left:26px;right:26px;bottom:22px}
+  .hero .kicker{display:flex;align-items:center;gap:10px;font-family:'Jost',var(--sans);font-size:12.5px;font-weight:500;letter-spacing:.30em;color:var(--amber);margin-bottom:10px}
+  .hero .kicker i{display:inline-block;width:22px;height:1.5px;background:var(--amber)}
+  .hero h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.16;letter-spacing:-.02em;color:var(--cream);text-shadow:0 2px 24px rgba(0,0,0,.35)}
+  .hero .sub{margin-top:10px;font-size:13.5px;font-weight:300;letter-spacing:.01em;color:var(--cream-70)}
+
+  /* ---------- NOTICE (공정위 고지 자리) ---------- */
+  .notice{margin:0 20px;padding:13px 16px;border-radius:14px;font-size:12.5px;line-height:1.55;font-weight:300;letter-spacing:.005em}
+  .notice .n-affiliate{display:none;color:rgba(245,239,228,.86)}
+  .notice .n-affiliate b{font-weight:500;color:var(--cream)}
+  .notice .n-affiliate small{display:inline-block;margin-top:4px;font-size:11px;color:var(--cream-50);font-weight:300;line-height:1.5}
+  .notice .n-pending{display:block;color:var(--cream-70);border-left:2px solid var(--amber);padding-left:11px}
+  .notice .n-pending b{font-weight:500;color:var(--amber)}
+  .notice[data-state="pending"]{background:rgba(226,182,115,.07);border:1px dashed rgba(226,182,115,.36)}
+  .notice[data-state="live"]{background:rgba(245,239,228,.05);border:1px solid var(--line)}
+  .notice[data-state="live"] .n-affiliate{display:block}
+  .notice[data-state="live"] .n-pending{display:none}
+
+  /* ---------- SECTION ---------- */
+  .sec{padding:26px 20px 0}
+  .sec-head{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
+  .sec-head .no{font-family:var(--display);font-style:italic;font-weight:600;font-size:26px;line-height:1;color:var(--amber)}
+  .sec-head h2{font-family:var(--serif);font-weight:600;font-size:21px;letter-spacing:-.01em;color:var(--cream)}
+  .sec-head .en{margin-left:auto;font-family:'Jost',var(--sans);font-size:11px;font-weight:500;letter-spacing:.26em;color:var(--cream-50)}
+  .sec-note{font-size:12.5px;font-weight:300;color:var(--cream-50);margin:-6px 0 14px;line-height:1.55}
+
+  /* ---------- STAY / TICKET CARD ---------- */
+  .stay{display:block;position:relative;border-radius:22px;overflow:hidden;background:var(--ink-2);border:1px solid var(--line);
+    box-shadow:0 14px 34px rgba(0,0,0,.32);transition:transform .18s ease, border-color .18s ease}
+  .stay:active{transform:scale(.99)}
+  .stay + .stay{margin-top:16px}
+  .stay .top{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 0}
+  .stay .top .num{font-family:var(--display);font-style:italic;font-weight:600;font-size:30px;line-height:1;color:var(--amber)}
+  .stay .top .place{font-size:11.5px;font-weight:500;letter-spacing:.08em;color:var(--cream);background:rgba(8,15,22,.55);border:1px solid var(--line-strong);padding:5px 10px;border-radius:999px}
+  .stay .thumb{position:relative;height:188px;background-size:cover;background-position:center}
+  .stay .thumb::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg, rgba(6,12,18,.28) 0%, rgba(6,12,18,0) 34%, rgba(15,27,36,.55) 82%, var(--ink-2) 100%)}
+  .stay .thumb .num{position:absolute;left:16px;top:12px;z-index:2;font-family:var(--display);font-style:italic;font-weight:600;font-size:34px;line-height:1;color:var(--amber);text-shadow:0 2px 14px rgba(0,0,0,.45)}
+  .stay .thumb .place{position:absolute;right:14px;top:14px;z-index:2;font-size:11.5px;font-weight:500;letter-spacing:.08em;color:var(--cream);background:rgba(8,15,22,.55);border:1px solid var(--line-strong);padding:5px 10px;border-radius:999px;backdrop-filter:blur(6px)}
+  .stay .body{padding:10px 18px 18px}
+  .stay .eyebrow{font-family:'Jost',var(--sans);font-size:11.5px;font-weight:500;letter-spacing:.20em;color:var(--amber);margin-bottom:4px}
+  .stay h3{font-family:var(--serif);font-weight:600;font-size:26px;line-height:1.2;letter-spacing:-.02em;color:var(--cream)}
+  .stay .pkg{margin-top:4px;font-size:14px;font-weight:400;color:rgba(245,239,228,.84);letter-spacing:-.005em}
+  .stay .pkg b{font-weight:500;color:var(--cream)}
+  .stay .prow{display:flex;align-items:baseline;gap:10px;margin-top:12px;flex-wrap:wrap}
+  .stay .pr{font-family:var(--display);font-weight:600;font-size:40px;line-height:.95;letter-spacing:-.01em;color:var(--amber)}
+  .stay .pr .won{font-family:var(--serif);font-weight:500;font-size:.52em;position:relative;top:-.12em;margin-right:1px}
+  .stay .pr .wave{font-family:var(--display);font-weight:500;font-size:.62em;position:relative;top:-.2em;margin-left:1px}
+  .stay .pr.sm{font-size:29px}
+  .stay .pnote{font-size:11.5px;font-weight:300;color:var(--cream-70);line-height:1.45}
+  .stay .peak{margin-top:4px;font-size:12px;font-weight:300;color:var(--cream-70)}
+  .stay .peak b{font-family:'Jost',var(--sans);font-weight:500;color:var(--cream)}
+  .stay .perks{list-style:none;margin-top:12px;border-top:1px solid var(--line);padding-top:4px}
+  .stay .perks li{display:flex;gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px solid rgba(245,239,228,.08);font-size:13.5px;font-weight:400;color:var(--cream);letter-spacing:-.005em}
+  .stay .perks li:last-child{border-bottom:none}
+  .stay .perks .no{flex:0 0 18px;font-family:'Jost',var(--sans);font-size:10.5px;font-weight:500;letter-spacing:.1em;color:var(--amber);opacity:.9}
+  .stay .perks .d{color:var(--cream-50);font-weight:300;font-size:11.5px;margin-left:6px}
+  .stay .meta{margin-top:10px;font-family:'Jost',var(--sans);font-size:11.5px;font-weight:400;letter-spacing:.04em;color:var(--cream-70);line-height:1.7;display:flex;flex-direction:column;gap:1px}
+  .stay .meta span{color:var(--amber);letter-spacing:.14em;margin-right:5px}
+  .stay .warn{margin-top:6px;font-size:11px;font-weight:300;color:var(--cream-50);line-height:1.5}
+  .stay .go{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding:13px 16px;border-radius:13px;
+    background:var(--amber);color:#1a1206;font-size:14.5px;font-weight:700;letter-spacing:-.01em}
+  .stay .go .arrow{font-family:'Jost',var(--sans);font-size:17px;font-weight:500;line-height:1}
+  .stay .tag{display:inline-flex;align-items:center;gap:5px;margin-top:9px;font-size:10.5px;font-weight:500;letter-spacing:.06em;color:var(--cream-50)}
+  .stay .tag::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--cream-30)}
+  .stay.is-affiliate .tag{color:var(--amber)}
+  .stay.is-affiliate .tag::before{background:var(--amber)}
+
+  /* ---------- ROW CARDS (공식 페이지 · 준비템 · eSIM) ---------- */
+  .rows{border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.022);overflow:hidden}
+  .row{display:flex;align-items:center;gap:12px;padding:13px 14px;border-bottom:1px solid rgba(245,239,228,.08);min-height:56px}
+  .row:last-child{border-bottom:none}
+  .row .ic{flex:0 0 36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(226,182,115,.10);border:1px solid rgba(226,182,115,.34)}
+  .row .ic svg{width:17px;height:17px;stroke:var(--amber);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .row .t{flex:1;font-size:14px;font-weight:400;color:var(--cream);letter-spacing:-.005em;line-height:1.35}
+  .row .t small{display:block;font-size:11px;font-weight:300;color:var(--cream-50);margin-top:2px}
+  .row .badge{flex:0 0 auto;font-size:10.5px;font-weight:500;letter-spacing:.05em;padding:5px 9px;border-radius:999px;border:1px solid var(--line-strong);color:var(--cream-50)}
+  .row .badge.off{color:var(--amber);border-color:rgba(226,182,115,.45);background:rgba(226,182,115,.08)}
+  .row .badge.on{color:#1a1206;background:var(--amber);border-color:var(--amber)}
+  a.row:not(.is-off):active{background:rgba(245,239,228,.05)}
+  .row.is-off{opacity:.82}
+
+  /* ---------- FOOTER ---------- */
+  .foot{padding:30px 20px 6px;text-align:center}
+  .foot .orn{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:12px}
+  .foot .orn span{height:1px;width:54px;background:rgba(245,239,228,.2)}
+  .foot .orn b{font-family:var(--display);font-style:italic;font-weight:500;font-size:17px;color:var(--amber);letter-spacing:.03em}
+  .foot .l1{font-family:var(--serif);font-weight:500;font-size:15px;color:var(--cream);letter-spacing:-.01em}
+  .foot .l2{margin-top:6px;font-size:11.5px;font-weight:300;color:var(--cream-50);line-height:1.6}
+  .foot .disc{margin-top:14px;font-size:10.5px;font-weight:300;color:rgba(245,239,228,.4);line-height:1.6}
+</style>
+</head>
+<body>
+<main class="hub">
+
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <div class="bg"></div>
+    <div class="gi"></div>
+    <div class="txt">
+      <div class="kicker"><i></i>2027 WINTER STAY</div>
+      <h1>겨울 숙소·입장권<br>7곳 모음</h1>
+      <p class="sub">쏠비치 진도 · 금호화순스파 · 한화 거제 · 휘닉스 평창 · 금호 설악 · 스플라스 리솜 · 설악워터피아</p>
+    </div>
+  </header>
+
+  <!-- ============ 공정위 고지 자리 (제휴 링크 연결 시 자동 전환) ============ -->
+  <section class="notice" id="disclosure" data-state="live" aria-live="polite">
+    <p class="n-affiliate"><b>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</b><small>※ 링크를 통한 예약·구매 시 운영자가 수수료를 받으며, 이용 가격은 각 예약 페이지 기준입니다.</small></p>
+    <p class="n-pending"><b>미리보기</b> · 제휴 링크가 연결되면 이 자리에 공정위 제휴 고지 문구가 표시됩니다.</p>
+  </section>
+
+  <!-- ================= STAY 5 ================= -->
+  <section class="sec">
+    <div class="sec-head"><span class="no">01</span><h2>겨울 숙소 5곳</h2><span class="en">STAY</span></div>
+    <p class="sec-note">2026.12.26 쿠팡트래블 상품 페이지 확인 기준 · 요금·객실은 날짜에 따라 달라지며 링크에서 확인.</p>
+
+    <!-- 01 쏠비치 진도 (원본 링크 3) -->
+    <a class="stay is-affiliate" href="https://link.coupang.com/a/jNwZckuj7s" target="_blank" rel="noopener noreferrer sponsored"
+       data-affiliate-slot="stay-jindo" data-link-no="3">
+      <div class="top"><span class="num">01</span><span class="place">전남 진도</span></div>
+      <div class="body">
+        <div class="eyebrow">SOLBEACH JINDO</div>
+        <h3>쏠비치 진도 호텔&amp;리조트</h3>
+        <p class="pkg"><b>소노호텔&amp;리조트</b> · 숙박</p>
+        <div class="meta">
+          <div><span>주소</span>전라남도 진도군 의신면 송군길 30-40</div>
+          <div><span>안내</span>입실 15:00~22:00 · 퇴실 11:00 · 평점 5.0 (15)</div>
+        </div>
+        <div class="warn">※ 요금·객실은 날짜에 따라 달라집니다. 링크에서 날짜를 선택해 확인하세요.</div>
+        <div class="go"><span>쿠팡트래블에서 날짜별 요금 보기</span><span class="arrow">→</span></div>
+        <div class="tag" data-slot-tag>제휴 링크 · 링크를 통한 예약 시 수수료 발생</div>
+      </div>
+    </a>
+
+    <!-- 02 금호화순스파 리조트 (원본 링크 2) -->
+    <a class="stay is-affiliate" href="https://link.coupang.com/a/jNwVVmAcHQ" target="_blank" rel="noopener noreferrer sponsored"
+       data-affiliate-slot="stay-hwasun" data-link-no="2">
+      <div class="top"><span class="num">02</span><span class="place">전남 화순</span></div>
+      <div class="body">
+        <div class="eyebrow">KUMHO HWASUN SPA RESORT</div>
+        <h3>금호화순스파 리조트</h3>
+        <p class="pkg"><b>[본사직영]</b> · 4계절 온천수 워터파크 보유</p>
+        <div class="meta">
+          <div><span>주소</span>전라남도 화순군 북면 옥리길 14-7</div>
+          <div><span>안내</span>즉시예약 · 평점 4.5 (247)</div>
+        </div>
+        <div class="warn">※ 요금·객실은 날짜에 따라 달라집니다. 링크에서 날짜를 선택해 확인하세요.</div>
+        <div class="go"><span>쿠팡트래블에서 날짜별 요금 보기</span><span class="arrow">→</span></div>
+        <div class="tag" data-slot-tag>제휴 링크 · 링크를 통한 예약 시 수수료 발생</div>
+      </div>
+    </a>
+
+    <!-- 03 한화리조트 거제 벨버디어 (원본 링크 4) -->
+    <a class="stay is-affiliate" href="https://link.coupang.com/a/jNw2q6QRsO" target="_blank" rel="noopener noreferrer sponsored"
+       data-affiliate-slot="stay-geoje" data-link-no="4">
+      <div class="top"><span class="num">03</span><span class="place">경남 거제</span></div>
+      <div class="body">
+        <div class="eyebrow">HANWHA RESORT GEOJE BELVEDERE</div>
+        <h3>한화리조트 거제 벨버디어</h3>
+        <p class="pkg"><b>리조트</b> · 4성급</p>
+        <div class="meta">
+          <div><span>주소</span>거제북로 2501-40</div>
+          <div><span>안내</span>즉시예약 · 평점 5.0 (36)</div>
+        </div>
+        <div class="warn">※ 요금·객실은 날짜에 따라 달라집니다. 링크에서 날짜를 선택해 확인하세요.</div>
+        <div class="go"><span>쿠팡트래블에서 날짜별 요금 보기</span><span class="arrow">→</span></div>
+        <div class="tag" data-slot-tag>제휴 링크 · 링크를 통한 예약 시 수수료 발생</div>
+      </div>
+    </a>
+
+    <!-- 04 휘닉스 리조트 평창 (원본 링크 5) -->
+    <a class="stay is-affiliate" href="https://link.coupang.com/a/jNxphiBsJ2" target="_blank" rel="noopener noreferrer sponsored"
+       data-affiliate-slot="stay-pyeongchang" data-link-no="5">
+      <div class="top"><span class="num">04</span><span class="place">강원 평창</span></div>
+      <div class="body">
+        <div class="eyebrow">PHOENIX RESORT PYEONGCHANG</div>
+        <h3>휘닉스 리조트 평창</h3>
+        <p class="pkg"><b>호텔·리조트</b> · 휘닉스평창 블루캐니언 인근</p>
+        <div class="meta">
+          <div><span>주소</span>강원 평창군 봉평면 태기로 174</div>
+          <div><span>안내</span>숙박 · 쿠팡트래블</div>
+        </div>
+        <div class="warn">※ 요금·객실은 날짜에 따라 달라집니다. 링크에서 날짜를 선택해 확인하세요.</div>
+        <div class="go"><span>쿠팡트래블에서 날짜별 요금 보기</span><span class="arrow">→</span></div>
+        <div class="tag" data-slot-tag>제휴 링크 · 링크를 통한 예약 시 수수료 발생</div>
+      </div>
+    </a>
+
+    <!-- 05 금호리조트 설악 (원본 링크 6) -->
+    <a class="stay is-affiliate" href="https://link.coupang.com/a/jNxvrkQgG4" target="_blank" rel="noopener noreferrer sponsored"
+       data-affiliate-slot="stay-seorak" data-link-no="6">
+      <div class="top"><span class="num">05</span><span class="place">강원 속초</span></div>
+      <div class="body">
+        <div class="eyebrow">KUMHO RESORT SEORAK</div>
+        <h3>금호리조트 설악</h3>
+        <p class="pkg"><b>리조트</b> · 척산온천장 인근</p>
+        <div class="meta">
+          <div><span>주소</span>강원도 속초시 사당골길 43</div>
+          <div><span>안내</span>즉시예약 · 평점 4.5 (62)</div>
+        </div>
+        <div class="warn">※ 체크인 날짜 확인 후 구매 · 사우나 매주 화요일 휴장</div>
+        <div class="go"><span>쿠팡트래블에서 날짜별 요금 보기</span><span class="arrow">→</span></div>
+        <div class="tag" data-slot-tag>제휴 링크 · 링크를 통한 예약 시 수수료 발생</div>
+      </div>
+    </a>
+  </section>
+
+  <!-- ================= TICKET 2 ================= -->
+  <section class="sec">
+    <div class="sec-head"><span class="no">02</span><h2>워터파크·온천 입장권 2종</h2><span class="en">TICKET</span></div>
+    <p class="sec-note">2026.12.26 쿠팡트래블 상품 페이지의 대표 옵션 기준 · 날짜·권종(소인/대인 등)에 따라 금액이 다릅니다.</p>
+
+    <!-- 06 스플라스 리솜 온천 워터파크 (원본 링크 1) -->
+    <a class="stay is-affiliate" href="https://link.coupang.com/a/jNwQXCcsFN" target="_blank" rel="noopener noreferrer sponsored"
+       data-affiliate-slot="ticket-splas" data-link-no="1">
+      <div class="top"><span class="num">06</span><span class="place">충남 예산</span></div>
+      <div class="body">
+        <div class="eyebrow">SPLAS RESOM · DEOKSAN</div>
+        <h3>스플라스 리솜 온천 워터파크</h3>
+        <p class="pkg"><b>테마파크 · 온천 워터파크</b> · ~2027.02.28</p>
+        <div class="prow"><span class="pr"><span class="won">₩</span>28,100</span><span class="pnote">대표 옵션 [B].소인 이용권 기준<br>정가 40,000원 · 30% 할인 표시</span></div>
+        <div class="meta">
+          <div><span>주소</span>충청남도 예산군 덕산면 온천단지3로 45-7</div>
+          <div><span>안내</span>바로사용 · QR/바코드 · 구매 후 자동 예약 · 미사용 100% 환불</div>
+          <div><span>평점</span>5.0 (85)</div>
+        </div>
+        <div class="warn">※ 날짜·권종에 따라 금액이 다릅니다. 링크에서 확인하세요.</div>
+        <div class="go"><span>쿠팡트래블에서 날짜별 금액 보기</span><span class="arrow">→</span></div>
+        <div class="tag" data-slot-tag>제휴 링크 · 링크를 통한 예약 시 수수료 발생</div>
+      </div>
+    </a>
+
+    <!-- 07 설악워터피아 실버시즌 이용권 (원본 링크 7) -->
+    <a class="stay is-affiliate" href="https://link.coupang.com/a/jNxFxFhEsu" target="_blank" rel="noopener noreferrer sponsored"
+       data-affiliate-slot="ticket-waterpia" data-link-no="7">
+      <div class="top"><span class="num">07</span><span class="place">강원 속초</span></div>
+      <div class="body">
+        <div class="eyebrow">SEORAK WATERPIA</div>
+        <h3>설악워터피아 실버시즌 이용권</h3>
+        <p class="pkg"><b>한화리조트 설악 워터피아</b> · 2026.12.11~2027.03.07</p>
+        <div class="prow"><span class="pr"><span class="won">₩</span>22,000</span><span class="pnote">대표 옵션 실버시즌 나이트스파 소인권(NB389668) 기준<br>정가 36,000원 · 39% 할인 표시</span></div>
+        <div class="meta">
+          <div><span>주소</span>강원특별자치도 속초시 미시령로2983번길 88</div>
+          <div><span>안내</span>바로사용 · QR/바코드 · 취소는 업체 규정에 따름</div>
+          <div><span>평점</span>4.5 (122)</div>
+        </div>
+        <div class="warn">※ 날짜·권종에 따라 금액이 다릅니다. 링크에서 확인하세요.</div>
+        <div class="go"><span>쿠팡트래블에서 날짜별 금액 보기</span><span class="arrow">→</span></div>
+        <div class="tag" data-slot-tag>제휴 링크 · 링크를 통한 예약 시 수수료 발생</div>
+      </div>
+    </a>
+  </section>
+
+  <!-- ================= 공식 페이지 (제휴 링크 아님) ================= -->
+  <section class="sec">
+    <div class="sec-head"><span class="no">03</span><h2>참고 · 제휴 링크 없는 공식 페이지</h2><span class="en">OFFICIAL</span></div>
+    <p class="sec-note">이번에 받은 쿠팡 파트너스 링크 7건에 없는 2곳입니다. 제휴 링크가 아니라 각 숙소 공식 페이지로 연결됩니다.</p>
+    <div class="rows">
+      <a class="row" href="https://www.sonohotelsresorts.com/reserve/newAndHot/dtl?salesNo=294991" target="_blank" rel="noopener noreferrer">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6"/></svg></span>
+        <span class="t">소노벨 청송 — [새해엔 소노] 객실 1박 + 솔샘온천 2인<small>공식 페이지 · 제휴 링크 아님</small></span>
+        <span class="badge">공식 페이지</span>
+      </a>
+      <a class="row" href="https://www.lakaisandpine.co.kr/package_detail?id=115" target="_blank" rel="noopener noreferrer">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6"/></svg></span>
+        <span class="t">라카이 샌드파인 — The Lani Pool &amp; Sauna 패키지<small>공식 페이지 · 제휴 링크 아님</small></span>
+        <span class="badge">공식 페이지</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ================= 겨울 여행 준비템 (쿠파스 · 연결 예정) ================= -->
+  <section class="sec">
+    <div class="sec-head"><span class="no">04</span><h2>떠나기 전 1분 준비</h2><span class="en">WINTER GEAR</span></div>
+    <p class="sec-note">겨울 여행 준비템 · 쿠팡 파트너스 슬롯 (링크 연결 예정 · 가격은 링크에서 확인)</p>
+    <div class="rows">
+      <a class="row is-off" href="#" data-affiliate-slot="gear-compression-bag" data-placeholder="true" aria-disabled="true">
+        <span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M9 12h6M9 16h6"/></svg></span>
+        <span class="t">캐리어 짐 부피 줄이는 압축팩<small>겨울 여행 준비템 · 쿠팡 파트너스</small></span>
+        <span class="badge">연결 예정</span>
+      </a>
+      <a class="row is-off" href="#" data-affiliate-slot="gear-foldable-bag" data-placeholder="true" aria-disabled="true">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M5 9h14l-1.5 10.5a2 2 0 0 1-2 1.5h-7a2 2 0 0 1-2-1.5L5 9z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/></svg></span>
+        <span class="t">캐리어 무게 초과 대비, 접이식 보스턴백<small>겨울 여행 준비템 · 쿠팡 파트너스</small></span>
+        <span class="badge">연결 예정</span>
+      </a>
+      <a class="row is-off" href="#" data-affiliate-slot="gear-multi-adapter" data-placeholder="true" aria-disabled="true">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v4a6 6 0 0 1-12 0V8zM12 18v3"/></svg></span>
+        <span class="t">일본·동남아 콘센트, 멀티어댑터<small>겨울 여행 준비템 · 쿠팡 파트너스</small></span>
+        <span class="badge">연결 예정</span>
+      </a>
+      <a class="row is-off" href="#" data-affiliate-slot="gear-dry-pouch" data-placeholder="true" aria-disabled="true">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M6 8h12l1 11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2M9 13c1 1 2 1.5 3 1.5s2-.5 3-1.5"/></svg></span>
+        <span class="t">젖은 짐 분리, 방수 파우치<small>겨울 여행 준비템 · 쿠팡 파트너스</small></span>
+        <span class="badge">연결 예정</span>
+      </a>
+      <a class="row is-off" href="#" data-affiliate-slot="gear-warm-kit" data-placeholder="true" aria-disabled="true">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M8 21V10a4 4 0 0 1 8 0v11M5 21h14M8 14h8"/></svg></span>
+        <span class="t">겨울 여행 목·귀 보온템<small>겨울 여행 준비템 · 쿠팡 파트너스</small></span>
+        <span class="badge">연결 예정</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ================= 해외 eSIM (연결 예정) ================= -->
+  <section class="sec">
+    <div class="sec-head"><span class="no">05</span><h2>해외 갈 때</h2><span class="en">eSIM &middot; USIM</span></div>
+    <p class="sec-note">유심사 슬롯 (링크 연결 예정 · 요금은 링크에서 확인)</p>
+    <div class="rows">
+      <a class="row is-off" href="#" data-affiliate-slot="esim-japan" data-placeholder="true" aria-disabled="true">
+        <span class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 17.5h2"/></svg></span>
+        <span class="t">출국 전 1분 세팅, 일본 eSIM<small>유심사 · 제휴 링크</small></span>
+        <span class="badge">연결 예정</span>
+      </a>
+      <a class="row is-off" href="#" data-affiliate-slot="esim-compare" data-placeholder="true" aria-disabled="true">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg></span>
+        <span class="t">유심·eSIM 요금 비교<small>유심사 · 제휴 링크</small></span>
+        <span class="badge">연결 예정</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="foot">
+    <div class="orn"><span></span><b>2027 Winter Stay</b><span></span></div>
+    <div class="l1">저장해 두면 주말마다 새 숙소로 바뀝니다</div>
+    <div class="l2">문의: DM</div>
+    <div class="disc">2026.12.26 쿠팡트래블 상품 페이지 확인 기준 · 요금·재고는 변경될 수 있음<br>AI 연출 무드 이미지 포함 (실제 호텔 사진 아님)</div>
+  </footer>
+
+</main>
+
+<script>
+/* =====================================================================
+   ▼▼ 제휴 링크 붙여넣는 곳 — 빈 문자열('')이면 공식 페이지/연결 예정 상태 유지 ▼▼
+   슬롯 id에 제휴 URL을 넣고 저장하면 아래가 자동으로 바뀝니다.
+     · 해당 버튼 href = 제휴 URL, rel에 sponsored 추가, "제휴 링크" 배지 표시
+     · 상단 안내가 공정위 제휴 고지 문구로 전환
+   ※ 2026-12-26 사장님 제공 쿠팡 파트너스 링크 7건(식별 완료) 연결 · 매핑표는 ../coupang_verified_links.md
+   ===================================================================== */
+const AFFILIATE_LINKS = {
+  'ticket-splas': 'https://link.coupang.com/a/jNwQXCcsFN',      // 원본 #1 스플라스 리솜 온천 워터파크 (티켓)
+  'stay-hwasun': 'https://link.coupang.com/a/jNwVVmAcHQ',        // 원본 #2 금호화순스파 리조트 (숙박)
+  'stay-jindo': 'https://link.coupang.com/a/jNwZckuj7s',         // 원본 #3 쏠비치 진도 호텔&리조트 (숙박)
+  'stay-geoje': 'https://link.coupang.com/a/jNw2q6QRsO',         // 원본 #4 한화리조트 거제 벨버디어 (숙박)
+  'stay-pyeongchang': 'https://link.coupang.com/a/jNxphiBsJ2',   // 원본 #5 휘닉스 리조트 평창 (숙박)
+  'stay-seorak': 'https://link.coupang.com/a/jNxvrkQgG4',        // 원본 #6 금호리조트 설악 (숙박)
+  'ticket-waterpia': 'https://link.coupang.com/a/jNxFxFhEsu',    // 원본 #7 설악워터피아 실버시즌 이용권 (티켓)
+  'gear-compression-bag': '',  // 압축팩 (쿠팡 파트너스) — 링크 미확인
+  'gear-foldable-bag': '',     // 접이식 보스턴백 (쿠팡 파트너스) — 링크 미확인
+  'gear-multi-adapter': '',    // 멀티어댑터 (쿠팡 파트너스) — 링크 미확인
+  'gear-dry-pouch': '',        // 방수 파우치 (쿠팡 파트너스) — 링크 미확인
+  'gear-warm-kit': '',         // 목·귀 보온템 (쿠팡 파트너스) — 링크 미확인
+  'esim-japan': '',            // 일본 eSIM (유심사) — 링크 미확인
+  'esim-compare': ''           // 유심/eSIM 비교 (유심사) — 링크 미확인
+};
+
+(function () {
+  const links = AFFILIATE_LINKS;
+  let anyLive = false;
+
+  document.querySelectorAll('[data-affiliate-slot]').forEach((el) => {
+    const slot = el.getAttribute('data-affiliate-slot');
+    const url = (links[slot] || '').trim();
+    const official = el.getAttribute('data-official-url');
+    const isPlaceholder = el.getAttribute('data-placeholder') === 'true';
+    const tag = el.querySelector('[data-slot-tag]');
+    const badge = el.querySelector('.badge');
+
+    if (url) {
+      anyLive = true;
+      el.setAttribute('href', url);
+      el.setAttribute('target', '_blank');
+      el.setAttribute('rel', 'noopener noreferrer sponsored');
+      el.classList.add('is-affiliate');
+      el.classList.remove('is-off');
+      el.removeAttribute('aria-disabled');
+      if (tag) tag.textContent = '제휴 링크 · 링크를 통한 예약 시 수수료 발생';
+      if (badge) { badge.textContent = '제휴 링크'; badge.classList.remove('off'); badge.classList.add('on'); }
+    } else if (isPlaceholder) {
+      // 아직 링크 없음 → 이동 막고 안내
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (badge) {
+          const t0 = badge.textContent;
+          badge.textContent = '준비 중';
+          setTimeout(() => { badge.textContent = t0; }, 1200);
+        }
+      });
+    } else if (official) {
+      el.setAttribute('href', official);
+    }
+  });
+
+  const notice = document.getElementById('disclosure');
+  if (notice) notice.setAttribute('data-state', anyLive ? 'live' : 'pending');
+})();
+</script>
+</body>
+</html>
