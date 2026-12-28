@@ -402,6 +402,23 @@ ul,ol{padding:0;list-style:none}
   .guidegrid{grid-template-columns:1fr}
 }
 
+/* ── moving stickers: 움직이는 스티커 무료 3컷 체험 (0원) (2026-12-28) ── */
+.mstk{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mstkcard{display:flex;flex-direction:column;border:1px solid var(--ink);border-radius:14px;background:#fff;overflow:hidden;min-width:0}
+.mstkcard__img{aspect-ratio:4/3;background:var(--bg2);border-bottom:1px solid var(--ink);overflow:hidden}
+.mstkcard__img img{width:100%;height:100%;object-fit:cover;display:block}
+.mstkcard__b{display:flex;flex-direction:column;gap:8px;padding:20px;flex:1}
+.mstkcard__k{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--accent);font-weight:600}
+.mstkcard__b .h3{font-size:19px}
+.mstkcard__b p{font-size:13.5px;color:var(--ink2);line-height:1.6}
+.mstkcard__acts{display:flex;flex-direction:column;gap:8px;margin-top:auto;padding-top:10px}
+.mstkcard__acts .btn{width:100%}
+.mstkcard__acts .textlink{font-size:13px;align-self:flex-start}
+.mstknote{margin-top:14px;font-size:12px;color:var(--muted);line-height:1.6}
+@media (max-width:960px){
+  .mstk{grid-template-columns:1fr}
+}
+
 </style>
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jeong-cl-wq.github.io/">
@@ -452,6 +469,7 @@ ul,ol{padding:0;list-style:none}
     window.mlGAEvent('click_ctee_cta', {
       item_id: m[1],
       cta_location: location.pathname,
+      cta_pos: a.getAttribute('data-cta-pos') || 'other',
       from_param: window.mlGAFrom(),
       link_url: a.href,
       link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 100)
@@ -796,12 +814,64 @@ ul,ol{padding:0;list-style:none}
   </div>
 </section>
 
+<!-- ═══ MOVING STICKERS — 무료 3컷 체험 (0원) (2026-12-28) ═══ -->
+<section class="sec" id="moving-stickers">
+  <div class="wrap">
+    <div class="sec__head">
+      <div>
+        <p class="eyebrow"><b>03</b> · MOVING STICKERS — FREE 3 CUTS</p>
+        <h2 class="h2" style="margin-top:14px">움직이는 스티커 무료 3컷 체험 (0원)</h2>
+      </div>
+      <p class="lead">카톡·단톡방에 바로 보내는 160ms 투명 GIF. 아기양·짠짠·보리 세 캐릭터의 움직이는 3컷을 크티에서 0원으로 받아 보세요. 마음에 들면 12컷 본판(2,900원)으로 이어집니다.</p>
+    </div>
+    <div class="mstk">
+      <article class="mstkcard">
+        <div class="mstkcard__img"><img src="https://cdn.ctee.kr/publish/item_thumb/1273325/thumbnail/variants/w800-76323218-26ff-4e9c-9881-5ddf5734f62e.jpg" width="800" height="600" loading="lazy" alt="2027 새해 인사 한복 아기양 움직이는 스티커 3컷 미리보기"></div>
+        <div class="mstkcard__b">
+          <p class="mstkcard__k">MOVING 01 · 아기양</p>
+          <h3 class="h3">2027 새해 인사 아기양</h3>
+          <p>새해 복 많이 · 2027 대박 · 화이팅 — 160ms 투명 GIF 3컷 (540×540 + 카톡용 360×360)</p>
+          <div class="mstkcard__acts">
+            <a class="btn btn--ink btn--sm" href="https://ctee.kr/item/store/135911?from=home_sticker" data-cta-pos="home_sticker" target="_blank" rel="noopener">무료 3컷 받기 (0원) ↗</a>
+            <a class="textlink" href="https://ctee.kr/item/store/144166?from=home_sticker" data-cta-pos="home_sticker" target="_blank" rel="noopener">12컷 본판 2,900원 ↗</a>
+          </div>
+        </div>
+      </article>
+      <article class="mstkcard">
+        <div class="mstkcard__img"><img src="https://cdn.ctee.kr/publish/item_thumb/1273325/thumbnail/variants/w800-0fdd01da-f77b-4e04-9d1e-ab28ec3f07fc.jpg" width="800" height="600" loading="lazy" alt="짠돌이 햄스터 짠짠 움직이는 스티커 3컷 미리보기"></div>
+        <div class="mstkcard__b">
+          <p class="mstkcard__k">MOVING 02 · 짠짠</p>
+          <h3 class="h3">짠돌이 햄스터 짠짠</h3>
+          <p>월급날 · 연말정산 · 적금 — 160ms 투명 GIF 3컷 (540×540 + 카톡용 360×360)</p>
+          <div class="mstkcard__acts">
+            <a class="btn btn--ink btn--sm" href="https://ctee.kr/item/store/144222?from=home_sticker" data-cta-pos="home_sticker" target="_blank" rel="noopener">무료 3컷 받기 (0원) ↗</a>
+            <a class="textlink" href="https://ctee.kr/item/store/144192?from=home_sticker" data-cta-pos="home_sticker" target="_blank" rel="noopener">12컷 본판 2,900원 ↗</a>
+          </div>
+        </div>
+      </article>
+      <article class="mstkcard">
+        <div class="mstkcard__img"><img src="https://cdn.ctee.kr/publish/item_thumb/1273325/thumbnail/variants/w800-bc4e0d5b-244a-48af-ab3a-8e0ed0920eba.jpg" width="800" height="600" loading="lazy" alt="멍충미 시바견 보리 움직이는 스티커 3컷 미리보기"></div>
+        <div class="mstkcard__b">
+          <p class="mstkcard__k">MOVING 03 · 보리</p>
+          <h3 class="h3">멍충미 시바견 보리</h3>
+          <p>녹아내림 · 간식주세요 · 왜불렀개 — 160ms 투명 GIF 3컷 (540×540 + 카톡용 360×360)</p>
+          <div class="mstkcard__acts">
+            <a class="btn btn--ink btn--sm" href="https://ctee.kr/item/store/144271?from=home_sticker" data-cta-pos="home_sticker" target="_blank" rel="noopener">무료 3컷 받기 (0원) ↗</a>
+            <a class="textlink" href="https://ctee.kr/item/store/144204?from=home_sticker" data-cta-pos="home_sticker" target="_blank" rel="noopener">12컷 본판 2,900원 ↗</a>
+          </div>
+        </div>
+      </article>
+    </div>
+    <p class="mstknote">카카오톡 공식 이모티콘 아님 · 일반 GIF 스티커</p>
+  </div>
+</section>
+
 <!-- ═══ STICKERS ═══ -->
 <section class="sec" id="stickers">
   <div class="wrap">
     <div class="sec__head">
       <div>
-        <p class="eyebrow"><b>03</b> · STICKERS</p>
+        <p class="eyebrow"><b>04</b> · STICKERS</p>
         <h2 class="h2" style="margin-top:14px">리디자인 스티커 3팩 · 53종</h2>
       </div>
       <p class="lead">포즈 반복이 아니라 ‘쓸 상황’과 ‘하고 싶은 말’이 분명한 리액션으로 다시 만들었습니다. 직장인·육아·다꾸 세 가지 상황에 맞춘 캐릭터.</p>
@@ -845,7 +915,7 @@ ul,ol{padding:0;list-style:none}
   <div class="wrap">
     <div class="sec__head">
       <div>
-        <p class="eyebrow"><b>04</b> · FREE PLAYGROUND</p>
+        <p class="eyebrow"><b>05</b> · FREE PLAYGROUND</p>
         <h2 class="h2" style="margin-top:14px">무료 놀이터 — 로그인·결제 없이<br>바로 노는 네 가지.</h2>
       </div>
       <p class="lead">앱을 찾기 전에 잠깐 쉬어 가는 곳입니다. 오늘의 타로 한 장, 로또 행운 번호, 비행기 게임, 무료 사주를 0원으로 즐기고 결과를 카톡방에 나눠 보세요.</p>
@@ -889,7 +959,7 @@ ul,ol{padding:0;list-style:none}
   <div class="wrap">
     <div class="sec__head">
       <div>
-        <p class="eyebrow"><b>05</b> · FIELD GUIDE</p>
+        <p class="eyebrow"><b>06</b> · FIELD GUIDE</p>
         <h2 class="h2" style="margin-top:14px">실전 가이드 — 오늘 바로 쓰는 점검표 2편</h2>
       </div>
       <p class="lead">티스토리에 발행한 실전 글입니다. 점검표·장부표를 복사해 오늘 바로 쓰고, 이어서 무료 도구로 확인해 보세요.</p>
@@ -914,7 +984,7 @@ ul,ol{padding:0;list-style:none}
 <!-- ═══ ORDER ═══ -->
 <section class="sec order" id="order">
   <div class="wrap">
-    <p class="eyebrow"><b>06</b> · ORDER &amp; STUDIO</p>
+    <p class="eyebrow"><b>07</b> · ORDER &amp; STUDIO</p>
     <h2 class="h2" style="margin-top:14px">홈페이지·디자인이 필요할 때,<br>메일 한 통으로 시작합니다.</h2>
     <p class="lead" style="margin-top:16px;max-width:640px">상품 소개·디지털 상품 판매·가게 홍보를 위한 원페이지 홈페이지와 굿노트·엑셀 템플릿, 로고·스티커 시안을 주문받아 제작합니다.</p>
     <div class="order__grid">
@@ -960,7 +1030,7 @@ ul,ol{padding:0;list-style:none}
   <div class="wrap">
     <div class="sec__head">
       <div>
-        <p class="eyebrow"><b>07</b> · FAQ</p>
+        <p class="eyebrow"><b>08</b> · FAQ</p>
         <h2 class="h2" style="margin-top:14px">자주 묻는 질문</h2>
       </div>
       <p class="lead">결제·환불·데이터에 관한 원칙을 먼저 적어 두었습니다.</p>
