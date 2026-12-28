@@ -143,6 +143,27 @@
   .foot .l2{margin-top:6px;font-size:11.5px;font-weight:300;color:var(--cream-50);line-height:1.6}
   .foot .disc{margin-top:14px;font-size:10.5px;font-weight:300;color:rgba(245,239,228,.4);line-height:1.6}
 </style>
+
+<!-- ============================================================
+     2026-12-28 추가(패치 초안) · GA4 + Microsoft Clarity + 아웃바운드 클릭 추적
+     - 자사몰과 같은 GA4 속성(G-MW4WVEB6C1)을 쓰므로, 보고서에서 브랜드를 나눌 때는
+       페이지 경로 `/stay/` 또는 이벤트 파라미터 brand='weekendstay' 로 필터한다.
+     - 주말숙소연구소 전용 GA4 속성을 따로 만들면 아래 G- ID 한 곳만 바꾸면 된다.
+     ============================================================ -->
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){
+  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "zv0ech0t7i");
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MW4WVEB6C1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-MW4WVEB6C1');
+</script>
 </head>
 <body>
 <main class="hub">
@@ -170,7 +191,7 @@
     <p class="sec-note">2026.12.26 쿠팡트래블 상품 페이지 확인 기준 · 요금·객실은 날짜에 따라 달라지며 링크에서 확인.</p>
 
     <!-- 01 쏠비치 진도 (원본 링크 3) -->
-    <a class="stay is-affiliate" href="https://link.coupang.com/a/jNwZckuj7s" target="_blank" rel="noopener noreferrer sponsored"
+    <a id="stay-jindo" class="stay is-affiliate" href="https://link.coupang.com/a/jNwZckuj7s" target="_blank" rel="noopener noreferrer sponsored"
        data-affiliate-slot="stay-jindo" data-link-no="3">
       <div class="top"><span class="num">01</span><span class="place">전남 진도</span></div>
       <div class="body">
@@ -188,7 +209,7 @@
     </a>
 
     <!-- 02 금호화순스파 리조트 (원본 링크 2) -->
-    <a class="stay is-affiliate" href="https://link.coupang.com/a/jNwVVmAcHQ" target="_blank" rel="noopener noreferrer sponsored"
+    <a id="stay-hwasun" class="stay is-affiliate" href="https://link.coupang.com/a/jNwVVmAcHQ" target="_blank" rel="noopener noreferrer sponsored"
        data-affiliate-slot="stay-hwasun" data-link-no="2">
       <div class="top"><span class="num">02</span><span class="place">전남 화순</span></div>
       <div class="body">
@@ -206,7 +227,7 @@
     </a>
 
     <!-- 03 한화리조트 거제 벨버디어 (원본 링크 4) -->
-    <a class="stay is-affiliate" href="https://link.coupang.com/a/jNw2q6QRsO" target="_blank" rel="noopener noreferrer sponsored"
+    <a id="stay-geoje" class="stay is-affiliate" href="https://link.coupang.com/a/jNw2q6QRsO" target="_blank" rel="noopener noreferrer sponsored"
        data-affiliate-slot="stay-geoje" data-link-no="4">
       <div class="top"><span class="num">03</span><span class="place">경남 거제</span></div>
       <div class="body">
@@ -224,7 +245,7 @@
     </a>
 
     <!-- 04 휘닉스 리조트 평창 (원본 링크 5) -->
-    <a class="stay is-affiliate" href="https://link.coupang.com/a/jNxphiBsJ2" target="_blank" rel="noopener noreferrer sponsored"
+    <a id="stay-pyeongchang" class="stay is-affiliate" href="https://link.coupang.com/a/jNxphiBsJ2" target="_blank" rel="noopener noreferrer sponsored"
        data-affiliate-slot="stay-pyeongchang" data-link-no="5">
       <div class="top"><span class="num">04</span><span class="place">강원 평창</span></div>
       <div class="body">
@@ -242,7 +263,7 @@
     </a>
 
     <!-- 05 금호리조트 설악 (원본 링크 6) -->
-    <a class="stay is-affiliate" href="https://link.coupang.com/a/jNxvrkQgG4" target="_blank" rel="noopener noreferrer sponsored"
+    <a id="stay-seorak" class="stay is-affiliate" href="https://link.coupang.com/a/jNxvrkQgG4" target="_blank" rel="noopener noreferrer sponsored"
        data-affiliate-slot="stay-seorak" data-link-no="6">
       <div class="top"><span class="num">05</span><span class="place">강원 속초</span></div>
       <div class="body">
@@ -266,7 +287,7 @@
     <p class="sec-note">2026.12.26 쿠팡트래블 상품 페이지의 대표 옵션 기준 · 날짜·권종(소인/대인 등)에 따라 금액이 다릅니다.</p>
 
     <!-- 06 스플라스 리솜 온천 워터파크 (원본 링크 1) -->
-    <a class="stay is-affiliate" href="https://link.coupang.com/a/jNwQXCcsFN" target="_blank" rel="noopener noreferrer sponsored"
+    <a id="ticket-splas" class="stay is-affiliate" href="https://link.coupang.com/a/jNwQXCcsFN" target="_blank" rel="noopener noreferrer sponsored"
        data-affiliate-slot="ticket-splas" data-link-no="1">
       <div class="top"><span class="num">06</span><span class="place">충남 예산</span></div>
       <div class="body">
@@ -286,7 +307,7 @@
     </a>
 
     <!-- 07 설악워터피아 실버시즌 이용권 (원본 링크 7) -->
-    <a class="stay is-affiliate" href="https://link.coupang.com/a/jNxFxFhEsu" target="_blank" rel="noopener noreferrer sponsored"
+    <a id="ticket-waterpia" class="stay is-affiliate" href="https://link.coupang.com/a/jNxFxFhEsu" target="_blank" rel="noopener noreferrer sponsored"
        data-affiliate-slot="ticket-waterpia" data-link-no="7">
       <div class="top"><span class="num">07</span><span class="place">강원 속초</span></div>
       <div class="body">
@@ -329,27 +350,27 @@
     <div class="sec-head"><span class="no">04</span><h2>떠나기 전 1분 준비</h2><span class="en">WINTER GEAR</span></div>
     <p class="sec-note">겨울 여행 준비템 · 쿠팡 파트너스 슬롯 (링크 연결 예정 · 가격은 링크에서 확인)</p>
     <div class="rows">
-      <a class="row is-off" href="#" data-affiliate-slot="gear-compression-bag" data-placeholder="true" aria-disabled="true">
+      <a id="gear-compression-bag" class="row is-off" href="#" data-affiliate-slot="gear-compression-bag" data-placeholder="true" aria-disabled="true">
         <span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M9 12h6M9 16h6"/></svg></span>
         <span class="t">캐리어 짐 부피 줄이는 압축팩<small>겨울 여행 준비템 · 쿠팡 파트너스</small></span>
         <span class="badge">연결 예정</span>
       </a>
-      <a class="row is-off" href="#" data-affiliate-slot="gear-foldable-bag" data-placeholder="true" aria-disabled="true">
+      <a id="gear-foldable-bag" class="row is-off" href="#" data-affiliate-slot="gear-foldable-bag" data-placeholder="true" aria-disabled="true">
         <span class="ic"><svg viewBox="0 0 24 24"><path d="M5 9h14l-1.5 10.5a2 2 0 0 1-2 1.5h-7a2 2 0 0 1-2-1.5L5 9z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/></svg></span>
         <span class="t">캐리어 무게 초과 대비, 접이식 보스턴백<small>겨울 여행 준비템 · 쿠팡 파트너스</small></span>
         <span class="badge">연결 예정</span>
       </a>
-      <a class="row is-off" href="#" data-affiliate-slot="gear-multi-adapter" data-placeholder="true" aria-disabled="true">
+      <a id="gear-multi-adapter" class="row is-off" href="#" data-affiliate-slot="gear-multi-adapter" data-placeholder="true" aria-disabled="true">
         <span class="ic"><svg viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v4a6 6 0 0 1-12 0V8zM12 18v3"/></svg></span>
         <span class="t">일본·동남아 콘센트, 멀티어댑터<small>겨울 여행 준비템 · 쿠팡 파트너스</small></span>
         <span class="badge">연결 예정</span>
       </a>
-      <a class="row is-off" href="#" data-affiliate-slot="gear-dry-pouch" data-placeholder="true" aria-disabled="true">
+      <a id="gear-dry-pouch" class="row is-off" href="#" data-affiliate-slot="gear-dry-pouch" data-placeholder="true" aria-disabled="true">
         <span class="ic"><svg viewBox="0 0 24 24"><path d="M6 8h12l1 11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2M9 13c1 1 2 1.5 3 1.5s2-.5 3-1.5"/></svg></span>
         <span class="t">젖은 짐 분리, 방수 파우치<small>겨울 여행 준비템 · 쿠팡 파트너스</small></span>
         <span class="badge">연결 예정</span>
       </a>
-      <a class="row is-off" href="#" data-affiliate-slot="gear-warm-kit" data-placeholder="true" aria-disabled="true">
+      <a id="gear-warm-kit" class="row is-off" href="#" data-affiliate-slot="gear-warm-kit" data-placeholder="true" aria-disabled="true">
         <span class="ic"><svg viewBox="0 0 24 24"><path d="M8 21V10a4 4 0 0 1 8 0v11M5 21h14M8 14h8"/></svg></span>
         <span class="t">겨울 여행 목·귀 보온템<small>겨울 여행 준비템 · 쿠팡 파트너스</small></span>
         <span class="badge">연결 예정</span>
@@ -362,12 +383,12 @@
     <div class="sec-head"><span class="no">05</span><h2>해외 갈 때</h2><span class="en">eSIM &middot; USIM</span></div>
     <p class="sec-note">유심사 슬롯 (링크 연결 예정 · 요금은 링크에서 확인)</p>
     <div class="rows">
-      <a class="row is-off" href="#" data-affiliate-slot="esim-japan" data-placeholder="true" aria-disabled="true">
+      <a id="esim-japan" class="row is-off" href="#" data-affiliate-slot="esim-japan" data-placeholder="true" aria-disabled="true">
         <span class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 17.5h2"/></svg></span>
         <span class="t">출국 전 1분 세팅, 일본 eSIM<small>유심사 · 제휴 링크</small></span>
         <span class="badge">연결 예정</span>
       </a>
-      <a class="row is-off" href="#" data-affiliate-slot="esim-compare" data-placeholder="true" aria-disabled="true">
+      <a id="esim-compare" class="row is-off" href="#" data-affiliate-slot="esim-compare" data-placeholder="true" aria-disabled="true">
         <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg></span>
         <span class="t">유심·eSIM 요금 비교<small>유심사 · 제휴 링크</small></span>
         <span class="badge">연결 예정</span>
@@ -449,6 +470,54 @@ const AFFILIATE_LINKS = {
 
   const notice = document.getElementById('disclosure');
   if (notice) notice.setAttribute('data-state', anyLive ? 'live' : 'pending');
+})();
+
+/* ============================================================
+   2026-12-28 추가(패치 초안) · 링크 클릭 추적
+   - 이벤트: stay_outbound_click (GA4)
+     · slot          : data-affiliate-slot (예: ticket-waterpia)
+     · link_no       : 원본 쿠팡 링크 번호(1~7) — data-link-no
+     · cta_pos       : 페이지에서 카드가 놓인 순번(1부터) — 기존 자사몰 cta_pos와 같은 이름
+     · cta_section   : 섹션 제목(예: 워터파크·온천 입장권 2종)
+     · is_affiliate  : 제휴 링크인지(yes/no)
+     · from_param    : 착지 URL의 ?from= 값 (예: ig_bio / fb_comment_ep04)
+   - 제휴 링크가 비어 있는 '연결 예정' 카드(href="#")는 기록하지 않는다.
+   ============================================================ */
+(function () {
+  var q;
+  try { q = new URLSearchParams(location.search); } catch (e) { q = null; }
+  var from = q ? (q.get('from') || '') : '';
+  if (!from && q && q.get('utm_source') === 'instagram') from = 'ig';
+
+  function ctaPos(el) {
+    var all = Array.prototype.slice.call(document.querySelectorAll('a[data-affiliate-slot], a.row'));
+    return all.indexOf(el) + 1;
+  }
+  function sectionTitle(el) {
+    var sec = el.closest ? el.closest('section') : null;
+    if (!sec) return '';
+    var h = sec.querySelector('.sec-head h2');
+    return h ? (h.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40) : '';
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-affiliate-slot], a.row') : null;
+    if (!a) return;
+    if (a.getAttribute('data-placeholder') === 'true' || (a.getAttribute('href') || '') === '#') return;
+    try {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'stay_outbound_click', {
+          brand: 'weekendstay',
+          slot: a.getAttribute('data-affiliate-slot') || 'official',
+          link_no: a.getAttribute('data-link-no') || '',
+          cta_pos: ctaPos(a),
+          cta_section: sectionTitle(a),
+          is_affiliate: a.classList.contains('is-affiliate') ? 'yes' : 'no',
+          from_param: from,
+          outbound_url: a.href
+        });
+      }
+    } catch (err) {}
+  }, true);
 })();
 </script>
 </body>
