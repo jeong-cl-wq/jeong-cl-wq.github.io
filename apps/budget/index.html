@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>2027 가계부 1개월 체험권 (1월 체험 전용) — 이번 달은 진짜로 계산됩니다 | 모찌랩</title>
-<meta name="description" content="모찌랩 2027 살림·육아 자동 가계부 1개월 체험권(2027년 1월 한 달 체험 전용). 예산만 정하면 남은 돈, 카테고리별 목표 진행률, 고정비 캘린더, 구독료 누수 탐지가 살아 움직입니다. 로그인 없음 · 이 브라우저에만 저장.">
+<meta name="description" content="2027 모찌랩 살림·육아 자동 가계부 1개월 무료 체험(2027년 1월 한 달 0원 체험 전용 웹앱). 예산만 정하면 남은 돈, 카테고리별 목표 진행률, 고정비 캘린더, 구독료 누수 탐지가 살아 움직입니다. 로그인 없음 · 이 브라우저에만 저장.">
 <meta property="og:title" content="2027 가계부 1개월 체험권 — 모찌랩">
 <meta property="og:description" content="2027년 1월 한 달만 열리는 체험 전용 웹앱. 정식판은 엑셀 16시트(차트 5종·월별 자동 리포트·월 80줄) + 굿노트 40p + 체크리스트 12p + 스티커 40종입니다.">
 <meta name="theme-color" content="#FFFFFF">
@@ -423,18 +423,8 @@ main{padding:12px 16px 24px}
     <button class="appbar__buy" id="btnBuyTop" type="button">정식판 <em>12,900원</em></button>
   </header>
 
-  <div class="ytwelcome" id="ytWelcome" role="note" hidden>
-    <span class="ytwelcome__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-    <div>
-      <b>유튜브에서 오셨네요! 1월 한 달 0원 스타터 체험권이 바로 열렸어요.</b>
-      <span>웹앱 1월 전체 · 1월 엑셀 · 굿노트 8p가 모두 0원입니다. 아래 3단계면 5분 안에 시작해요.</span>
-      <ol class="ytwelcome__steps">
-        <li>위의 예시 데이터에서 내 상황(1인가구·신혼·육아맞벌이)을 고르거나 「비우기」</li>
-        <li>＋ 기록 추가로 오늘 지출 한 줄 적어 보기 — 대시보드·도넛·그래프가 바로 다시 계산돼요</li>
-        <li>「더보기」에서 정식판 구성(엑셀 16시트·굿노트 40p·스티커 40종) 확인 · 1월 엑셀·굿노트 8p는 <a href="https://ctee.kr/item/store/125359" target="_blank" rel="noopener">0원 체험권</a>에서</li>
-      </ol>
-    </div>
-  </div>
+  <!-- 유튜브 유입 시에만 스크립트가 배너 문구를 채운다 (숨김 문구 검색 스니펫 노출 방지 — 2026-12-29) -->
+  <div class="ytwelcome" id="ytWelcome" role="note" hidden></div>
 
   <div class="trialbar" role="note">
     <span class="trialbar__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.5h16v9.5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M3 6.5h18v3H3z"/><path d="M12 6.5V21"/></svg></span>
@@ -1530,13 +1520,23 @@ $('#btnSubmit').addEventListener('click', submitEntry);
 if (!load()){ state = buildFromPreset('parent'); activePreset = 'parent'; }
 renderAll();
 renderList();
-/* 유튜브 시청자 전용 환영 배너: ?from=yt · utm_source=youtube · 유튜브에서 유입 */
+/* 유튜브 시청자 전용 환영 배너: ?from=yt · utm_source=youtube · 유튜브에서 유입
+   문구는 검색 스니펫에 잡히지 않도록 유튜브 유입일 때만 여기서 채운다. */
 (function(){
   try{
     var q = (location.search || '').toLowerCase();
     var ref = (document.referrer || '').toLowerCase();
     if (q.indexOf('from=yt') >= 0 || q.indexOf('utm_source=youtube') >= 0 || ref.indexOf('youtube.com') >= 0){
-      var el = $('#ytWelcome'); if (el) el.hidden = false;
+      var el = $('#ytWelcome'); if (!el) return;
+      el.innerHTML = '<span class="ytwelcome__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>'
+        + '<div><b>유튜브에서 오셨네요! 1월 한 달 0원 스타터 체험권이 바로 열렸어요.</b>'
+        + '<span>웹앱 1월 전체 · 1월 엑셀 · 굿노트 8p가 모두 0원입니다. 아래 3단계면 5분 안에 시작해요.</span>'
+        + '<ol class="ytwelcome__steps">'
+        + '<li>위의 예시 데이터에서 내 상황(1인가구·신혼·육아맞벌이)을 고르거나 「비우기」</li>'
+        + '<li>＋ 기록 추가로 오늘 지출 한 줄 적어 보기 — 대시보드·도넛·그래프가 바로 다시 계산돼요</li>'
+        + '<li>「더보기」에서 정식판 구성(엑셀 16시트·굿노트 40p·스티커 40종) 확인 · 1월 엑셀·굿노트 8p는 <a href="https://ctee.kr/item/store/125359" target="_blank" rel="noopener">0원 체험권</a>에서</li>'
+        + '</ol></div>';
+      el.hidden = false;
     }
   }catch(e){}
 })();
