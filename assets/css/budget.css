@@ -34,7 +34,7 @@
 .bg-card__head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .bg-card__head h2{font-size:1.15rem;line-height:1.35;letter-spacing:-.04em;font-weight:800;margin-top:3px}
 .bg-card__head h2 small{font-size:.76rem;font-weight:700;color:var(--muted);margin-left:4px}
-.bg-eyebrow{display:inline-block;font-size:.66rem;font-weight:800;letter-spacing:.14em;color:var(--accent)}
+.bg-eyebrow{display:inline-block;font-size:.66rem;font-weight:800;letter-spacing:.14em;color:var(--accent-ink)} /* 2026-12-29 감사: 작은 글자 대비 4.09→5.99 */
 .bg-saved{flex:none;display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:100px;background:var(--green-soft);color:var(--green);font-size:.68rem;font-weight:800}
 .bg-saved::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--green)}
 
